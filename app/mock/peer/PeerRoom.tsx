@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SignInGate } from "@/components/account/SignInGate";
+import { useSocialRefresh } from "@/lib/account/live";
 import { useAccount } from "@/lib/account/session";
 import {
   answerPeer,
@@ -99,6 +100,7 @@ function Room({ id }: { id: string }) {
       live = false;
     };
   }, [userId, id, valid, reload]);
+  useSocialRefresh(() => setReload((n) => n + 1), Boolean(userId) && valid);
 
   if (!valid || mock === null) {
     return (

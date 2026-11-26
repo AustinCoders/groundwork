@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import { AvatarArt } from "@/components/account/AvatarArt";
 import { avatarStyle } from "@/lib/account/avatar";
+import { useSocialRefresh } from "@/lib/account/live";
 import { requestConnection, type NetResult, type NetworkFace } from "@/lib/account/network";
 import { isAvatarArt } from "@/lib/account/profileExtras";
 import {
@@ -33,6 +35,10 @@ function ago(iso: string, now: number): string {
 
 export function FeedPanel({ now, reloadKey }: { now: number; reloadKey: number }) {
   const [items, setItems] = useState<FeedItem[] | null>(null);
+  const refresh = useCallback(async () => {
+    const r = await loadFeed();
+    if (r.ok) setItems(r.value);
+  }, []);
   useEffect(() => {
     let live = true;
     void loadFeed().then((r) => {
@@ -42,6 +48,7 @@ export function FeedPanel({ now, reloadKey }: { now: number; reloadKey: number }
       live = false;
     };
   }, [reloadKey]);
+  useSocialRefresh(refresh);
   if (items === null) return null;
   return (
     <section className={styles.card} aria-labelledby="people-feed">
@@ -64,8 +71,14 @@ export function FeedPanel({ now, reloadKey }: { now: number; reloadKey: number }
                 {isAvatarArt(item.who.art) ? <AvatarArt art={item.who.art} /> : item.who.name[0]?.toUpperCase()}
               </span>
               <span>
-                <strong>{item.me ? "You" : item.who.name}</strong> {item.text}{" "}
-                <span aria-hidden="true">{FEED_MARK[item.kind]}</span>
+                {item.me ? (
+                  <strong>You</strong>
+                ) : (
+                  <Link href={`/people/${item.who.username}`} className={styles.nameLink} prefetch={false}>
+                    <strong>{item.who.name}</strong>
+                  </Link>
+                )}{" "}
+                {item.text} <span aria-hidden="true">{FEED_MARK[item.kind]}</span>
               </span>
               <span className={styles.when}>{ago(item.at, now)}</span>
             </li>
@@ -107,7 +120,10 @@ export function MentorsPanel({ busy, act }: { busy: boolean; act: Act }) {
             </span>
             <div className={styles.who}>
               <p className={styles.name}>
-                {m.name} <span className={styles.mentorTag}>Mentor</span>
+                <Link href={`/people/${m.username}`} className={styles.nameLink} prefetch={false}>
+                  {m.name}
+                </Link>{" "}
+                <span className={styles.mentorTag}>Mentor</span>
               </p>
               {m.mentorNote && <p className={styles.headline}>{m.mentorNote}</p>}
               <p className={styles.stats}>

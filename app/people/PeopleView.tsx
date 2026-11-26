@@ -31,6 +31,7 @@ import {
   type NetworkOverview,
 } from "@/lib/account/network";
 import { isAvatarArt } from "@/lib/account/profileExtras";
+import { useSocialRefresh } from "@/lib/account/live";
 import { useAccount } from "@/lib/account/session";
 import { useClientValue } from "@/lib/hooks";
 import { currentCard } from "@/lib/profile/cardNow";
@@ -120,7 +121,10 @@ function Who({ face, today }: { face: NetworkFace; today: string }) {
   return (
     <div className={styles.who}>
       <p className={styles.name}>
-        {face.name} <span className={styles.handle}>@{face.username}</span>
+        <Link href={`/people/${face.username}`} className={styles.nameLink} prefetch={false}>
+          {face.name}
+        </Link>{" "}
+        <span className={styles.handle}>@{face.username}</span>
         {face.mentor && <span className={styles.mentorTag}>Mentor</span>}
       </p>
       {(face.headline || face.role) && (
@@ -208,6 +212,8 @@ function People({ tracks }: { tracks: TopicTrack[] }) {
       live = false;
     };
   }, [userId, apply]);
+
+  useSocialRefresh(reload, Boolean(userId));
 
   const typed = query.trim().toLowerCase();
   useEffect(() => {
@@ -769,7 +775,10 @@ function People({ tracks }: { tracks: TopicTrack[] }) {
                 {data.outgoing.map((o) => (
                   <li key={o.username} className={styles.plainRow}>
                     <span>
-                      {o.name} <span className={styles.handle}>@{o.username}</span>
+                      <Link href={`/people/${o.username}`} className={styles.nameLink} prefetch={false}>
+                        {o.name}
+                      </Link>{" "}
+                      <span className={styles.handle}>@{o.username}</span>
                     </span>
                     <span className={styles.when}>{ago(o.since, now)}</span>
                     <button
