@@ -233,6 +233,13 @@ function Groups({ tracks }: { tracks: TopicTrack[] }) {
                   </span>
                 </div>
                 {group.about && <p className={styles.about}>{group.about}</p>}
+                {group.role !== "pending" && (
+                  <div className={people.row}>
+                    <Link href={`/messages?group=${group.id}`} className={people.btnPrimary} prefetch={false}>
+                      <span aria-hidden="true">💬</span> Group chat
+                    </Link>
+                  </div>
+                )}
 
                 {group.role === "pending" ? (
                   <div className={styles.waiting}>

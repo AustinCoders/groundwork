@@ -33,7 +33,7 @@ function problem(error: { code?: string; message?: string }): { error: string; c
   return key ? { error: MESSAGES[key], code: key } : { error: friendlyAuthError(error) };
 }
 
-async function call<T>(
+export async function call<T>(
   fn: string,
   args: Record<string, unknown> | undefined,
   read: (data: unknown) => T
@@ -69,6 +69,7 @@ export const NOTE_KINDS = [
   "race_invite",
   "race_accepted",
   "invite_joined",
+  "message",
 ] as const;
 
 export type NoteKind = (typeof NOTE_KINDS)[number];
@@ -140,6 +141,7 @@ const NOTE_TEXT: Record<NoteKind, string> = {
   race_invite: "challenged your group to a race this week",
   race_accepted: "accepted your group race",
   invite_joined: "joined with your invite link",
+  message: "sent you a message",
 };
 
 export function noteText(note: Note): string {
@@ -147,6 +149,7 @@ export function noteText(note: Note): string {
 }
 
 export function noteHref(note: Note): string {
+  if (note.kind === "message" && note.ref) return `/messages?c=${note.ref}`;
   if (note.kind.startsWith("mock_") && note.ref) return `/mock/peer/${note.ref}`;
   if (note.kind.startsWith("group_") || note.kind.startsWith("race_"))
     return note.ref ? `/groups#group-${note.ref}` : "/groups";

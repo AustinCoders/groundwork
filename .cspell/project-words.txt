@@ -1111,3 +1111,6 @@ DTEND
 VALARM
 webpush
 pubname
+nspname
+pkey
+regclass

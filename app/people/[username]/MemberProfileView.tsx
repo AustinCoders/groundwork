@@ -314,6 +314,9 @@ function Profile({ username }: { username: string }) {
             )}
             {relation === "connected" && (
               <>
+                <Link href={`/messages?to=${face.username}`} className={people.btnPrimary} prefetch={false}>
+                  💬 Message
+                </Link>
                 {CHEERS.map((c) => (
                   <button
                     key={c.kind}
