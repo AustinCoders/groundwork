@@ -35,6 +35,7 @@ const LINK_GLYPHS: [string, string][] = [
   ["/messages", "✉"],
   ["/groups", "⚇"],
   ["/today", "☀"],
+  ["/certificates", "✪"],
 ];
 
 function glyphFor(link: FrameLink): string {

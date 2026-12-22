@@ -45,6 +45,7 @@ export const QUICK_ACTIONS: QuickAction[] = [
   { href: "/people", label: "People", icon: "people", mark: "⚇", group: "community" },
   { href: "/today", label: "Today", icon: "today", mark: "☀", group: "me" },
   { href: "/progress", label: "Progress", icon: "progress", mark: "▤", group: "me" },
+  { href: "/certificates", label: "Certificates", icon: "certificate", mark: "✪", group: "me" },
 ];
 
 export function isUnder(pathname: string, base: string): boolean {

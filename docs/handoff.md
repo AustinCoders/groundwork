@@ -97,3 +97,11 @@ Who the learner is, languages beyond JavaScript, one release or level by level, 
 - `develop` holds the unreleased work: chat, group classes and plan, Q&A, quizzes, flashcards, tracker, weekly email, audit fixes, 23 new outline topics (425 chapters, Mobile and Placement prep categories), and 10-character passwords.
 - Before merging into `main`: apply the 5 pending migrations (chat_boards, group_classes_plan, qa, weekly_email, hardening), then raise the Supabase password minimum to 10 with mixed case and digits at the moment of the merge.
 - Owner still to do: push `develop` and the tag, set the GitHub default branch to `develop`, the GitHub and Resend secrets, and 2FA on every service.
+
+## Quick wins batch (2026-12-22)
+
+- Six branches merged into local `develop` with `--no-ff`: `feature/today-page`, `feature/menu-search`, `feature/chat-upgrade`, `feature/sd-git-quizzes`, `feature/home-speed`, `feature/certificates`, then `chore/quick-wins-finish` (counts, certificate links). Not pushed: the agent's GitHub account has no write access to `AustinCoders/groundwork`.
+- Release needs, before merging into `main`: migrations `20261222100000_chat_upgrade` and `20261222200000_certificates`, then deploy the edge function `chat-image-cleanup` (verify_jwt off, it checks `x-push-secret` like `site-check`). The cron job `chat-image-cleanup` runs at 03:41 UTC.
+- Both migrations were applied, with all earlier ones, to a local Postgres 16 with stub `auth`, `storage`, `vault`, `cron` and `net` schemas, and exercised: mentions, replies, mute, photo permissions, cleanup, and issuing and checking certificates.
+- When a certificate track gains chapters, update its `chapters` array in `public.cert_tracks` with a new migration; `tests/certificates.test.ts` fails only if a seeded chapter disappears.
+- Next: the AI helper, once the owner picks a provider, a key and a daily budget.

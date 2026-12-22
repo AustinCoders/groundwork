@@ -231,6 +231,23 @@ now that Next.js 16 changed a default that most existing writing still describes
 
 ---
 
+## Quick wins from the December 2026 product review (status 2026-12-22)
+
+Built on `develop`, not yet released. Release steps are in `docs/handoff.md`.
+
+| Item                                    | Status                                                                                                                                                                     |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Today page for signed-in readers        | Done: `/today` with waiting work, today's plan, the next 14 days and the tools                                                                                             |
+| Grouped menu and one search box         | Done: menu groups (Learn, Practice, Interview, Community, You) and Ctrl+K search over chapters, problems, company and interview questions, plus Q&A                        |
+| Chat: code, photos, replies, mentions   | Done: needs migration `20261222100000_chat_upgrade` and the `chat-image-cleanup` function on release                                                                       |
+| System Design and Git quizzes and cards | Done: 44 questions each, also flashcard decks                                                                                                                              |
+| Faster phone home page                  | Done: welcome card after the first scroll on phones, menu drawer split into its own chunk                                                                                  |
+| Certificates                            | Done: `/certificates` and `/certificate/<code>`; needs migration `20261222200000_certificates`. Track chapter lists live in `cert_tracks`; re-seed them when a track grows |
+| React quiz answer lengths               | Open: in 37 of 42 React questions the right answer is the longest choice; rebalance like the new banks                                                                     |
+| AI helper (first big bet)               | Not started: needs a provider, a key and a daily budget decided by the owner                                                                                               |
+
+---
+
 ## P0 from the November 2026 benchmark (status 2026-11-22)
 
 | Item                                         | Status                                                                                                                                                                                                                                                                                                                               |
