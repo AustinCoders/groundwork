@@ -14,6 +14,8 @@ const PATHS = {
   shortcuts: "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14.5h8",
   languages: "M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14",
   web: "M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9S14.5 18.4 12 21c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z",
+  mobile: "M7 2.5h10v19H7zM11 18.5h2",
+  career: "M4 8h16v12H4zM9 8V5h6v3M4 13h16",
   backend: "M4 4.5h16v6H4zM4 13.5h16v6H4zM8 7.5h.01M8 16.5h.01",
   data: "M12 9c4.4 0 8-1.3 8-3s-3.6-3-8-3-8 1.3-8 3 3.6 3 8 3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
   cs: "M8 8h8v8H8zM4 10h4M4 14h4M16 10h4M16 14h4M10 4v4M14 4v4M10 16v4M14 16v4",
@@ -25,6 +27,12 @@ const PATHS = {
   tour: "M12 21a9 9 0 100-18 9 9 0 000 18zM15.5 8.5l-2 5-5 2 2-5z",
   print: "M7 9V3h10v6M7 17H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v7H7z",
   resume: "M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 15h7M9 18h4",
+  qa: "M4 5h16v11H10l-4 3.5V16H4zM10 9a2 2 0 113 1.7c-.6.4-1 .8-1 1.5M12 14h.01",
+  quiz: "M12 21a9 9 0 100-18 9 9 0 000 18zM8 12.5l2.5 2.5L16 9.5",
+  flashcards: "M7 7V4h13v11h-3M4 7h13v13H4zM8 12h5M8 15.5h3",
+  tracker: "M4 4h4.5v16H4zM9.75 4h4.5v10h-4.5zM15.5 4H20v7h-4.5z",
+  people:
+    "M9 11a3 3 0 100-6 3 3 0 000 6zM3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5M16.5 11a2.5 2.5 0 100-5M15.5 14c2.4 0 4.3 1.8 4.9 5",
 } as const;
 
 export type MenuIconName = keyof typeof PATHS;

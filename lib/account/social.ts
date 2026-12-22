@@ -1,6 +1,6 @@
 import { isPlainObject } from "@/lib/storage";
 import { friendlyAuthError } from "./errors";
-import { readFace, type NetResult, type NetworkFace } from "./network";
+import { readFace, respondConnection, type NetResult, type NetworkFace } from "./network";
 import { AVATAR_COLORS, isAvatarArt } from "./profileExtras";
 import { connectAccount } from "./session";
 
@@ -23,6 +23,7 @@ const MESSAGES: Record<string, string> = {
   second_step: "Finish two-step sign-in first.",
   unconfirmed: "Confirm your email address first. The link is in your inbox.",
   not_member: "Join connections on the People page first.",
+  no_username: "Pick a username on your account page first, so people know who is asking.",
 };
 
 function problem(error: { code?: string; message?: string }): { error: string; code?: string } {
@@ -33,7 +34,7 @@ function problem(error: { code?: string; message?: string }): { error: string; c
   return key ? { error: MESSAGES[key], code: key } : { error: friendlyAuthError(error) };
 }
 
-async function call<T>(
+export async function call<T>(
   fn: string,
   args: Record<string, unknown> | undefined,
   read: (data: unknown) => T
@@ -69,6 +70,15 @@ export const NOTE_KINDS = [
   "race_invite",
   "race_accepted",
   "invite_joined",
+  "message",
+  "class_new",
+  "class_moved",
+  "class_cancelled",
+  "class_recording",
+  "class_soon",
+  "plan_set",
+  "qa_answer",
+  "qa_accepted",
 ] as const;
 
 export type NoteKind = (typeof NOTE_KINDS)[number];
@@ -86,6 +96,7 @@ export interface Note {
   ref: string | null;
   at: string;
   read: boolean;
+  open: boolean;
   actor: NoteActor | null;
 }
 
@@ -112,8 +123,11 @@ export function readNotes(value: unknown): NoteList {
       const kind = NOTE_KINDS.find((k) => k === n.kind);
       const at = when(n.at);
       if (!kind || !at || typeof n.id !== "number") return null;
-      const ref = typeof n.ref === "string" && UUID.test(n.ref) ? n.ref : null;
-      return { id: n.id, kind, ref, at, read: n.read === true, actor: readActor(n.actor) };
+      const ref =
+        typeof n.ref === "string" && (UUID.test(n.ref) || (kind.startsWith("qa_") && /^\d{1,15}$/.test(n.ref)))
+          ? n.ref
+          : null;
+      return { id: n.id, kind, ref, at, read: n.read === true, open: n.open === true, actor: readActor(n.actor) };
     })
     .filter((n): n is Note => n !== null)
     .slice(0, 30);
@@ -139,6 +153,15 @@ const NOTE_TEXT: Record<NoteKind, string> = {
   race_invite: "challenged your group to a race this week",
   race_accepted: "accepted your group race",
   invite_joined: "joined with your invite link",
+  message: "sent you a message",
+  class_new: "scheduled a live class in your group",
+  class_moved: "moved a live class to a new time",
+  class_cancelled: "cancelled a live class",
+  class_recording: "added a class recording",
+  class_soon: "is starting a live class soon",
+  plan_set: "set this week's chapter plan",
+  qa_answer: "answered your question",
+  qa_accepted: "accepted your answer",
 };
 
 export function noteText(note: Note): string {
@@ -146,11 +169,47 @@ export function noteText(note: Note): string {
 }
 
 export function noteHref(note: Note): string {
+  if (note.kind === "message" && note.ref) return `/messages?c=${note.ref}`;
+  if (note.kind.startsWith("qa_") && note.ref && /^\d{1,15}$/.test(note.ref)) return `/questions/${note.ref}`;
   if (note.kind.startsWith("mock_") && note.ref) return `/mock/peer/${note.ref}`;
-  if (note.kind.startsWith("group_") || note.kind.startsWith("race_"))
+  if (
+    note.kind.startsWith("group_") ||
+    note.kind.startsWith("race_") ||
+    note.kind.startsWith("class_") ||
+    note.kind.startsWith("plan_")
+  )
     return note.ref ? `/groups#group-${note.ref}` : "/groups";
   if (note.kind.startsWith("buddy_")) return "/people#people-buddy";
-  return "/people";
+  return note.actor ? `/people/${note.actor.username}` : "/people";
+}
+
+export function noteCanAnswer(note: Note): boolean {
+  if (!note.actor || !note.open) return false;
+  if (note.kind === "request" || note.kind === "buddy_request") return true;
+  return (note.kind === "group_request" || note.kind === "mock_invite") && note.ref !== null;
+}
+
+const ANSWER_PROBLEM: Record<string, string> = {
+  not_found: "Already handled",
+  busy: "They already have a buddy",
+  full: "The group is full",
+  not_owner: "Only the owner can answer",
+  not_connected: "You are not connected any more",
+  too_late: "That mock has already started",
+};
+
+export async function answerNote(note: Note, accept: boolean): Promise<{ ok: boolean; text: string }> {
+  const name = note.actor?.username ?? "";
+  let result: NetResult<string>;
+  if (note.kind === "request") result = await respondConnection(name, accept);
+  else if (note.kind === "buddy_request") result = await answerBuddy(name, accept);
+  else if (note.kind === "group_request" && note.ref) result = await answerGroup(note.ref, name, accept);
+  else if (note.kind === "mock_invite" && note.ref) result = await answerPeer(note.ref, accept);
+  else return { ok: false, text: "Open it to answer" };
+  if (!result.ok) return { ok: false, text: result.error };
+  const problemText = ANSWER_PROBLEM[result.value];
+  if (problemText) return { ok: false, text: problemText };
+  return { ok: true, text: accept ? "Accepted" : "Declined" };
 }
 
 export const loadNotes = () => call("my_notifications", undefined, readNotes);
@@ -595,3 +654,61 @@ export async function loadSocialPrefs(): Promise<
     : [];
   return { ok: true, value: { feedOff: off, mentor: v.mentor === true, mentorNote: text(v.mentor_note, 120) } };
 }
+
+export type ProfileRelation = "self" | "none" | "sent" | "received" | "connected";
+
+export interface MemberProfile {
+  face: NetworkFace;
+  relation: ProfileRelation;
+  since: string | null;
+  joined: string | null;
+  counts: { connections: number; groups: number; mocks: number };
+  mutual: NetworkFace[];
+  connections: NetworkFace[];
+  groups: { id: string; name: string }[];
+  buddy: NetworkFace | null;
+  feed: { id: number; kind: FeedKind; text: string; at: string }[];
+}
+
+const count = (value: unknown): number =>
+  typeof value === "number" && Number.isFinite(value) && value >= 0 ? Math.min(1_000_000, Math.floor(value)) : 0;
+
+export function readMemberProfile(value: unknown): MemberProfile | null {
+  if (!isPlainObject(value) || value.status !== "ok") return null;
+  const face = readFace(value.face);
+  if (!face) return null;
+  const relation = (["self", "none", "sent", "received", "connected"] as const).find((r) => r === value.relation);
+  const counts = isPlainObject(value.counts) ? value.counts : {};
+  const groups = (Array.isArray(value.groups) ? value.groups : [])
+    .filter(isPlainObject)
+    .map((g) => ({ id: typeof g.id === "string" && UUID.test(g.id) ? g.id : "", name: text(g.name, 60) }))
+    .filter((g) => g.id && g.name);
+  const feed = (Array.isArray(value.feed) ? value.feed : [])
+    .filter(isPlainObject)
+    .map((f) => {
+      const kind = FEED_KINDS.find((k) => k.id === f.kind)?.id;
+      const at = when(f.at);
+      if (!kind || !at || typeof f.id !== "number" || !isPlainObject(f.data)) return null;
+      const line = feedText(kind, f.data);
+      return line ? { id: f.id, kind, text: line, at } : null;
+    })
+    .filter((f): f is MemberProfile["feed"][number] => f !== null);
+  return {
+    face,
+    relation: relation ?? "none",
+    since: when(value.since),
+    joined: when(value.joined),
+    counts: { connections: count(counts.connections), groups: count(counts.groups), mocks: count(counts.mocks) },
+    mutual: faces(value.mutual).slice(0, 24),
+    connections: faces(value.connections).slice(0, 48),
+    groups,
+    buddy: readFace(value.buddy),
+    feed: feed.slice(0, 12),
+  };
+}
+
+export const loadMemberProfile = (name: string) =>
+  call("network_profile", { name }, (data) => ({
+    status: isPlainObject(data) && typeof data.status === "string" ? data.status : "",
+    profile: readMemberProfile(data),
+  }));

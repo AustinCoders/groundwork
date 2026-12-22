@@ -27,6 +27,12 @@ const LINK_GLYPHS: [string, string][] = [
   ["/practice", "›_"],
   ["/system-design", "⬡"],
   ["/company-questions", "⌂"],
+  ["/questions", "?"],
+  ["/quiz", "✓"],
+  ["/flashcards", "▤"],
+  ["/tracker", "◧"],
+  ["/people", "⚇"],
+  ["/messages", "✉"],
 ];
 
 function glyphFor(link: FrameLink): string {

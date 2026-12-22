@@ -76,8 +76,9 @@ export function EmailPanel() {
         </ul>
       )}
       <p className={styles.meta}>
-        Groundwork does not send these emails yet. Your choice is saved now, and when they start they follow it. Every
-        email will have a one-click unsubscribe. Sign-in and security emails are not affected.
+        The weekly review goes out on Monday mornings. Plan reminders and feature news are not sent yet; your choice is
+        saved and they will follow it. Every email has a one-click unsubscribe. Sign-in and security emails are not
+        affected.
       </p>
       {error && (
         <p className={styles.error} role="alert">

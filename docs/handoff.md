@@ -90,3 +90,10 @@ Who the learner is, languages beyond JavaScript, one release or level by level, 
 - A confirmation email can be resent (`resendSignupEmail` in `lib/account/session.ts`).
 - After the first sign-in, `AuthHost` opens a short "Make it yours" step (goal, experience, target role) when the profile has none of the three. Saving or skipping records `gw-onboarded:<user id>` in this browser, so it asks once per device.
 - Tests: `tests/account-auth.test.ts`.
+
+## Two branches, new topics, rule book (2026-12-22)
+
+- Branches are now `main` (production, merged only by the AustinCoders account) and `develop` (next release); every new branch starts from `develop`. Rules: `docs/RULEBOOK.md`. Old WIP is kept as the tag `archive/live-whiteboard`.
+- `develop` holds the unreleased work: chat, group classes and plan, Q&A, quizzes, flashcards, tracker, weekly email, audit fixes, 23 new outline topics (425 chapters, Mobile and Placement prep categories), and 10-character passwords.
+- Before merging into `main`: apply the 5 pending migrations (chat_boards, group_classes_plan, qa, weekly_email, hardening), then raise the Supabase password minimum to 10 with mixed case and digits at the moment of the merge.
+- Owner still to do: push `develop` and the tag, set the GitHub default branch to `develop`, the GitHub and Resend secrets, and 2FA on every service.

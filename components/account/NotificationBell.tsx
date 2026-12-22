@@ -5,7 +5,17 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSPrope
 import { avatarStyle } from "@/lib/account/avatar";
 import { useLiveNetworkCard } from "@/lib/account/liveCard";
 import { connectAccount, useAccount } from "@/lib/account/session";
-import { loadNotes, noteHref, noteText, readAllNotes, type NoteList } from "@/lib/account/social";
+import { socialChanged } from "@/lib/account/live";
+import {
+  answerNote,
+  loadNotes,
+  noteCanAnswer,
+  noteHref,
+  noteText,
+  readAllNotes,
+  type Note,
+  type NoteList,
+} from "@/lib/account/social";
 import { useClientValue } from "@/lib/hooks";
 import { AvatarArt } from "./AvatarArt";
 import { isAvatarArt } from "@/lib/account/profileExtras";
@@ -19,6 +29,7 @@ let off = false;
 let loadedFor: string | null = null;
 let loading: Promise<void> | null = null;
 const listeners = new Set<() => void>();
+const answered = new Map<number, { ok: boolean; text: string }>();
 
 function emit() {
   listeners.forEach((fn) => fn());
@@ -30,7 +41,9 @@ function refresh(userId: string): Promise<void> {
   loading = loadNotes()
     .then((result) => {
       if (result.ok) {
+        const newest = notes.items[0]?.id ?? 0;
         notes = result.value;
+        if (loadedFor === userId && (notes.items[0]?.id ?? 0) > newest) socialChanged();
         loadedFor = userId;
       } else if (result.code === "not_ready" || result.code === "second_step" || result.code === "unconfirmed") {
         off = true;
@@ -73,6 +86,7 @@ export function NotificationBell() {
   );
   const now = useClientValue(nowMinute, 0);
   const [open, setOpen] = useState(false);
+  const [busyId, setBusyId] = useState<number | null>(null);
   const panelId = useId();
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -101,7 +115,10 @@ export function NotificationBell() {
         .on(
           "postgres_changes",
           { event: "INSERT", schema: "public", table: "notifications", filter: `user_id=eq.${userId}` },
-          () => void refresh(userId)
+          () => {
+            socialChanged();
+            void refresh(userId);
+          }
         )
         .on(
           "postgres_changes",
@@ -152,6 +169,15 @@ export function NotificationBell() {
     if (next) void refresh(userId);
   }
 
+  async function answer(note: Note, accept: boolean) {
+    setBusyId(note.id);
+    const result = await answerNote(note, accept);
+    answered.set(note.id, result);
+    setBusyId(null);
+    socialChanged();
+    emit();
+  }
+
   const shownUnread = list.unread;
   return (
     <div className={styles.root} ref={root}>
@@ -186,31 +212,64 @@ export function NotificationBell() {
             <p className={styles.empty}>Nothing yet. Requests, cheers, group and mock interview news show up here.</p>
           ) : (
             <ul className={styles.list}>
-              {list.items.map((note) => (
-                <li key={note.id}>
-                  <Link
-                    href={noteHref(note)}
-                    className={styles.item}
-                    data-new={!note.read || undefined}
-                    prefetch={false}
-                    onClick={() => setOpen(false)}
-                  >
-                    <span
-                      className={styles.face}
-                      style={avatarStyle(note.actor?.color ?? "blue") as CSSProperties | undefined}
-                      aria-hidden="true"
+              {list.items.map((note) => {
+                const done = answered.get(note.id);
+                const canAnswer = !done && noteCanAnswer(note);
+                return (
+                  <li key={note.id} className={styles.entry}>
+                    <Link
+                      href={noteHref(note)}
+                      className={styles.item}
+                      data-new={!note.read || undefined}
+                      prefetch={false}
+                      onClick={() => {
+                        setOpen(false);
+                        socialChanged();
+                      }}
                     >
-                      {note.actor && isAvatarArt(note.actor.art) ? (
-                        <AvatarArt art={note.actor.art} />
-                      ) : (
-                        (note.actor?.name[0] ?? "?").toUpperCase()
-                      )}
-                    </span>
-                    <span className={styles.text}>{noteText(note)}</span>
-                    <span className={styles.when}>{ago(note.at, now)}</span>
-                  </Link>
-                </li>
-              ))}
+                      <span
+                        className={styles.face}
+                        style={avatarStyle(note.actor?.color ?? "blue") as CSSProperties | undefined}
+                        aria-hidden="true"
+                      >
+                        {note.actor && isAvatarArt(note.actor.art) ? (
+                          <AvatarArt art={note.actor.art} />
+                        ) : (
+                          (note.actor?.name[0] ?? "?").toUpperCase()
+                        )}
+                      </span>
+                      <span className={styles.text}>{noteText(note)}</span>
+                      <span className={styles.when}>{ago(note.at, now)}</span>
+                    </Link>
+                    {canAnswer && (
+                      <div className={styles.actions}>
+                        <button
+                          type="button"
+                          className={styles.accept}
+                          disabled={busyId !== null}
+                          onClick={() => void answer(note, true)}
+                        >
+                          {busyId === note.id ? "…" : "Accept"}
+                        </button>
+                        <button
+                          type="button"
+                          className={styles.decline}
+                          disabled={busyId !== null}
+                          onClick={() => void answer(note, false)}
+                        >
+                          Decline
+                        </button>
+                      </div>
+                    )}
+                    {done && (
+                      <p className={styles.done} data-ok={done.ok || undefined} role="status">
+                        {done.ok ? "✓ " : ""}
+                        {done.text}
+                      </p>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>

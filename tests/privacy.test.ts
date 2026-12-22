@@ -47,6 +47,10 @@ const NOT_CALLED: Record<string, { only: string; why: string }> = {
     only: "lib/profile/publicCard.ts",
     why: "the link to a GitHub profile on a public page, never fetched",
   },
+  "schema.org": {
+    only: "app/questions/[id]/[[...slug]]/page.tsx",
+    why: "the vocabulary name inside the question page's structured data, never fetched",
+  },
   "meet.google.com": {
     only: "app/mock/peer/PeerView.tsx",
     why: "an example call link shown as a form placeholder, never fetched",

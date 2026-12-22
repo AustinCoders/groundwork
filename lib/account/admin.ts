@@ -27,6 +27,8 @@ export interface AdminReport {
   note: string;
   resolved: boolean;
   resolution: string | null;
+  message: string;
+  qa: { kind: "q" | "a"; id: number; question: number; text: string; deleted: boolean } | null;
   reporter: { username: string; name: string };
   reported: {
     id: string;
@@ -63,6 +65,20 @@ export function readAdmin(value: unknown): AdminView {
         note: text(r.note, 500),
         resolved: r.resolved === true,
         resolution: typeof r.resolution === "string" ? text(r.resolution, 20) : null,
+        message: text(r.message, 500),
+        qa:
+          isPlainObject(r.qa) &&
+          (r.qa.kind === "q" || r.qa.kind === "a") &&
+          typeof r.qa.id === "number" &&
+          typeof r.qa.question === "number"
+            ? {
+                kind: r.qa.kind,
+                id: r.qa.id,
+                question: r.qa.question,
+                text: text(r.qa.text, 500),
+                deleted: r.qa.deleted === true,
+              }
+            : null,
         reporter: { username: text(reporter.username, 30), name: text(reporter.name, 60) },
         reported: {
           id: reported.id,
@@ -140,6 +156,7 @@ export const amIAdmin = () =>
     twoStep: isPlainObject(d) && d.two_step === true,
   }));
 export const loadAdmin = () => call("admin_overview", undefined, readAdmin);
+export const deleteQaPost = (kind: "q" | "a", target: number) => call("admin_qa_delete", { kind, target }, status);
 export const resolveReport = (id: number, resolution: "dismissed" | "warned" | "suspended") =>
   call("admin_resolve", { report_id: id, resolution }, status);
 export const suspendUser = (target: string, days: number, reason: string) =>

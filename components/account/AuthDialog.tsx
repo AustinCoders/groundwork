@@ -1164,7 +1164,11 @@ export function AuthDialog({
                 )}
                 {((step === "email" && intent === "sign-up") || step === "create") && (
                   <p className={styles.fine}>
-                    By creating an account you agree to how we handle your data in the{" "}
+                    By creating an account you agree to the{" "}
+                    <Link href="/terms" onClick={onClose}>
+                      terms of use
+                    </Link>{" "}
+                    and to how we handle your data in the{" "}
                     <Link href="/privacy" onClick={onClose}>
                       privacy note
                     </Link>

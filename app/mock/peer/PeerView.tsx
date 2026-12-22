@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { SignInGate } from "@/components/account/SignInGate";
 import { ConfirmDialog } from "@/components/Modal";
 import { loadOverview, type NetResult, type NetworkFace } from "@/lib/account/network";
+import { useSocialRefresh } from "@/lib/account/live";
 import { useAccount } from "@/lib/account/session";
 import {
   answerPeer,
@@ -115,6 +116,8 @@ function Peers() {
       live = false;
     };
   }, [userId]);
+
+  useSocialRefresh(reload, Boolean(userId));
 
   async function act(task: () => Promise<NetResult<string>>) {
     setBusy(true);

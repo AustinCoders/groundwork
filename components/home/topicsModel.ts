@@ -26,12 +26,14 @@ export interface Glyph {
 const CATEGORY_TONE: Record<string, string> = {
   languages: "yellow",
   web: "blue",
+  mobile: "pink",
   backend: "green",
   data: "teal",
   cs: "orange",
   devops: "purple",
   engineering: "red",
   ai: "ink",
+  career: "indigo",
   [HUB]: "red",
 };
 

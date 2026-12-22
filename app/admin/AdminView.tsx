@@ -6,6 +6,7 @@ import { ConfirmDialog } from "@/components/Modal";
 import {
   amIAdmin,
   loadAdmin,
+  deleteQaPost,
   resolveReport,
   suspendUser,
   type AdminReport,
@@ -188,6 +189,9 @@ function Admin() {
                     busy={busy}
                     onDismiss={() => void run(() => resolveReport(r.id, "dismissed"), "Report dismissed.")}
                     onWarn={() => void run(() => resolveReport(r.id, "warned"), "Marked as warned.")}
+                    onDeletePost={() =>
+                      r.qa && void run(() => deleteQaPost(r.qa?.kind ?? "q", r.qa?.id ?? 0), "Post deleted.")
+                    }
                     onSuspend={(days) => {
                       setReason(`${REASONS[r.reason] ?? r.reason}`);
                       setSuspending({ report: r, days });
@@ -322,12 +326,14 @@ function ReportRow({
   onDismiss,
   onWarn,
   onSuspend,
+  onDeletePost,
 }: {
   report: AdminReport;
   busy: boolean;
   onDismiss: () => void;
   onWarn: () => void;
   onSuspend: (days: number) => void;
+  onDeletePost: () => void;
 }) {
   const r = report;
   return (
@@ -343,6 +349,27 @@ function ReportRow({
         <strong>{REASONS[r.reason] ?? r.reason}</strong>
         {r.note && <> — {r.note}</>}
       </p>
+      {r.message && (
+        <blockquote className={styles.quoted}>
+          <span className={people.hint}>Chat message:</span> {r.message}
+        </blockquote>
+      )}
+      {r.qa && (
+        <blockquote className={styles.quoted}>
+          <span className={people.hint}>
+            {r.qa.kind === "q" ? "Question" : "Answer"}
+            {r.qa.deleted ? " (deleted)" : ""}:
+          </span>{" "}
+          {r.qa.text}{" "}
+          <a
+            href={`/questions/${r.qa.question}${r.qa.kind === "a" ? `#answer-${r.qa.id}` : ""}`}
+            target="_blank"
+            rel="noopener"
+          >
+            Open
+          </a>
+        </blockquote>
+      )}
       <p className={people.hint}>
         Reported by {r.reporter.name || r.reporter.username} · {date(r.at)}
         {r.reported.joined && ` · account made ${date(r.reported.joined)}`}
@@ -354,6 +381,11 @@ function ReportRow({
         <button type="button" className={people.btn} disabled={busy} onClick={onWarn}>
           Mark warned
         </button>
+        {r.qa && !r.qa.deleted && (
+          <button type="button" className={people.btnDanger} disabled={busy} onClick={onDeletePost}>
+            Delete {r.qa.kind === "q" ? "question" : "answer"}
+          </button>
+        )}
         {[1, 7, 30].map((days) => (
           <button key={days} type="button" className={people.btnDanger} disabled={busy} onClick={() => onSuspend(days)}>
             Suspend {days}d

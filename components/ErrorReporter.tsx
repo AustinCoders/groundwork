@@ -1,12 +1,27 @@
 "use client";
 
 import { useEffect } from "react";
+import { reloadForNewDeploy } from "@/lib/chunkReload";
 import { errorTrackingEnabled } from "@/lib/errorTracking";
 
 const ENDPOINT = "/api/client-error";
 const MAX_REPORTS_PER_SESSION = 5;
 
 export function ErrorReporter() {
+  useEffect(() => {
+    const onChunkError = (event: ErrorEvent) => reloadForNewDeploy(`${event.message} ${event.error?.name ?? ""}`);
+    const onChunkRejection = (event: PromiseRejectionEvent) => {
+      const reason = event.reason;
+      reloadForNewDeploy(reason instanceof Error ? `${reason.name} ${reason.message}` : String(reason));
+    };
+    window.addEventListener("error", onChunkError);
+    window.addEventListener("unhandledrejection", onChunkRejection);
+    return () => {
+      window.removeEventListener("error", onChunkError);
+      window.removeEventListener("unhandledrejection", onChunkRejection);
+    };
+  }, []);
+
   useEffect(() => {
     if (errorTrackingEnabled) return;
     let sent = 0;

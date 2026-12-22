@@ -17,6 +17,29 @@ import { redisNotes } from "@/content/redis-notes";
 import { kubernetesNotes } from "@/content/kubernetes-notes";
 import { dsaNotes } from "@/content/dsa-notes";
 import { architectureNotes } from "@/content/architecture-notes";
+import { csharpNotes } from "@/content/csharp-notes";
+import { internetNotes } from "@/content/internet-notes";
+import { tailwindNotes } from "@/content/tailwind-notes";
+import { stateManagementNotes } from "@/content/state-management-notes";
+import { frontendMachineCodingNotes } from "@/content/frontend-machine-coding-notes";
+import { restApiNotes } from "@/content/rest-api-notes";
+import { springBootNotes } from "@/content/spring-boot-notes";
+import { pythonBackendNotes } from "@/content/python-backend-notes";
+import { microservicesNotes } from "@/content/microservices-notes";
+import { postgresqlNotes } from "@/content/postgresql-notes";
+import { pythonDataNotes } from "@/content/python-data-notes";
+import { oopLldNotes } from "@/content/oop-lld-notes";
+import { discreteMathNotes } from "@/content/discrete-math-notes";
+import { linuxNotes } from "@/content/linux-notes";
+import { awsNotes } from "@/content/aws-notes";
+import { ciCdNotes } from "@/content/ci-cd-notes";
+import { cleanCodeNotes } from "@/content/clean-code-notes";
+import { agileNotes } from "@/content/agile-notes";
+import { llmAppsNotes } from "@/content/llm-apps-notes";
+import { mlBasicsNotes } from "@/content/ml-basics-notes";
+import { reactNativeNotes } from "@/content/react-native-notes";
+import { flutterNotes } from "@/content/flutter-notes";
+import { aptitudeNotes } from "@/content/aptitude-notes";
 import { interviewNotes } from "@/lib/interviewContent";
 import { practice as practiceData } from "@/content/practice";
 import type { Chapter, ChapterMeta, Exercise, LevelId, NotesFile, Topic } from "@/content/types";
@@ -41,6 +64,29 @@ const NOTES_BY_TOPIC: Record<string, NotesFile> = {
   kubernetes: kubernetesNotes,
   dsa: dsaNotes,
   architecture: architectureNotes,
+  csharp: csharpNotes,
+  internet: internetNotes,
+  tailwind: tailwindNotes,
+  "state-management": stateManagementNotes,
+  "frontend-machine-coding": frontendMachineCodingNotes,
+  "rest-api": restApiNotes,
+  "spring-boot": springBootNotes,
+  "python-backend": pythonBackendNotes,
+  microservices: microservicesNotes,
+  postgresql: postgresqlNotes,
+  "python-data": pythonDataNotes,
+  "oop-lld": oopLldNotes,
+  "discrete-math": discreteMathNotes,
+  linux: linuxNotes,
+  aws: awsNotes,
+  "ci-cd": ciCdNotes,
+  "clean-code": cleanCodeNotes,
+  agile: agileNotes,
+  "llm-apps": llmAppsNotes,
+  "ml-basics": mlBasicsNotes,
+  "react-native": reactNativeNotes,
+  flutter: flutterNotes,
+  aptitude: aptitudeNotes,
   interview: interviewNotes,
 };
 

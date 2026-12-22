@@ -51,10 +51,31 @@ no page loads — and errors fall back to `/api/client-error`, which writes them
 npm run check   # typecheck + lint + format + spelling + tests
 ```
 
-Or individually: `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run spell`,
-`npm test`. GitHub Actions runs `npm run check`, then `npm run build` and `npm run test:e2e` (a small browser smoke spec), on every pull request and on every push to `main` (`.github/workflows/check.yml`). Run them locally before you push too.
+Or individually: `npm run typecheck`, `npm run lint`, `npm run comments`, `npm run format:check`,
+`npm run spell`, `npm test`. GitHub Actions runs `npm run check`, then `npm run build` and `npm run test:e2e` (a small browser smoke spec), on every pull request and on every push to `main` or `develop` (`.github/workflows/check.yml`). Run them locally before you push too.
 
-A pre-commit hook runs eslint, prettier and the spell checker over staged files only.
+A pre-commit hook runs eslint, prettier and the spell checker over staged files only; a pre-push hook runs the comments check.
+
+## Branches and releases
+
+The full rules are in the [rule book](docs/RULEBOOK.md). In short:
+
+| Branch                          | What it is                                                                                                                                                  |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `main`                          | Production. Vercel deploys every commit to groundwork.austincoders.com. Only the AustinCoders account merges into it, from `develop` or a `hotfix/` branch. |
+| `develop`                       | The next release. Every pull request targets it; Vercel builds a preview for each push.                                                                     |
+| `feature/…`, `fix/…`, `chore/…` | One task each, cut from `develop` and deleted after merging.                                                                                                |
+| `hotfix/…`                      | An urgent production fix, cut from `main` and merged back into `develop` the same day.                                                                      |
+
+```bash
+git switch develop && git pull
+git switch -c feature/my-change
+npm run check && npm run build && npm run test:e2e
+git push -u origin feature/my-change   # then open a pull request into develop
+```
+
+Nobody pushes directly to `main` or `develop`. A release is a pull request from `develop` into `main`;
+new database migrations go to production before that merge, and each release is tagged `vYYYY.MM.DD`.
 
 ## Layout
 
@@ -64,6 +85,8 @@ components/   the page frames, reader/, practice/, and shared widgets
 content/      the notes themselves — chapters, exercises, interview rounds, topic metadata
 lib/          storage, content helpers, code runners, gamification, fonts
 tests/        content integrity — every chapter and exercise is checked structurally
+supabase/     database migrations and edge functions for accounts
+docs/         the rule book, content standard, roadmap and handoff notes
 ```
 
 Adding a chapter means adding it to the topic's notes file in `content/`; routes, search index,
@@ -94,6 +117,11 @@ CodeMirror 6 · Pyodide · sql.js · Supabase (optional accounts) · Vitest · d
 
 [docs/ROADMAP.md](docs/ROADMAP.md) — what is left to build and in what order, with the numbers the
 audit measured.
+
+## Contributing
+
+Read the [rule book](docs/RULEBOOK.md) before your first change, and
+[docs/content-standard.md](docs/content-standard.md) before writing a chapter.
 
 ## Licence
 

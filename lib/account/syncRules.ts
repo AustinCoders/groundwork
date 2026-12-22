@@ -37,6 +37,10 @@ const EXACT: Record<string, MergeStrategy> = {
   "groundwork:challenges": { kind: "record" },
   "groundwork:cards": { kind: "record" },
   "groundwork:feed-posted": { kind: "record" },
+  "groundwork:my-cards": { kind: "record" },
+  "groundwork:my-decks": { kind: "record" },
+  "groundwork:tracker": { kind: "record" },
+  "groundwork:quiz-runs": { kind: "list", time: "at", order: "asc", cap: 100 },
 };
 
 const PREFIXES: [string, MergeStrategy][] = [

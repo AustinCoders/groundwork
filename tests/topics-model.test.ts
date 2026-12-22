@@ -140,7 +140,7 @@ describe("the home topic model", () => {
       TOPIC_CATEGORIES
     );
     const glyph = lineGlyph(layout, "languages")!;
-    expect(glyph.dots).toHaveLength(8);
+    expect(glyph.dots).toHaveLength(9);
     for (const dot of glyph.dots) {
       expect(dot.x).toBeGreaterThanOrEqual(0);
       expect(dot.x).toBeLessThanOrEqual(40);
@@ -150,7 +150,7 @@ describe("the home topic model", () => {
     expect(glyph.dots.filter((dot) => dot.lit)).toHaveLength(1);
     expect(glyph.lines).toMatch(/^M[\d. -]+L[\d. -]+/);
     expect(lineGlyph(layout, "nowhere")).toBeNull();
-    expect(lineGlyph(layout, "ai")!.dots).toHaveLength(1);
+    expect(lineGlyph(layout, "ai")!.dots).toHaveLength(3);
   });
 
   it("gives every category its own accent colour token and an unknown one the fallback", () => {

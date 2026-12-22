@@ -11,6 +11,8 @@ import { useProgressValue } from "@/lib/hooks";
 import { progress } from "@/lib/storage";
 import { AvatarFace } from "./AccountChip";
 import { NotificationBell } from "./NotificationBell";
+import { MessagesLink } from "./MessagesLink";
+import { PeopleLink } from "./PeopleLink";
 import styles from "./menu.module.css";
 
 type Overlay = "look" | null;
@@ -118,6 +120,8 @@ export function AccountMenu({ compact }: { compact?: boolean }) {
 
   return (
     <div className={styles.root} ref={root}>
+      <PeopleLink />
+      <MessagesLink />
       <NotificationBell />
       <button
         ref={trigger}

@@ -35,11 +35,12 @@ export const archComingSoon: Chapter = {
 <tr><td>HTML, Docker, GraphQL</td><td>0</td><td>22 each</td><td>0</td></tr>
 <tr><td>Redis</td><td>0</td><td>21</td><td>0</td></tr>
 <tr><td>Python, Java, C++, Rust, Ruby, Go, MongoDB, DBMS, Networks, Operating Systems, Claude &amp; AI tools</td><td>0</td><td>None planned yet</td><td>0</td></tr>
+<tr><td>C# &amp; .NET, Internet &amp; Web Fundamentals, Tailwind CSS, State Management, Frontend Machine Coding, REST API Design, Spring Boot, FastAPI &amp; Django, Microservices &amp; Queues, PostgreSQL &amp; ORMs, Python for Data, OOP &amp; Low-Level Design, Discrete Math, Linux &amp; Command Line, AWS, CI/CD &amp; GitHub Actions, Clean Code &amp; Code Review, Agile &amp; Scrum, Building LLM Apps, Machine Learning Basics, React Native, Flutter, Aptitude &amp; Reasoning</td><td>0</td><td>425</td><td>0</td></tr>
 </tbody>
 </table></div>
 
 <p class="sub">
-  253 chapters written, 358 outlined. By chapter that is 38% of the plan; by topic it is 7 of 32.
+  253 chapters written, 783 outlined. By chapter that is 24% of the plan; by topic it is 7 of 55.
 </p>
 
 <figure>

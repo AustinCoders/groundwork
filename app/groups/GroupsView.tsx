@@ -6,6 +6,7 @@ import type { TopicTrack } from "@/app/progress/progressModel";
 import { SignInGate } from "@/components/account/SignInGate";
 import { ConfirmDialog } from "@/components/Modal";
 import { leaderboard, loadOverview, weekCount, type NetResult } from "@/lib/account/network";
+import { useSocialRefresh } from "@/lib/account/live";
 import { useAccount } from "@/lib/account/session";
 import {
   answerGroup,
@@ -23,6 +24,7 @@ import { useToday } from "@/lib/profile/useStudy";
 import { SITE_URL } from "@/lib/site";
 import people from "@/app/people/people.module.css";
 import { GroupGoal, GroupRace, GroupToday } from "./GroupExtras";
+import { GroupClasses, GroupPlanPanel } from "./GroupLive";
 import styles from "./groups.module.css";
 
 type Note = { ok: boolean; text: string } | null;
@@ -93,6 +95,8 @@ function Groups({ tracks }: { tracks: TopicTrack[] }) {
       live = false;
     };
   }, [userId]);
+
+  useSocialRefresh(reload, Boolean(userId));
 
   useEffect(() => {
     if (!groups) return;
@@ -230,6 +234,13 @@ function Groups({ tracks }: { tracks: TopicTrack[] }) {
                   </span>
                 </div>
                 {group.about && <p className={styles.about}>{group.about}</p>}
+                {group.role !== "pending" && (
+                  <div className={people.row}>
+                    <Link href={`/messages?group=${group.id}`} className={people.btnPrimary} prefetch={false}>
+                      <span aria-hidden="true">💬</span>&nbsp;Group chat
+                    </Link>
+                  </div>
+                )}
 
                 {group.role === "pending" ? (
                   <div className={styles.waiting}>
@@ -251,7 +262,10 @@ function Groups({ tracks }: { tracks: TopicTrack[] }) {
                         {group.pending.map((face) => (
                           <div key={face.username} className={styles.requestRow}>
                             <span>
-                              <strong>{face.name}</strong> <span className={people.handle}>@{face.username}</span>
+                              <Link href={`/people/${face.username}`} className={people.nameLink} prefetch={false}>
+                                <strong>{face.name}</strong>
+                              </Link>{" "}
+                              <span className={people.handle}>@{face.username}</span>
                             </span>
                             <button
                               type="button"
@@ -287,7 +301,15 @@ function Groups({ tracks }: { tracks: TopicTrack[] }) {
                           data-me={row.me || undefined}
                         >
                           <span className={people.rank}>{i === 0 && row.week > 0 ? "🏆" : i + 1}</span>
-                          <span className={people.boardName}>{row.name}</span>
+                          <span className={people.boardName}>
+                            {row.me ? (
+                              row.name
+                            ) : (
+                              <Link href={`/people/${row.username}`} className={people.nameLink} prefetch={false}>
+                                {row.name}
+                              </Link>
+                            )}
+                          </span>
                           <span className={people.boardStreak} title="Day streak">
                             🔥 {row.streak}
                           </span>
@@ -309,6 +331,8 @@ function Groups({ tracks }: { tracks: TopicTrack[] }) {
                       ))}
                     </ol>
 
+                    <GroupClasses group={group} />
+                    <GroupPlanPanel group={group} />
                     <GroupRace group={group} busy={busy} act={act} />
 
                     {link && (

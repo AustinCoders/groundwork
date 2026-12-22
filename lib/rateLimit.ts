@@ -23,3 +23,8 @@ export function overRateLimit(req: Request, name: string, max: number, windowMs 
   seen.count += 1;
   return seen.count > max;
 }
+
+export function crossSite(req: Request): boolean {
+  const site = req.headers.get("sec-fetch-site");
+  return site !== null && site !== "same-origin" && site !== "none";
+}

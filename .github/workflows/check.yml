@@ -3,7 +3,7 @@ run-name: Check ${{ github.ref_name }}
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   pull_request:
   workflow_dispatch:
 

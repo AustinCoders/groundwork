@@ -65,11 +65,11 @@ export function icsFor(mock: CalendarMock, now: number = Date.now()): string {
   return lines.map(fold).join("\r\n") + "\r\n";
 }
 
-export function downloadIcs(mock: CalendarMock): void {
+export function downloadIcs(mock: CalendarMock, filename = "groundwork-mock-interview.ics"): void {
   const url = URL.createObjectURL(new Blob([icsFor(mock)], { type: "text/calendar" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = "groundwork-mock-interview.ics";
+  link.download = filename;
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
