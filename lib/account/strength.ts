@@ -72,8 +72,8 @@ export function passwordStrength(value: string, hints: readonly string[] = []): 
   if (isCommonPassword(value)) {
     return { score: 0, label: LABELS[0], tip: "That is one of the first passwords attackers try. Choose another." };
   }
-  if (value.length < 8) {
-    return { score: 0, label: LABELS[0], tip: "Use at least 8 characters." };
+  if (value.length < 10) {
+    return { score: 0, label: LABELS[0], tip: "Use at least 10 characters." };
   }
 
   let score = value.length >= 16 ? 3 : value.length >= 12 ? 2 : 1;

@@ -24,9 +24,9 @@ describe("passwordStrength", () => {
     expect(passwordStrength("")).toEqual({ score: 0, label: "", tip: null });
   });
 
-  it("calls anything under 8 characters too weak", () => {
+  it("calls anything under 10 characters too weak", () => {
     expect(passwordStrength("a1b2c3").score).toBe(0);
-    expect(passwordStrength("a1b2c3").tip).toMatch(/8 characters/);
+    expect(passwordStrength("a1b2c3").tip).toMatch(/10 characters/);
   });
 
   it("scores common passwords zero, even with digits added", () => {

@@ -62,7 +62,7 @@ function NewPassword({ next }: { next: string }) {
   return (
     <form className={styles.status} onSubmit={save} noValidate>
       <h1>Choose a new password</h1>
-      <p>Use at least 8 characters, with a letter and a number.</p>
+      <p>Use at least 10 characters, with a small letter, a capital letter and a number.</p>
       <PasswordField
         label="New password"
         value={password}

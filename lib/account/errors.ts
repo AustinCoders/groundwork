@@ -6,7 +6,8 @@ const BY_CODE: Record<string, string> = {
   email_not_confirmed: "Confirm your email first: open the link we sent you, then sign in.",
   user_already_exists: "An account with this email already exists. Sign in instead, or reset your password.",
   email_exists: "An account with this email already exists. Sign in instead, or reset your password.",
-  weak_password: "Choose a stronger password: at least 8 characters, with letters and numbers.",
+  weak_password:
+    "Choose a stronger password: at least 10 characters, with a small letter, a capital letter and a number.",
   same_password: "The new password must be different from the old one.",
   over_email_send_rate_limit: "Too many emails were sent just now. Wait a minute, then try again.",
   over_request_rate_limit: "Too many attempts in a short time. Wait a minute, then try again.",
@@ -152,8 +153,9 @@ export interface PasswordCheck {
 
 export function passwordChecks(value: string): PasswordCheck[] {
   return [
-    { label: "At least 8 characters", met: value.length >= 8 },
-    { label: "A letter", met: /[A-Za-z]/.test(value) },
+    { label: "At least 10 characters", met: value.length >= 10 },
+    { label: "A small letter", met: /[a-z]/.test(value) },
+    { label: "A capital letter", met: /[A-Z]/.test(value) },
     { label: "A number", met: /\d/.test(value) },
   ];
 }
@@ -162,7 +164,8 @@ export function passwordProblem(value: string, personal: readonly string[] = [])
   if (!value) return "Choose a password.";
   if (value.length > 72) return "Keep it under 72 characters.";
   if (value !== value.trim()) return "Remove the space at the start or end of the password.";
-  if (!passwordChecks(value).every((c) => c.met)) return "Use at least 8 characters, with a letter and a number.";
+  if (!passwordChecks(value).every((c) => c.met))
+    return "Use at least 10 characters, with a small letter, a capital letter and a number.";
   const lower = value.toLowerCase();
   const own = personal
     .flatMap((part) => (part.trim().toLowerCase().split("@")[0] ?? "").split(/[^\p{L}\p{N}]+/u))

@@ -194,7 +194,11 @@ describe("form checks", () => {
     expect(passwordProblem("short1")).not.toBeNull();
     expect(passwordProblem("letters only here")).not.toBeNull();
     expect(passwordProblem("12345678")).not.toBeNull();
-    expect(passwordProblem("groundwork1")).toBeNull();
+    expect(passwordProblem("groundwork17")).not.toBeNull();
+    expect(passwordProblem("GROUNDWORK17")).not.toBeNull();
+    expect(passwordProblem("Groundwork")).not.toBeNull();
+    expect(passwordProblem("Ground17")).not.toBeNull();
+    expect(passwordProblem("Groundwork17")).toBeNull();
     expect(passwordProblem(`a1${"x".repeat(80)}`)).not.toBeNull();
     expect(codeProblem("12345")).not.toBeNull();
     expect(codeProblem("123456")).toBeNull();
@@ -233,11 +237,11 @@ describe("form checks", () => {
   });
 
   it("keeps spaces at the ends and personal details out of a new password", () => {
-    expect(passwordProblem(" groundwork1")).toMatch(/space/);
-    expect(passwordProblem("akshat2026!", ["akshat@example.com"])).toMatch(/name and email/);
+    expect(passwordProblem(" Groundwork17")).toMatch(/space/);
+    expect(passwordProblem("Akshat2026!x", ["akshat@example.com"])).toMatch(/name and email/);
     expect(passwordProblem("Ada lovelace 1815", ["", "Ada Lovelace"])).toMatch(/name and email/);
-    expect(passwordProblem("pink ocean 1815", ["ada.lovelace@example.com", "Ada Lovelace"])).toBeNull();
-    expect(passwordProblem("lovelace1815", ["lovelace@example.com"])).toMatch(/name and email/);
+    expect(passwordProblem("Pink ocean 1815", ["ada.lovelace@example.com", "Ada Lovelace"])).toBeNull();
+    expect(passwordProblem("Lovelace1815", ["lovelace@example.com"])).toMatch(/name and email/);
   });
 
   it("turns auth errors into plain sentences", () => {
