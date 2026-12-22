@@ -1251,3 +1251,4 @@ anys
 jscodeshift
 tsmigr
 unreviewable
+tsmono

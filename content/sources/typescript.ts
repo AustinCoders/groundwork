@@ -1050,4 +1050,41 @@ export const typescriptSources: TopicSources = {
         "A codemod tool that converts a JavaScript project to TypeScript that compiles, by renaming files and adding types, any, and suppression comments through plugins.",
     },
   ],
+  "ts-monorepo-setups": [
+    {
+      label: "TypeScript Handbook: Project References",
+      url: "https://www.typescriptlang.org/docs/handbook/project-references.html",
+      kind: "docs",
+      backs:
+        "references and composite across projects, consuming a referenced project through its declaration files, build mode (tsc -b) with its up-to-date checks, and the ban on circular references.",
+    },
+    {
+      label: "TSConfig reference: customConditions",
+      url: "https://www.typescriptlang.org/tsconfig/#customConditions",
+      kind: "docs",
+      backs:
+        "customConditions adds extra condition names that the compiler matches when it reads a package's exports or imports field, under node16, nodenext or bundler resolution.",
+    },
+    {
+      label: "Node.js documentation: Modules, Packages",
+      url: "https://nodejs.org/api/packages.html",
+      kind: "docs",
+      backs:
+        "The exports field and conditional exports matched in key order, the default condition, and user-defined conditions enabled with the --conditions flag.",
+    },
+    {
+      label: "pnpm documentation: Workspace",
+      url: "https://pnpm.io/workspaces",
+      kind: "docs",
+      backs:
+        "pnpm-workspace.yaml, the workspace: protocol, and how workspace:*, workspace:^ and workspace:~ ranges are replaced with real versions when a package is packed or published.",
+    },
+    {
+      label: "npm documentation: Workspaces",
+      url: "https://docs.npmjs.com/cli/v11/using-npm/workspaces",
+      kind: "docs",
+      backs:
+        "The workspaces field in the root package.json, linking each workspace into node_modules by package name on install, and running scripts in workspaces.",
+    },
+  ],
 };

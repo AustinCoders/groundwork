@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsMonorepoSetups } from "./typescript/ts-monorepo-setups";
 import { tsMigratingJs } from "./typescript/ts-migrating-js";
 import { tsDecorators } from "./typescript/ts-decorators";
 import { tsStructuralVsNominal } from "./typescript/ts-structural-vs-nominal";
@@ -74,17 +75,7 @@ export const typescriptNotes: NotesFile = {
       subtitle: "",
       body: "",
     },
-    {
-      id: "ts-monorepo-setups",
-      num: "A7",
-      title: "Monorepo & multi-package setups",
-      short: "Monorepo setups",
-      levels: ["advanced"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsMonorepoSetups,
     tsMigratingJs,
     {
       id: "ts-compiler-api",
