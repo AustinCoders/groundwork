@@ -14,7 +14,7 @@ A free study site for JavaScript and interview prep: notes, runnable exercises, 
 
 ## Policy
 
-- Two long-lived branches: `main` (production) and `develop` (next release). The full process is in `docs/WORKFLOW.md`.
+- Two long-lived branches: `main` (production) and `develop` (next release). Every rule for branches, commits, reviews, releases, the database and secrets is in `docs/RULEBOOK.md`; follow it.
 - Do each task on its own `feature/<name>` (or `fix/`, `chore/`) branch cut from an up-to-date `develop`; never commit to `main` or `develop` directly.
 - Merge finished branches into `develop` and push `origin` (the AustinCoders remote); then delete the branch locally and on GitHub. Only the AustinCoders account merges `develop` into `main`, and production migrations are applied before that merge.
 - Commit, push or merge only when the user asks; commits stay authored as akshataustin, with no AI co-author trailer.
