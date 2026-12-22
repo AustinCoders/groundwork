@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import {
   activateScripts,
   enhanceCodeBlocks,
+  enhancePredictBlocks,
   enhanceTables,
   enhanceTryBlocks,
   markNoSmooth,
@@ -21,6 +22,7 @@ export function useChapterBody(chapterId: string) {
     enhanceCodeBlocks(el);
     enhanceTables(el);
     enhanceTryBlocks(el);
+    enhancePredictBlocks(el);
     markNoSmooth(el);
     const stopNarration = setupNarration(el.closest("article") ?? el);
     const stopScrollRegions = makeScrollRegions(el);

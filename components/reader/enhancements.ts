@@ -102,24 +102,81 @@ export function enhanceTryBlocks(container: HTMLElement) {
     if (block.closest(ISLAND) || block.querySelector(".try__run")) return;
     const pre = block.querySelector("pre");
     if (!pre) return;
-    const code = (pre as HTMLElement).innerText;
+    const original = pre.innerHTML;
+    const originalText = pre.innerText;
 
     const btn = el("button", "btn try__run", "▶ Run this");
     btn.type = "button";
+    const tools = el("div", "try__tools");
+    const edit = el("button", "try__tool", "Edit the code");
+    edit.type = "button";
+    edit.setAttribute("aria-pressed", "false");
+    const reset = el("button", "try__tool", "Reset");
+    reset.type = "button";
+    reset.hidden = true;
+    tools.appendChild(edit);
+    tools.appendChild(reset);
     const out = el("div", "demo__term");
     out.hidden = true;
     block.appendChild(btn);
+    block.appendChild(tools);
     block.appendChild(out);
 
-    let running: { stop: () => void } | null = null;
+    const editing = () => pre.getAttribute("contenteditable") === "plaintext-only";
+    const showReset = () => {
+      reset.hidden = pre.innerText === originalText;
+    };
+
+    edit.addEventListener("click", () => {
+      if (editing()) {
+        pre.removeAttribute("contenteditable");
+        pre.removeAttribute("role");
+        pre.removeAttribute("aria-label");
+        edit.textContent = "Edit the code";
+        edit.setAttribute("aria-pressed", "false");
+        return;
+      }
+      pre.setAttribute("contenteditable", "plaintext-only");
+      pre.setAttribute("spellcheck", "false");
+      pre.setAttribute("role", "textbox");
+      pre.setAttribute("aria-multiline", "true");
+      pre.setAttribute("aria-label", "Code you can edit, then run");
+      edit.textContent = "Stop editing";
+      edit.setAttribute("aria-pressed", "true");
+      pre.focus();
+    });
+
+    pre.addEventListener("input", showReset);
+
+    reset.addEventListener("click", () => {
+      pre.innerHTML = original;
+      reset.hidden = true;
+      out.hidden = true;
+      out.innerHTML = "";
+      btn.textContent = "▶ Run this";
+      edit.focus();
+    });
+
+    const terminal = consoleRunner(out);
 
     btn.addEventListener("click", () => {
+      btn.disabled = true;
+      btn.textContent = "Running…";
+      terminal.run(pre.innerText, () => {
+        btn.disabled = false;
+        btn.textContent = "Run again";
+      });
+    });
+  });
+}
+
+function consoleRunner(out: HTMLElement) {
+  let running: { stop: () => void } | null = null;
+  return {
+    run(code: string, done: () => void) {
       if (running) running.stop();
       out.hidden = false;
       out.innerHTML = "";
-      btn.disabled = true;
-      btn.textContent = "Running…";
-
       running = run({
         code,
         timeout: 3000,
@@ -134,10 +191,101 @@ export function enhanceTryBlocks(container: HTMLElement) {
         },
         onDone: () => {
           running = null;
-          btn.disabled = false;
-          btn.textContent = "Run again";
           if (!out.children.length) out.appendChild(el("div", "dim", "(no output)"));
+          done();
         },
+      });
+    },
+  };
+}
+
+export function enhancePredictBlocks(container: HTMLElement) {
+  Array.from(container.querySelectorAll<HTMLElement>(".predict")).forEach((block, blockIndex) => {
+    if (block.closest(ISLAND) || block.hasAttribute("data-ready")) return;
+    const answer = block.dataset.answer;
+    const list = block.querySelector<HTMLElement>(".predict__choices");
+    const why = block.querySelector<HTMLElement>(".predict__why");
+    if (!answer || !list || !why) return;
+    const items = Array.from(list.querySelectorAll<HTMLLIElement>(":scope > li[data-choice]"));
+    if (!items.some((item) => item.dataset.choice === answer)) return;
+
+    block.setAttribute("data-ready", "");
+    block.setAttribute("data-speech-exclude", "");
+    list.setAttribute("role", "list");
+    why.hidden = true;
+    const status = el("p", "predict__status");
+    status.id = `predict-status-${blockIndex}`;
+    status.setAttribute("aria-live", "polite");
+    why.parentNode?.insertBefore(status, why);
+
+    const pre = block.querySelector("pre");
+    const tools = el("div", "predict__tools");
+    const again = el("button", "try__tool", "Try again");
+    again.type = "button";
+    const runIt = el("button", "try__tool", "Run it to check");
+    runIt.type = "button";
+    tools.appendChild(again);
+    if (pre) tools.appendChild(runIt);
+    tools.hidden = true;
+    const out = el("div", "demo__term");
+    out.hidden = true;
+    why.after(tools);
+    tools.after(out);
+    const terminal = consoleRunner(out);
+
+    const buttons = items.map((item, index) => {
+      const button = el("button", "predict__choice");
+      button.type = "button";
+      button.setAttribute("aria-describedby", status.id);
+      const letter = el("span", "predict__letter", String.fromCharCode(65 + index));
+      letter.setAttribute("aria-hidden", "true");
+      button.appendChild(letter);
+      const text = el("span", "predict__text");
+      while (item.firstChild) text.appendChild(item.firstChild);
+      button.appendChild(text);
+      item.appendChild(button);
+      return button;
+    });
+
+    const rightIndex = items.findIndex((item) => item.dataset.choice === answer);
+
+    const choose = (picked: number) => {
+      const right = picked === rightIndex;
+      items.forEach((item, index) => {
+        item.classList.toggle("is-right", index === rightIndex);
+        item.classList.toggle("is-wrong", index === picked && !right);
+        buttons[index].disabled = true;
+        buttons[index].setAttribute("aria-pressed", String(index === picked));
+      });
+      status.textContent = right ? "Right." : `Not quite. The answer is ${String.fromCharCode(65 + rightIndex)}.`;
+      status.classList.toggle("is-right", right);
+      why.hidden = false;
+      tools.hidden = false;
+      again.focus();
+    };
+
+    buttons.forEach((button, index) => button.addEventListener("click", () => choose(index)));
+
+    again.addEventListener("click", () => {
+      items.forEach((item, index) => {
+        item.classList.remove("is-right", "is-wrong");
+        buttons[index].disabled = false;
+        buttons[index].removeAttribute("aria-pressed");
+      });
+      status.textContent = "";
+      status.classList.remove("is-right");
+      why.hidden = true;
+      tools.hidden = true;
+      out.hidden = true;
+      out.innerHTML = "";
+      buttons[0].focus();
+    });
+
+    runIt.addEventListener("click", () => {
+      if (!pre) return;
+      runIt.disabled = true;
+      terminal.run(pre.innerText, () => {
+        runIt.disabled = false;
       });
     });
   });

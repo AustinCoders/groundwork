@@ -43,6 +43,8 @@ const PROSE_MONO_USERS = [
   ".prose th",
   ".prose figcaption::before",
   ".prose .qa .q::before",
+  ".prose .predict__ask",
+  ".prose .predict__letter",
 ];
 
 const CHAPTER_FILES = [

@@ -377,13 +377,6 @@ export const jsSources: TopicSources = {
         "The step that sets this for a call: lexical for arrows, untouched in strict mode, boxed or replaced by the global object otherwise.",
     },
     {
-      label: "MDN: Function.prototype.bind()",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/bind",
-      kind: "docs",
-      backs:
-        "Documents that bind returns a new function with a fixed this that later call, apply or bind cannot change.",
-    },
-    {
       label: "MDN: Arrow function expressions",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions",
       kind: "docs",
@@ -394,6 +387,19 @@ export const jsSources: TopicSources = {
       url: "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#the_value_of_this_within_the_handler",
       kind: "docs",
       backs: "States that inside a non-arrow listener, this is the element the listener was attached to.",
+    },
+    {
+      label: "MDN: Window.setTimeout(), The this problem",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout",
+      kind: "docs",
+      backs: "States that a non-arrow timer callback runs with this set to globalThis, which is window in browsers.",
+    },
+    {
+      label: "ECMAScript Language Specification: EvaluateCall",
+      url: "https://tc39.es/ecma262/#sec-evaluatecall",
+      kind: "spec",
+      backs:
+        "The step that takes this from the base of a property reference, which a value produced by an operator no longer has.",
     },
   ],
   closures: [
