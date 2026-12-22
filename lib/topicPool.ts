@@ -50,6 +50,7 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["ts-monorepo-setups", () => import("@/content/typescript/quiz/ts-monorepo-setups")],
   ["ts-compiler-api", () => import("@/content/typescript/quiz/ts-compiler-api")],
   ["ts-fullstack-type-safety", () => import("@/content/typescript/quiz/ts-fullstack-type-safety")],
+  ["ts-build-performance", () => import("@/content/typescript/quiz/ts-build-performance")],
 ]);
 
 export function topicPoolChapterIds(): string[] {

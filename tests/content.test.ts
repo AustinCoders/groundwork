@@ -116,23 +116,25 @@ describe("syllabus wiring", () => {
 
 describe("reading time", () => {
   const writtenChapter = chapters("js").find((ch) => ch.ready);
-  const outlineChapter = chapters("typescript").find((ch) => !ch.ready);
+  const outlineChapter = topics()
+    .flatMap((topic) => chapters(topic.id))
+    .find((ch) => !ch.ready);
 
   it("gives an unwritten chapter 0 minutes and keeps the floor for a written one", () => {
-    expect(outlineChapter, "expected an unwritten typescript chapter to test against").toBeDefined();
+    expect(outlineChapter, "expected an unwritten chapter in some topic to test against").toBeDefined();
     expect(writtenChapter, "expected a written js chapter to test against").toBeDefined();
     expect(readTime(outlineChapter!)).toBe(0);
     expect(readTime(writtenChapter!)).toBeGreaterThan(0);
   });
 
   it("excludes unwritten chapters from totalTime", () => {
-    expect(outlineChapter, "expected an unwritten typescript chapter to test against").toBeDefined();
+    expect(outlineChapter, "expected an unwritten chapter in some topic to test against").toBeDefined();
     expect(writtenChapter, "expected a written js chapter to test against").toBeDefined();
     expect(totalTime([writtenChapter!, outlineChapter!])).toBe(readTime(writtenChapter!));
   });
 
   it("keeps a level's chapter and exercise counts to its ready chapters, for a synthetic mixed-ready level", () => {
-    expect(outlineChapter, "expected an unwritten typescript chapter to test against").toBeDefined();
+    expect(outlineChapter, "expected an unwritten chapter in some topic to test against").toBeDefined();
     expect(writtenChapter, "expected a written js chapter to test against").toBeDefined();
 
     const mixedReadyLevel = [writtenChapter!, outlineChapter!];

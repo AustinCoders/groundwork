@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsBuildPerformance } from "./typescript/ts-build-performance";
 import { tsFullstackTypeSafety } from "./typescript/ts-fullstack-type-safety";
 import { tsCompilerApi } from "./typescript/ts-compiler-api";
 import { tsMonorepoSetups } from "./typescript/ts-monorepo-setups";
@@ -66,17 +67,7 @@ export const typescriptNotes: NotesFile = {
     tsTypeLevelProgramming,
     tsDecorators,
     tsStructuralVsNominal,
-    {
-      id: "ts-build-performance",
-      num: "A6",
-      title: "Type-checking performance",
-      short: "Type-check performance",
-      levels: ["advanced"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsBuildPerformance,
     tsMonorepoSetups,
     tsMigratingJs,
     tsCompilerApi,

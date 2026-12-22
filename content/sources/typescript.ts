@@ -1168,4 +1168,48 @@ export const typescriptSources: TopicSources = {
         "Describes z.codec with decode and encode functions, and z.decode / z.encode for converting between a wire format such as an ISO string and a Date.",
     },
   ],
+  "ts-build-performance": [
+    {
+      label: "TypeScript wiki: Performance",
+      url: "https://github.com/microsoft/TypeScript/wiki/Performance",
+      kind: "docs",
+      backs:
+        "Advice to prefer interfaces over intersections, annotate return types, use incremental builds and skipLibCheck, and investigate with --extendedDiagnostics and --generateTrace.",
+    },
+    {
+      label: "TypeScript wiki: Performance Tracing",
+      url: "https://github.com/microsoft/TypeScript/wiki/Performance-Tracing",
+      kind: "docs",
+      backs:
+        "How to produce trace.json and types.json with --generateTrace, open them in a trace viewer, and read checker events to find slow types.",
+    },
+    {
+      label: "microsoft/typescript-analyze-trace",
+      url: "https://github.com/microsoft/typescript-analyze-trace",
+      kind: "code",
+      backs:
+        "The @typescript/analyze-trace tool: reports hot spots and duplicate packages from a --generateTrace directory, with thresholds set by --forceMillis and --skipMillis.",
+    },
+    {
+      label: "TSConfig Reference: incremental and tsBuildInfoFile",
+      url: "https://www.typescriptlang.org/tsconfig/#incremental",
+      kind: "docs",
+      backs:
+        "Documents incremental, tsBuildInfoFile, assumeChangesOnlyAffectDirectDependencies, isolatedDeclarations and the other options this chapter sets.",
+    },
+    {
+      label: "TypeScript 5.5 release notes: isolated declarations",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html",
+      kind: "docs",
+      backs:
+        "Introduces isolatedDeclarations: exported declarations must have types readable from the file alone, so tools other than tsc can generate declaration files.",
+    },
+    {
+      label: "microsoft/typescript-go repository",
+      url: "https://github.com/microsoft/typescript-go",
+      kind: "code",
+      backs:
+        "Source of the native port of the TypeScript compiler and language service to Go, the code behind @typescript/native-preview and TypeScript 7.",
+    },
+  ],
 };

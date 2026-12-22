@@ -1256,3 +1256,7 @@ toks
 tsapi
 pnig
 tsfull
+cand
+extendeddiagnostics
+generatetrace
+tsperf
