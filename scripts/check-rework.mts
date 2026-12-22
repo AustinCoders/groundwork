@@ -99,7 +99,7 @@ if (body.includes("`") || body.includes("${"))
   problems.push("the body contains a backtick or ${, which breaks the template string");
 problems.push(...predictBlockProblems(body));
 const predicts = body.split('<div class="predict"').length - 1;
-const tries = body.split('<div class="try">').length - 1;
+const tries = (body.match(/<div class="try"[\s>]/g) ?? []).length;
 const figures = (body.match(/<svg[\s\S]*?<\/svg>/g) ?? []).length;
 if (predicts < 2) problems.push(`only ${predicts} predict blocks; need 2 to 4`);
 if (tries < 1) problems.push("no try block");
@@ -166,7 +166,8 @@ for (const [index, match] of blocks.entries()) {
   const source = decode(match[3]);
   const isTs = /data-lang="ts"/.test(attrs);
   const code = isTs
-    ? ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText
+    ? ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } })
+        .outputText
     : source;
   const output = await runCode(code);
   notes.push(`--- ${match[1]} block ${index + 1} printed:\n${output.join("\n") || "(nothing)"}`);

@@ -1238,3 +1238,11 @@ tsadvgen
 emial
 tslevel
 twoslash
+addinitializer
+emitdecoratormetadata
+newtype
+paramtypes
+tsbrand
+tsdeco
+untranspiled
+usra

@@ -925,4 +925,85 @@ export const typescriptSources: TopicSources = {
         "The type challenges collection, whose test cases are written as tuples of Expect<Equal<...>> checks, with @ts-expect-error marking inputs that must be rejected.",
     },
   ],
+  "ts-structural-vs-nominal": [
+    {
+      label: "TypeScript Handbook: Type Compatibility",
+      url: "https://www.typescriptlang.org/docs/handbook/type-compatibility.html",
+      kind: "docs",
+      backs:
+        "TypeScript compares types structurally; private and protected class members must come from the same class to be compatible; enum values from different enum types are incompatible while numbers fit numeric enums.",
+    },
+    {
+      label: "TypeScript Handbook: Symbols (unique symbol)",
+      url: "https://www.typescriptlang.org/docs/handbook/symbols.html",
+      kind: "docs",
+      backs:
+        "unique symbol is a subtype of symbol allowed on const declarations, and each reference to a unique symbol has its own identity, so two of them are not interchangeable.",
+    },
+    {
+      label: "TypeScript Handbook: Classes",
+      url: "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+      kind: "docs",
+      backs:
+        "TypeScript private is checked at compile time only and can be reached with bracket access, while JavaScript #private fields stay private at run time.",
+    },
+    {
+      label: "MDN: Private properties",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_properties",
+      kind: "docs",
+      backs:
+        "Private fields exist only on objects the class constructed, and the #field in obj check tells real instances from look-alikes without throwing.",
+    },
+    {
+      label: "TypeScript Handbook: Narrowing (type predicates)",
+      url: "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      kind: "docs",
+      backs:
+        "A function returning a type predicate such as s is Email narrows its argument in the branch where it returned true.",
+    },
+    {
+      label: "Zod documentation: branded types",
+      url: "https://zod.dev/api",
+      kind: "docs",
+      backs:
+        "A schema's .brand() attaches a brand to the inferred output type only; parse returns the same run-time value, and the brand is a static construct.",
+    },
+  ],
+  "ts-decorators": [
+    {
+      label: "TypeScript 5.0 release notes: Decorators",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html",
+      kind: "docs",
+      backs:
+        "TypeScript 5.0 supports the standard decorators proposal: the (value, context) signature, typing decorators with ClassMethodDecoratorContext, and how they differ from experimentalDecorators.",
+    },
+    {
+      label: "TypeScript 5.2 release notes: Decorator Metadata",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html",
+      kind: "docs",
+      backs:
+        "Decorator metadata: the context.metadata object, its attachment as Symbol.metadata on the class, and the need for a Symbol.metadata polyfill where the runtime lacks it.",
+    },
+    {
+      label: "TypeScript Handbook: Decorators (experimentalDecorators)",
+      url: "https://www.typescriptlang.org/docs/handbook/decorators.html",
+      kind: "docs",
+      backs:
+        "The legacy decorator signatures, parameter decorators, evaluation top-down and application bottom-up, and emitDecoratorMetadata with reflect-metadata.",
+    },
+    {
+      label: "TC39 proposal: Decorators",
+      url: "https://github.com/tc39/proposal-decorators",
+      kind: "spec",
+      backs:
+        "The standard decorator design: the context object (kind, name, static, private, access, addInitializer), field initializers, and the accessor keyword.",
+    },
+    {
+      label: "TC39 proposal: Decorator Metadata",
+      url: "https://github.com/tc39/proposal-decorator-metadata",
+      kind: "spec",
+      backs:
+        "A metadata object shared by a class's decorators, exposed as Symbol.metadata, with a subclass's object inheriting from its parent's through the prototype chain.",
+    },
+  ],
 };

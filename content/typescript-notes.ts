@@ -1,4 +1,6 @@
 import type { NotesFile } from "./types";
+import { tsDecorators } from "./typescript/ts-decorators";
+import { tsStructuralVsNominal } from "./typescript/ts-structural-vs-nominal";
 import { tsTypeLevelProgramming } from "./typescript/ts-type-level-programming";
 import { tsAdvancedGenerics } from "./typescript/ts-advanced-generics";
 import { tsConditionalRecursiveTypes } from "./typescript/ts-conditional-recursive-types";
@@ -58,28 +60,8 @@ export const typescriptNotes: NotesFile = {
     tsAdvancedGenerics,
     tsConditionalRecursiveTypes,
     tsTypeLevelProgramming,
-    {
-      id: "ts-decorators",
-      num: "A4",
-      title: "Decorators & metadata",
-      short: "Decorators & metadata",
-      levels: ["advanced"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
-    {
-      id: "ts-structural-vs-nominal",
-      num: "A5",
-      title: "Structural vs nominal typing tradeoffs",
-      short: "Structural vs nominal",
-      levels: ["advanced"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsDecorators,
+    tsStructuralVsNominal,
     {
       id: "ts-build-performance",
       num: "A6",
