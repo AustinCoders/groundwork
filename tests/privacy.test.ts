@@ -29,15 +29,15 @@ const UPSTREAMS = [
   },
 ];
 
-const NOT_CALLED: Record<string, { only: string; why: string }> = {
+const NOT_CALLED: Record<string, { only: string | string[]; why: string }> = {
   "leetcode.com": {
     only: "app/company-questions/coding/[id]/page.tsx",
     why: "a plain link to the original problem statement, never fetched",
   },
   localhost: { only: "lib/site.ts", why: "the site's own address when it runs locally" },
   "www.linkedin.com": {
-    only: "app/account/profile/PublicSection.tsx",
-    why: "a share link the reader opens themselves, never fetched",
+    only: ["app/account/profile/PublicSection.tsx", "lib/certificates.ts"],
+    why: "share and add-to-profile links the reader opens themselves, never fetched",
   },
   "x.com": {
     only: "app/account/profile/PublicSection.tsx",
@@ -97,7 +97,8 @@ describe("the privacy page", () => {
       if (named.has(host)) continue;
       const allowed = NOT_CALLED[host];
       expect(allowed, `${host} appears in ${[...files].join(", ")} but has no row in this test`).toBeDefined();
-      expect([...files], `${host} is meant to appear only in ${allowed.only} (${allowed.why})`).toEqual([allowed.only]);
+      const only = [allowed.only].flat().sort();
+      expect([...files].sort(), `${host} is meant to appear only in ${only.join(", ")} (${allowed.why})`).toEqual(only);
     }
   });
 

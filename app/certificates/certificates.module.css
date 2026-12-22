@@ -1,0 +1,33 @@
+.track {
+  display: grid;
+  gap: 10px;
+}
+
+.track[data-done] {
+  border-color: var(--primary);
+}
+
+.claim {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.claim label {
+  flex: 1 1 240px;
+}
+
+.ok,
+.problem {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.ok {
+  color: var(--success);
+}
+
+.problem {
+  color: var(--danger);
+}
