@@ -845,4 +845,47 @@ export const typescriptSources: TopicSources = {
         "extends constraints on infer type variables, so a pattern matches only when the captured type satisfies the constraint.",
     },
   ],
+  "ts-advanced-generics": [
+    {
+      label: "TypeScript 4.7 release notes: optional variance annotations",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html",
+      kind: "docs",
+      backs:
+        "The in and out modifiers on type parameters, what covariance and contravariance mean for them, that annotations are checked, and that they are for specific cases rather than everyday use.",
+    },
+    {
+      label: "TypeScript 3.4 release notes: higher order type inference from generic functions",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html",
+      kind: "docs",
+      backs:
+        "Passing generic functions to a generic function such as pipe or compose keeps the result generic instead of inferring unknown, and the conditions under which this applies.",
+    },
+    {
+      label: "TypeScript 2.6 release notes: strict function types",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html",
+      kind: "docs",
+      backs:
+        "strictFunctionTypes checks parameters contravariantly, while parameters of method and constructor declarations stay bivariant.",
+    },
+    {
+      label: "TypeScript Handbook: More on Functions",
+      url: "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      kind: "docs",
+      backs:
+        "Overload signatures and the implementation signature, preferring union parameters to overloads where possible, and inference of type arguments in generic calls.",
+    },
+    {
+      label: "TypeScript Handbook: Generics",
+      url: "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+      kind: "docs",
+      backs: "Generic constraints with extends and using one type parameter in the constraint of another.",
+    },
+    {
+      label: "TypeScript wiki: Performance",
+      url: "https://github.com/microsoft/TypeScript/wiki/Performance",
+      kind: "docs",
+      backs:
+        "Measuring type-check cost with --extendedDiagnostics and traces, and writing types that are cheaper to check, such as named interfaces and explicit return types.",
+    },
+  ],
 };
