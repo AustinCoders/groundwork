@@ -500,4 +500,48 @@ export const typescriptSources: TopicSources = {
         "NoInfer<T> blocks inference from the position it wraps, so a value is checked against T without widening it; the older workaround is a second type parameter.",
     },
   ],
+  "ts-utility-types": [
+    {
+      label: "TypeScript Handbook: Utility Types",
+      url: "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+      kind: "docs",
+      backs:
+        "Reference for every built-in utility: Partial, Required, Readonly, Record, Pick, Omit, Exclude, Extract, NonNullable, Parameters, ReturnType, InstanceType, Awaited and the string helpers.",
+    },
+    {
+      label: "TypeScript Handbook: Typeof Type Operator",
+      url: "https://www.typescriptlang.org/docs/handbook/2/typeof-types.html",
+      kind: "docs",
+      backs:
+        "Explains typeof in a type position, shows ReturnType<typeof f>, and the error when a function value is passed where a type is expected.",
+    },
+    {
+      label: "TypeScript Handbook: Indexed Access Types",
+      url: "https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html",
+      kind: "docs",
+      backs:
+        'Covers reading a property type with T["key"], indexing with unions and keyof, and T[number] for the element type of an array.',
+    },
+    {
+      label: "TypeScript Handbook: Template Literal Types",
+      url: "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+      kind: "docs",
+      backs:
+        "Describes the intrinsic string manipulation types Uppercase, Lowercase, Capitalize and Uncapitalize, built into the compiler.",
+    },
+    {
+      label: "TypeScript 3.5 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html",
+      kind: "docs",
+      backs:
+        "Announces the Omit helper type in the standard library, defined in terms of Pick and Exclude over keyof T.",
+    },
+    {
+      label: "MDN: Object.freeze()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze",
+      kind: "docs",
+      backs:
+        "Explains that freezing is shallow, that writes to a frozen object throw a TypeError in strict mode, and shows a deep freeze written by recursion.",
+    },
+  ],
 };
