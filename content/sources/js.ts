@@ -606,43 +606,46 @@ export const jsSources: TopicSources = {
   ],
   "basic-async": [
     {
-      label: "MDN: Using promises",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
-      kind: "docs",
-      backs:
-        "Covers chaining, returning promises from then callbacks, error propagation and the callback nesting that promises replaced.",
-    },
-    {
-      label: "ECMAScript Language Specification: Promise Objects",
-      url: "https://tc39.es/ecma262/#sec-promise-objects",
+      label: "HTML Standard: Event loop processing model",
+      url: "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop-processing-model",
       kind: "spec",
-      backs: "Defines the three promise states and that a settled promise never changes state again.",
+      backs:
+        "Each turn takes one task from a chosen task queue, performs a microtask checkpoint that runs microtasks until the queue is empty, then updates the rendering when there is a rendering opportunity.",
     },
     {
       label: "HTML Standard: Timers",
       url: "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timers",
       kind: "spec",
-      backs: "Specifies setTimeout and setInterval as queuing a task after at least the given delay.",
+      backs:
+        "setTimeout queues a task after at least the given delay, timers with equal or shorter delays set earlier run first, and nested timers past level five are raised to 4 ms.",
     },
     {
-      label: "Node.js docs: util.promisify(original)",
-      url: "https://nodejs.org/api/util.html#utilpromisifyoriginal",
+      label: "ECMAScript Language Specification: Promise Objects",
+      url: "https://tc39.es/ecma262/#sec-promise-objects",
+      kind: "spec",
+      backs:
+        "Defines the pending, fulfilled and rejected states, that a settled promise never changes again, and that reactions run as jobs rather than synchronously.",
+    },
+    {
+      label: "MDN: Using promises",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
       kind: "docs",
-      backs: "Describes the common error-first callback style, an (err, value) callback passed as the last argument.",
+      backs:
+        "Covers chaining, returning promises from then callbacks, error propagation to catch, recovering after a catch, and the callback nesting that promises replaced.",
+    },
+    {
+      label: "MDN: Promise.all()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+      kind: "docs",
+      backs:
+        "Promise.all fulfils with results in input order and rejects as soon as any input rejects, with that first reason; Promise.allSettled reports every outcome instead.",
     },
     {
       label: "MDN: Using the Fetch API",
       url: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
       kind: "docs",
       backs:
-        "States that fetch rejects only on network failure, so HTTP error statuses must be checked with response.ok.",
-    },
-    {
-      label: "MDN: JSON.stringify()",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
-      kind: "docs",
-      backs:
-        "Lists what JSON.stringify drops or converts: undefined, functions and symbols, plus the error on circular references.",
+        "fetch does not reject on HTTP error statuses such as 404, so code checks response.ok, and the body is read separately with methods such as response.json().",
     },
   ],
   "errors-tools": [
