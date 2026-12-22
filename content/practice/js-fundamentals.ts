@@ -303,42 +303,26 @@ export const jsFundamentals: Exercise[] = [
 {
     id: "ex-class-extends",
     chapter: "prototypes-oop",
-    level: "advanced",
-    title: "extends, super, and the chain",
-    brief:
-      '<p>Build two classes:</p><ul><li><code>Animal</code> — takes a <code>name</code>, and <code>speak()</code> returns <code>"Rex makes a sound"</code></li><li><code>Dog extends Animal</code> — also takes a <code>breed</code>, and its <code>speak()</code> returns the parent\'s sentence plus <code>" — woof"</code></li></ul><p>Call <code>super()</code> before touching <code>this</code>, and reuse the parent method with <code>super.speak()</code> instead of retyping it.</p>',
-    starter:
-      'class Animal {\n  // TODO: constructor(name) and speak()\n}\n\nclass Dog /* TODO: extends */ {\n  // TODO: constructor(name, breed) and speak()\n}\n\nconst rex = new Dog("Rex", "lab");\nconsole.log(rex.speak());          // "Rex makes a sound — woof"\nconsole.log(rex instanceof Animal); // true\n',
+    level: "intermediate",
+    title: "An error hierarchy with extends and super",
+    brief: "<p>Real code extends <code>Error</code> more than any other class. Build a small hierarchy.</p><ul><li><code>AppError extends Error</code>: <code>constructor(message, { code = \"APP_ERROR\", cause } = {})</code>. Pass <code>message</code> and the <code>cause</code> to <code>super</code> only when a cause was given (so <code>\"cause\" in err</code> is false otherwise). Store <code>code</code>. Set <code>name</code> to the name of the class actually being constructed, so subclasses are named correctly without repeating themselves.</li><li><code>toJSON()</code> on the prototype returns <code>{ name, code, message }</code>.</li><li><code>static wrap(err, code = \"WRAPPED\")</code>: return <code>err</code> unchanged if it is already an <code>AppError</code> (any subclass included); otherwise return a new <code>AppError</code> whose message is <code>err.message</code> for an <code>Error</code> or <code>String(err)</code> for anything else, with that <code>code</code> and <code>err</code> as the cause.</li><li><code>NotFoundError extends AppError</code>: <code>constructor(resource, id)</code> gives the message <code>\"user 7 not found\"</code> for <code>(\"user\", 7)</code>, code <code>\"NOT_FOUND\"</code>, and stores <code>resource</code> and <code>id</code>.</li></ul>",
+    starter: "class AppError extends Error {\n  constructor(message, { code = \"APP_ERROR\", cause } = {}) {\n    // TODO: super first, then name and code\n  }\n  toJSON() {\n    // TODO\n  }\n  static wrap(err, code = \"WRAPPED\") {\n    // TODO\n  }\n}\n\nclass NotFoundError extends AppError {\n  // TODO\n}\n\nconst e = new NotFoundError(\"user\", 7);\nconsole.log(String(e));                 // \"NotFoundError: user 7 not found\"\nconsole.log(e instanceof AppError);     // true\nconsole.log(JSON.stringify(e));         // {\"name\":\"NotFoundError\",\"code\":\"NOT_FOUND\",\"message\":\"user 7 not found\"}\n",
     hints: [
-      "In a subclass constructor, super(name) must run before any use of `this` — the object does not exist yet.",
-      "super.speak() calls the parent version of the method you are currently overriding.",
+      "In a derived constructor nothing may touch this before super runs, so the first line is super(message) or super(message, { cause }). Choose between them with cause === undefined.",
+      "new.target is the class named after new, even while AppError's constructor runs for a NotFoundError, so this.name = new.target.name names every subclass. NotFoundError's constructor calls super(resource + \" \" + id + \" not found\", { code: \"NOT_FOUND\" }) and then stores its own fields.",
+      "In wrap, err instanceof AppError is true for subclasses too. For the rest, pick the message with err instanceof Error ? err.message : String(err), and build new AppError(message, { code, cause: err }).",
     ],
-    solution:
-      'class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n  speak() {\n    return this.name + " makes a sound";\n  }\n}\n\nclass Dog extends Animal {\n  constructor(name, breed) {\n    super(name);\n    this.breed = breed;\n  }\n  speak() {\n    return super.speak() + " — woof";\n  }\n}\n',
+    solution: "class AppError extends Error {\n  constructor(message, { code = \"APP_ERROR\", cause } = {}) {\n    if (cause === undefined) super(message);\n    else super(message, { cause });\n    this.name = new.target.name;\n    this.code = code;\n  }\n  toJSON() {\n    return { name: this.name, code: this.code, message: this.message };\n  }\n  static wrap(err, code = \"WRAPPED\") {\n    if (err instanceof AppError) return err;\n    const message = err instanceof Error ? err.message : String(err);\n    return new AppError(message, { code, cause: err });\n  }\n}\n\nclass NotFoundError extends AppError {\n  constructor(resource, id) {\n    super(resource + \" \" + id + \" not found\", { code: \"NOT_FOUND\" });\n    this.resource = resource;\n    this.id = id;\n  }\n}\n",
     tests: [
-      {
-        name: "Animal speaks",
-        body: 'assert.equal(new Animal("Rex").speak(), "Rex makes a sound");',
-      },
-      {
-        name: "Dog extends the sentence",
-        body: 'assert.equal(new Dog("Rex", "lab").speak(), "Rex makes a sound — woof");',
-      },
-      {
-        name: "the constructor stores both fields",
-        body: 'const d = new Dog("Rex", "lab");\nassert.equal(d.name, "Rex");\nassert.equal(d.breed, "lab");',
-      },
-      {
-        name: "the prototype chain is wired",
-        body: 'const d = new Dog("Rex", "lab");\nassert.ok(d instanceof Dog);\nassert.ok(d instanceof Animal);\nassert.equal(Object.getPrototypeOf(Dog.prototype), Animal.prototype);',
-      },
-      {
-        name: "speak lives on the prototype, not the instance",
-        body: 'const d = new Dog("Rex", "lab");\nassert.ok(!Object.prototype.hasOwnProperty.call(d, "speak"));',
-      },
-      { name: "an Animal is not a Dog", body: "const a = new Animal(\"Rex\");\nassert.ok(!(a instanceof Dog));" },
-      { name: "two Dog instances keep separate fields", body: "const a = new Dog(\"Rex\", \"lab\");\nconst b = new Dog(\"Fido\", \"pug\");\nassert.equal(a.name, \"Rex\");\nassert.equal(b.name, \"Fido\");\nassert.equal(a.breed, \"lab\");\nassert.equal(b.breed, \"pug\");" },
-      { name: "Dog.prototype.speak is a different function from Animal.prototype.speak", body: "assert.notEqual(Dog.prototype.speak, Animal.prototype.speak);" },
+      { name: "an AppError is a real Error with a name, message and default code", body: "const e = new AppError(\"boom\");\nassert.ok(e instanceof Error);\nassert.equal(e.name, \"AppError\");\nassert.equal(e.message, \"boom\");\nassert.equal(e.code, \"APP_ERROR\");\nassert.equal(String(e), \"AppError: boom\");" },
+      { name: "code and cause are kept, and there is no cause unless one is given", body: "const root = new Error(\"disk\");\nconst e = new AppError(\"save failed\", { code: \"IO\", cause: root });\nassert.equal(e.code, \"IO\");\nassert.equal(e.cause, root);\nassert.equal(\"cause\" in new AppError(\"x\"), false);" },
+      { name: "NotFoundError builds its message and code and keeps its fields", body: "const e = new NotFoundError(\"user\", 7);\nassert.equal(e.message, \"user 7 not found\");\nassert.equal(e.code, \"NOT_FOUND\");\nassert.equal(e.resource, \"user\");\nassert.equal(e.id, 7);" },
+      { name: "the chain is wired: NotFoundError, AppError, Error", body: "const e = new NotFoundError(\"post\", 1);\nassert.ok(e instanceof NotFoundError);\nassert.ok(e instanceof AppError);\nassert.ok(e instanceof Error);\nassert.equal(Object.getPrototypeOf(NotFoundError.prototype), AppError.prototype);\nassert.equal(Object.getPrototypeOf(NotFoundError), AppError);" },
+      { name: "every subclass is named after itself, even one with no constructor", body: "class Conflict extends AppError {}\nassert.equal(new NotFoundError(\"a\", 1).name, \"NotFoundError\");\nassert.equal(new Conflict(\"taken\").name, \"Conflict\");\nassert.equal(String(new Conflict(\"taken\")), \"Conflict: taken\");" },
+      { name: "toJSON lives on the prototype and drives JSON.stringify", body: "const e = new NotFoundError(\"user\", 7);\nassert.equal(Object.hasOwn(e, \"toJSON\"), false);\nassert.equal(JSON.stringify(e), '{\"name\":\"NotFoundError\",\"code\":\"NOT_FOUND\",\"message\":\"user 7 not found\"}');" },
+      { name: "wrap returns AppErrors, subclasses included, unchanged", body: "const a = new AppError(\"a\");\nconst n = new NotFoundError(\"user\", 1);\nassert.equal(AppError.wrap(a), a);\nassert.equal(AppError.wrap(n), n);" },
+      { name: "wrap turns other errors and thrown values into AppErrors with a cause", body: "const te = new TypeError(\"bad type\");\nconst w = AppError.wrap(te, \"INPUT\");\nassert.ok(w instanceof AppError);\nassert.equal(w.message, \"bad type\");\nassert.equal(w.code, \"INPUT\");\nassert.equal(w.cause, te);\nconst s = AppError.wrap(\"plain string\");\nassert.equal(s.message, \"plain string\");\nassert.equal(s.code, \"WRAPPED\");\nassert.equal(s.cause, \"plain string\");" },
+      { name: "the stack is captured, and the class still cannot be called without new", body: "assert.type(new NotFoundError(\"a\", 1).stack, \"string\");\nlet name = \"\";\ntry { AppError(\"x\"); } catch (err) { name = err.name; }\nassert.equal(name, \"TypeError\");" },
     ],
   },
 {
@@ -2148,6 +2132,31 @@ export const jsFundamentals: Exercise[] = [
       { name: "types nest inside each other", body: "const src = new Map([[\"team\", new Set([\"ana\", \"raj\"])], [\"since\", new Date(1000)], [\"budget\", 5n]]);\nconst back = fromJSONText(toJSONText({ data: [src] }));\nconst m = back.data[0];\nassert.ok(m instanceof Map);\nassert.ok(m.get(\"team\") instanceof Set);\nassert.ok(m.get(\"team\").has(\"raj\"));\nassert.equal(m.get(\"since\").getTime(), 1000);\nassert.equal(m.get(\"budget\"), 5n);" },
       { name: "object keys in a map come back as equal-looking objects", body: "const back = fromJSONText(toJSONText(new Map([[{ id: 1 }, \"a\"]])));\nconst [[key, value]] = [...back];\nassert.deepEqual(key, { id: 1 });\nassert.equal(value, \"a\");" },
       { name: "empty collections round-trip", body: "const back = fromJSONText(toJSONText({ m: new Map(), s: new Set() }));\nassert.ok(back.m instanceof Map && back.m.size === 0);\nassert.ok(back.s instanceof Set && back.s.size === 0);" },
+    ],
+  },
+  {
+    id: "ex-mixin-events",
+    chapter: "prototypes-oop",
+    level: "intermediate",
+    title: "An events mixin for any class",
+    brief: "<p>Write <code>withEvents(Base)</code>, a subclass-factory mixin: it returns a new class that extends <code>Base</code> and adds three methods. <code>class Model extends withEvents(Record) {}</code> must still behave as a <code>Record</code>.</p><ul><li><code>on(type, fn)</code> registers a listener and returns a function that unregisters it. Registering the same function twice for one type keeps one registration.</li><li><code>off(type, fn)</code> removes it and returns <code>true</code> if it was registered, else <code>false</code>.</li><li><code>emit(type, ...args)</code> calls each listener of that type in registration order with <code>args</code> and with <code>this</code> set to the instance, and returns how many were called. Listeners registered when <code>emit</code> starts all run, even if one of them unregisters another.</li><li>Keep the listeners in a private field, so no keys are added to instances, and every instance has its own listeners.</li></ul>",
+    starter: "function withEvents(Base) {\n  return class extends Base {\n    // TODO: a private field for listeners, then on, off and emit\n  };\n}\n\nclass Record {\n  constructor(name) { this.name = name; }\n}\nclass Model extends withEvents(Record) {}\n\nconst m = new Model(\"user\");\nm.on(\"save\", function (v) { console.log(this.name + \" saved \" + v); });\nconsole.log(m.emit(\"save\", 1)); // logs \"user saved 1\", then 1\n",
+    hints: [
+      "A class expression can extend a parameter: return class extends Base { ... }. Without a constructor of its own, it forwards every argument to Base, so Record still receives name.",
+      "#listeners = new Map() gives each instance a map from type to a Set of functions. A Set keeps insertion order and ignores a second add of the same function.",
+      "In emit, copy the set first ([...set]) and loop over the copy, calling fn.apply(this, args), so changes made during the loop do not skip anyone. on returns () => this.off(type, fn).",
+    ],
+    solution: "function withEvents(Base) {\n  return class extends Base {\n    #listeners = new Map();\n\n    on(type, fn) {\n      if (!this.#listeners.has(type)) this.#listeners.set(type, new Set());\n      this.#listeners.get(type).add(fn);\n      return () => this.off(type, fn);\n    }\n\n    off(type, fn) {\n      const set = this.#listeners.get(type);\n      return set ? set.delete(fn) : false;\n    }\n\n    emit(type, ...args) {\n      const set = this.#listeners.get(type);\n      if (!set) return 0;\n      const snapshot = [...set];\n      for (const fn of snapshot) fn.apply(this, args);\n      return snapshot.length;\n    }\n  };\n}\n",
+    tests: [
+      { name: "the base class still works: constructor arguments, methods, instanceof", body: "class Record {\n  constructor(name) { this.name = name; }\n  hello() { return \"hi \" + this.name; }\n}\nclass Model extends withEvents(Record) {}\nconst m = new Model(\"ana\");\nassert.equal(m.name, \"ana\");\nassert.equal(m.hello(), \"hi ana\");\nassert.ok(m instanceof Record);\nassert.ok(m instanceof Model);" },
+      { name: "emit calls listeners with the arguments, in order, and returns the count", body: "const E = withEvents(class {});\nconst e = new E();\nconst seen = [];\ne.on(\"x\", (a, b) => seen.push(\"first \" + a + b));\ne.on(\"x\", (a) => seen.push(\"second \" + a));\nassert.equal(e.emit(\"x\", 1, 2), 2);\nassert.deepEqual(seen, [\"first 12\", \"second 1\"]);\nassert.equal(e.emit(\"nobody\"), 0);" },
+      { name: "this inside a listener is the instance", body: "class Named { constructor() { this.name = \"n\"; } }\nconst e = new (withEvents(Named))();\nlet got;\ne.on(\"go\", function () { got = this; });\ne.emit(\"go\");\nassert.equal(got, e);" },
+      { name: "on returns an unsubscribe function, and off reports what it removed", body: "const e = new (withEvents(class {}))();\nlet calls = 0;\nconst fn = () => calls++;\nconst stop = e.on(\"t\", fn);\ne.emit(\"t\");\nstop();\ne.emit(\"t\");\nassert.equal(calls, 1);\nassert.equal(e.off(\"t\", fn), false);\ne.on(\"t\", fn);\nassert.equal(e.off(\"t\", fn), true);\nassert.equal(e.off(\"other\", fn), false);" },
+      { name: "the same function registered twice runs once", body: "const e = new (withEvents(class {}))();\nlet calls = 0;\nconst fn = () => calls++;\ne.on(\"t\", fn);\ne.on(\"t\", fn);\nassert.equal(e.emit(\"t\"), 1);\nassert.equal(calls, 1);" },
+      { name: "instances do not share listeners, and types are separate", body: "const E = withEvents(class {});\nconst a = new E();\nconst b = new E();\nlet seen = \"\";\na.on(\"t\", () => { seen += \"a\"; });\nb.on(\"u\", () => { seen += \"b\"; });\nassert.equal(b.emit(\"t\"), 0);\nassert.equal(a.emit(\"u\"), 0);\na.emit(\"t\");\nassert.equal(seen, \"a\");" },
+      { name: "a listener that unsubscribes another during emit does not skip it", body: "const e = new (withEvents(class {}))();\nconst seen = [];\nlet stopSecond;\ne.on(\"t\", () => { seen.push(1); stopSecond(); });\nstopSecond = e.on(\"t\", () => seen.push(2));\nassert.equal(e.emit(\"t\"), 2);\nassert.deepEqual(seen, [1, 2]);\nassert.equal(e.emit(\"t\"), 1);" },
+      { name: "no keys are added to instances; the methods are on the mixin's prototype", body: "class Record { constructor(name) { this.name = name; } }\nconst M = withEvents(Record);\nconst m = new M(\"r\");\nm.on(\"t\", () => {});\nassert.deepEqual(Object.keys(m), [\"name\"]);\nassert.equal(Object.hasOwn(m, \"on\"), false);\nassert.equal(Object.getPrototypeOf(M.prototype), Record.prototype);" },
+      { name: "the mixin can be applied to two unrelated classes", body: "class A { kind() { return \"a\"; } }\nclass B { kind() { return \"b\"; } }\nconst a = new (withEvents(A))();\nconst b = new (withEvents(B))();\nlet out = \"\";\na.on(\"k\", function () { out += this.kind(); });\nb.on(\"k\", function () { out += this.kind(); });\na.emit(\"k\");\nb.emit(\"k\");\nassert.equal(out, \"ab\");" },
     ],
   },
 ];

@@ -1176,3 +1176,5 @@ fnadv
 memoizer
 loopable
 objdeep
+Subclassing
+subclassing

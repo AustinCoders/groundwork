@@ -826,38 +826,43 @@ export const jsSources: TopicSources = {
       label: "MDN: Inheritance and the prototype chain",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain",
       kind: "docs",
-      backs: "Explains property lookup walking the prototype chain until it reaches null.",
+      backs:
+        "Explains property lookup walking [[Prototype]] links until null, shadowing, constructor functions and their prototype property, and Object.create.",
     },
     {
       label: "ECMAScript Language Specification: OrdinaryGet",
       url: "https://tc39.es/ecma262/#sec-ordinaryget",
       kind: "spec",
-      backs: "The lookup algorithm: check own properties, then repeat on the result of [[GetPrototypeOf]].",
+      backs:
+        "The lookup algorithm: use an own property if there is one, otherwise get the parent with [[GetPrototypeOf]] and repeat, returning undefined at null.",
     },
     {
       label: "MDN: new operator",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/new",
       kind: "docs",
       backs:
-        "Lists the steps new performs: create an object, link its prototype, run the constructor with this, return the object.",
+        "Lists the steps new performs: create an object linked to the constructor's prototype, run the constructor with this, return the object unless an object was returned.",
+    },
+    {
+      label: "MDN: extends",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends",
+      kind: "docs",
+      backs:
+        "Documents that extends sets the prototype of both the child class and the child's prototype object, and covers subclassing built-in objects such as Array and Error.",
     },
     {
       label: "MDN: Private elements",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements",
       kind: "docs",
-      backs: "Documents #private fields and methods and the #field in obj check for a private name.",
-    },
-    {
-      label: "MDN: Static initialization blocks",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Static_initialization_blocks",
-      kind: "docs",
-      backs: "Documents static blocks that run once when the class is evaluated and can read private names.",
+      backs:
+        "Documents #private fields, methods and accessors, the TypeError when reading a private field the object lacks, and the #field in obj check.",
     },
     {
       label: "MDN: Symbol.hasInstance",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/hasInstance",
       kind: "docs",
-      backs: "Shows that instanceof calls a Symbol.hasInstance method, so its result can be customised.",
+      backs:
+        "Shows that instanceof calls a Symbol.hasInstance method on its right-hand side, so a class can customise its result.",
     },
   ],
   "async-properly": [

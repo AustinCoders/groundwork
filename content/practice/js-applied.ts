@@ -178,40 +178,26 @@ export const jsApplied: Exercise[] = [
     id: "ex-brand-check",
     chapter: "prototypes-oop",
     level: "intermediate",
-    title: "Brand a class with a private field check",
-    brief:
-      "<p>Give <code>Stack</code> a private field <code>#items</code> and a <code>static isStack(obj)</code> that returns <code>true</code> only for a real <code>Stack</code> instance — never for a look-alike plain object, even one with an <code>items</code> array on it.</p><ul><li>Use <code>#items in obj</code> inside <code>isStack</code>, not <code>instanceof</code></li><li><code>push(x)</code> adds to the top, <code>pop()</code> removes and returns the top item</li></ul>",
-    starter:
-      "class Stack {\n  #items = [];\n  push(x) {\n    // TODO\n  }\n  pop() {\n    // TODO\n  }\n  static isStack(obj) {\n    // TODO: true only for a real Stack instance\n  }\n}\n",
+    title: "A stack that knows its own kind",
+    brief: "<p>Write a <code>Stack</code> class whose items live in a private field <code>#items</code>, so nothing outside the class can read or change them.</p><ul><li><code>push(x)</code> returns the new size; <code>pop()</code> and <code>peek()</code> return the top item, or <code>undefined</code> when empty; a <code>size</code> getter.</li><li><code>static isStack(x)</code>: <code>true</code> only for objects built by <code>Stack</code> or a subclass. Look-alikes, objects made with <code>Object.create(Stack.prototype)</code>, proxies, <code>null</code> and primitives all give <code>false</code>, without throwing. Use a private brand check, not <code>instanceof</code>.</li><li><code>equals(other)</code>: <code>true</code> when <code>other</code> is a stack with the same items in the same order (compare with <code>===</code>); <code>false</code> for anything else, without throwing.</li><li><code>static from(iterable)</code>: a new stack of whatever class it is called on, pushing items in order.</li><li>Iterating a stack (<code>[...s]</code>) gives items bottom to top.</li></ul>",
+    starter: "class Stack {\n  #items = [];\n\n  push(x) {}\n  pop() {}\n  peek() {}\n  get size() {}\n  equals(other) {}\n  static isStack(x) {}\n  static from(iterable) {}\n  *[Symbol.iterator]() {}\n}\n\nconst s = Stack.from([1, 2, 3]);\nconsole.log(s.peek(), s.size);           // 3 3\nconsole.log(Stack.isStack({ items: [] })); // false\n",
     hints: [
-      "#items in obj throws if obj isn't an object at all — but for a plain {} it safely returns false rather than throwing.",
-      "push/pop are just Array.prototype.push/pop on the private field.",
+      "#items in x is the brand check, but it throws a TypeError when x is a primitive, so test typeof x === \"object\" && x !== null first.",
+      "Inside the class you may read other.#items for any other Stack, which is what equals needs: check isStack(other) first, then compare lengths and every item.",
+      "In static from, this is the class it was called on, so new this() builds a subclass when called as Sub.from(...). The iterator can be a generator method that does yield* this.#items.",
     ],
-    solution:
-      "class Stack {\n  #items = [];\n  push(x) {\n    this.#items.push(x);\n    return this.#items.length;\n  }\n  pop() {\n    return this.#items.pop();\n  }\n  static isStack(obj) {\n    return typeof obj === \"object\" && obj !== null && #items in obj;\n  }\n}\n",
+    solution: "class Stack {\n  #items = [];\n\n  push(x) {\n    this.#items.push(x);\n    return this.#items.length;\n  }\n  pop() {\n    return this.#items.pop();\n  }\n  peek() {\n    return this.#items[this.#items.length - 1];\n  }\n  get size() {\n    return this.#items.length;\n  }\n  equals(other) {\n    if (!Stack.isStack(other)) return false;\n    const a = this.#items;\n    const b = other.#items;\n    return a.length === b.length && a.every((v, i) => v === b[i]);\n  }\n  static isStack(x) {\n    return typeof x === \"object\" && x !== null && #items in x;\n  }\n  static from(iterable) {\n    const s = new this();\n    for (const v of iterable) s.push(v);\n    return s;\n  }\n  *[Symbol.iterator]() {\n    yield* this.#items;\n  }\n}\n",
     tests: [
-      {
-        name: "push then pop returns the last pushed item",
-        body: "const s = new Stack();\ns.push(1);\ns.push(2);\nassert.equal(s.pop(), 2);\nassert.equal(s.pop(), 1);",
-      },
-      {
-        name: "isStack is true for a real instance",
-        body: "assert.equal(Stack.isStack(new Stack()), true);",
-      },
-      {
-        name: "isStack is false for a look-alike plain object",
-        body: "assert.equal(Stack.isStack({ items: [1, 2] }), false);",
-      },
-      {
-        name: "isStack is false for null and primitives, without throwing",
-        body: "assert.equal(Stack.isStack(null), false);\nassert.equal(Stack.isStack(5), false);",
-      },
-      { name: "a subclass instance still counts as a stack", body: "class Sub extends Stack {}\nassert.equal(Stack.isStack(new Sub()), true);" },
-      { name: "an object that only borrows the prototype is not a stack", body: "assert.equal(Stack.isStack(Object.create(Stack.prototype)), false);" },
-      { name: "arrays, functions, strings and undefined are not stacks", body: "for (const v of [[], () => 1, \"stack\", undefined, 0, true]) assert.equal(Stack.isStack(v), false, String(v));" },
-      { name: "two stacks do not share items", body: "const a = new Stack();\nconst b = new Stack();\na.push(1);\nb.push(2);\nassert.equal(a.pop(), 1);\nassert.equal(b.pop(), 2);" },
-      { name: "popping an empty stack gives undefined", body: "assert.equal(new Stack().pop(), undefined);" },
-      { name: "the private field cannot be read from outside", body: "const s = new Stack();\ns.push(1);\nassert.equal(s.items, undefined);\nassert.equal(s[\"#items\"], undefined);\nassert.equal(Object.keys(s).length, 0);" },
+      { name: "push, pop, peek and size", body: "const s = new Stack();\nassert.equal(s.push(\"a\"), 1);\nassert.equal(s.push(\"b\"), 2);\nassert.equal(s.peek(), \"b\");\nassert.equal(s.size, 2);\nassert.equal(s.pop(), \"b\");\nassert.equal(s.pop(), \"a\");\nassert.equal(s.pop(), undefined);\nassert.equal(s.peek(), undefined);\nassert.equal(s.size, 0);" },
+      { name: "isStack is true for instances and subclass instances", body: "class Sub extends Stack {}\nassert.equal(Stack.isStack(new Stack()), true);\nassert.equal(Stack.isStack(new Sub()), true);" },
+      { name: "isStack cannot be fooled by look-alikes, the prototype or a proxy", body: "assert.equal(Stack.isStack({ items: [] }), false);\nassert.equal(Stack.isStack(Object.create(Stack.prototype)), false);\nassert.equal(Stack.isStack(new Proxy(new Stack(), {})), false);" },
+      { name: "isStack is false for null and primitives, without throwing", body: "for (const v of [null, undefined, 0, \"stack\", true, Symbol(\"s\")]) assert.equal(Stack.isStack(v), false, String(v));" },
+      { name: "the items are private: no keys, nothing in JSON", body: "const s = Stack.from([1, 2]);\nassert.deepEqual(Reflect.ownKeys(s), []);\nassert.equal(JSON.stringify(s), \"{}\");\nassert.equal(s.items, undefined);" },
+      { name: "equals compares items in order", body: "assert.equal(Stack.from([1, 2, 3]).equals(Stack.from([1, 2, 3])), true);\nassert.equal(Stack.from([1, 2, 3]).equals(Stack.from([3, 2, 1])), false);\nassert.equal(Stack.from([1, 2]).equals(Stack.from([1, 2, 3])), false);\nassert.equal(new Stack().equals(new Stack()), true);" },
+      { name: "equals is false for non-stacks, without throwing", body: "const s = Stack.from([1]);\nassert.equal(s.equals({ items: [1] }), false);\nassert.equal(s.equals(null), false);\nassert.equal(s.equals([1]), false);" },
+      { name: "from accepts any iterable and builds the class it is called on", body: "class Sub extends Stack {}\nconst s = Sub.from(new Set([\"x\", \"y\"]));\nassert.ok(s instanceof Sub);\nassert.equal(s.peek(), \"y\");\nassert.equal(Stack.from(\"ab\").size, 2);" },
+      { name: "iterating gives items bottom to top, and stacks are independent", body: "const a = Stack.from([1, 2, 3]);\nconst b = new Stack();\nb.push(9);\nassert.deepEqual([...a], [1, 2, 3]);\nassert.deepEqual([...b], [9]);" },
+      { name: "methods live on the prototype", body: "const s = new Stack();\nassert.equal(Object.hasOwn(s, \"push\"), false);\nassert.equal(typeof Stack.prototype.push, \"function\");" },
     ],
   },
 {
