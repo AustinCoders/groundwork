@@ -41,6 +41,7 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["ts-third-party-types", () => import("@/content/typescript/quiz/ts-third-party-types")],
   ["ts-async-typing", () => import("@/content/typescript/quiz/ts-async-typing")],
   ["ts-testing-typed-code", () => import("@/content/typescript/quiz/ts-testing-typed-code")],
+  ["ts-conditional-recursive-types", () => import("@/content/typescript/quiz/ts-conditional-recursive-types")],
 ]);
 
 export function topicPoolChapterIds(): string[] {

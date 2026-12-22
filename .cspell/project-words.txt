@@ -1232,3 +1232,4 @@ typeroots
 admn
 mmkal
 tstest
+tsrec

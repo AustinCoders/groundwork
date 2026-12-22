@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsConditionalRecursiveTypes } from "./typescript/ts-conditional-recursive-types";
 import { tsTestingTypedCode } from "./typescript/ts-testing-typed-code";
 import { tsAsyncTyping } from "./typescript/ts-async-typing";
 import { tsThirdPartyTypes } from "./typescript/ts-third-party-types";
@@ -63,17 +64,7 @@ export const typescriptNotes: NotesFile = {
       subtitle: "",
       body: "",
     },
-    {
-      id: "ts-conditional-recursive-types",
-      num: "A2",
-      title: "Conditional & recursive types",
-      short: "Conditional & recursive types",
-      levels: ["advanced"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsConditionalRecursiveTypes,
     {
       id: "ts-type-level-programming",
       num: "A3",

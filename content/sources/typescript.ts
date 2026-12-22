@@ -801,4 +801,48 @@ export const typescriptSources: TopicSources = {
         "The library behind Vitest's expectTypeOf: documents toEqualTypeOf, toExtend, toMatchObjectType, toBeCallableWith and the deprecation of toMatchTypeOf.",
     },
   ],
+  "ts-conditional-recursive-types": [
+    {
+      label: "TypeScript Handbook: Conditional Types",
+      url: "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+      kind: "docs",
+      backs:
+        "The T extends U ? X : Y form, inferring parts of a matched type with infer, and how conditional types distribute over union members.",
+    },
+    {
+      label: "TypeScript Handbook: Template Literal Types",
+      url: "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+      kind: "docs",
+      backs:
+        "Template literal types built from string literal unions, their use in key remapping, and the intrinsic string types such as Capitalize.",
+    },
+    {
+      label: "TypeScript 3.7 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+      kind: "docs",
+      backs:
+        "More recursive type aliases: an alias may refer to itself inside array types, tuple types and object types, with a recursive JSON value type as the example.",
+    },
+    {
+      label: "TypeScript 4.1 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html",
+      kind: "docs",
+      backs:
+        "Introduced template literal types, inference from template literal patterns with infer, and recursive conditional types.",
+    },
+    {
+      label: "TypeScript 4.5 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html",
+      kind: "docs",
+      backs:
+        "Tail-recursion elimination on conditional types: a branch that is just another conditional type instantiation is evaluated without deeper nesting.",
+    },
+    {
+      label: "TypeScript 4.7 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html",
+      kind: "docs",
+      backs:
+        "extends constraints on infer type variables, so a pattern matches only when the captured type satisfies the constraint.",
+    },
+  ],
 };
