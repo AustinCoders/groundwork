@@ -1,4 +1,4 @@
-import { run } from "@/lib/runner";
+import { run, type RunnerOutputEntry } from "@/lib/runner";
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, html?: string) {
   const node = document.createElement(tag);
@@ -153,21 +153,70 @@ export function enhanceTryBlocks(container: HTMLElement) {
       reset.hidden = true;
       out.hidden = true;
       out.innerHTML = "";
+      block.querySelector<HTMLElement>(".try__preview")?.setAttribute("hidden", "");
       btn.textContent = "▶ Run this";
       edit.focus();
     });
 
     const terminal = consoleRunner(out);
+    const react = block.dataset.run === "react";
+    const preview = el("div", "try__preview");
+    preview.hidden = true;
+    if (react) block.insertBefore(preview, out);
 
     btn.addEventListener("click", () => {
       btn.disabled = true;
       btn.textContent = "Running…";
-      terminal.run(pre.innerText, () => {
+      const done = () => {
         btn.disabled = false;
         btn.textContent = "Run again";
-      });
+      };
+      if (react) runReactPreview(pre.innerText, preview, out, done);
+      else terminal.run(pre.innerText, done);
     });
   });
+}
+
+let reactRun: { stop: () => void } | null = null;
+let afterRun: ((event: MessageEvent) => void) | null = null;
+
+function runReactPreview(code: string, preview: HTMLElement, out: HTMLElement, done: () => void) {
+  if (reactRun) reactRun.stop();
+  if (afterRun) window.removeEventListener("message", afterRun);
+  afterRun = null;
+  preview.hidden = false;
+  out.hidden = true;
+  out.innerHTML = "";
+  const print = (entry: RunnerOutputEntry) => {
+    if (entry.kind === "table") return;
+    out.hidden = false;
+    const line = el(
+      "div",
+      entry.kind === "error" ? "err" : entry.kind === "warn" || entry.kind === "system" ? "dim" : "ok"
+    );
+    line.textContent = entry.text;
+    out.appendChild(line);
+  };
+  import("@/lib/reactRunner").then(({ runReact }) => {
+    reactRun = runReact({
+      code,
+      tests: [],
+      mountApp: true,
+      container: preview,
+      onConsole: print,
+      onDone: () => {
+        reactRun = null;
+        const frame = preview.querySelector("iframe");
+        if (frame) {
+          afterRun = (event: MessageEvent) => {
+            if (event.source === frame.contentWindow && event.data?.type === "console") print(event.data.payload);
+          };
+          window.addEventListener("message", afterRun);
+        }
+        done();
+      },
+    });
+  }, done);
 }
 
 function consoleRunner(out: HTMLElement) {

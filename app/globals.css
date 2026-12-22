@@ -2772,6 +2772,18 @@ span.tone-bad {
   border-color: var(--primary);
 }
 
+.prose .try__preview {
+  height: 15rem;
+  resize: vertical;
+  overflow: hidden;
+  background: Canvas;
+  border-top: 1.5px dashed var(--line);
+}
+
+.prose .try__preview[hidden] {
+  display: none;
+}
+
 .prose .try pre[contenteditable] {
   outline: 2px dashed var(--primary);
   outline-offset: -6px;

@@ -23,7 +23,8 @@ How a written chapter is brought up to `docs/content-standard.md`. The reference
   </div>
   ```
 
-- At least one `<div class="try"><pre><code>...</code></pre></div>` block. Readers can edit and run it.
+- At least one `<div class="try"><pre><code>...</code></pre></div>` block. Readers can edit and run it. For React, `<div class="try" data-run="react">` renders a component called `App` in a live preview, with `React`, `useState` and the other hooks in scope.
+- Put interactive blocks after the first `<h3>`: some topics drop anything before it.
 - `<h3>Interview questions</h3>` with 3 to 5 questions: an `<h4>` each, a "Model answer." paragraph, a "Follow-up:" paragraph with a written answer of 3 to 5 lines, one `<div class="warn">` trap, and a short list of recognition cues. Then a `<div class="say">` and the "Before you move on" box.
 - Practice: every exercise the chapter lists has 3 hints and 6 or more tests. Weak ones are replaced, not padded.
 - A self-check pool of 5 to 8 questions in `content/<topic>/quiz/<chapter-id>.ts`, registered in `lib/topicPool.ts`.
