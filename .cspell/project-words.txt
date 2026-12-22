@@ -1229,3 +1229,6 @@ misordered
 tsasync
 tstypes
 typeroots
+admn
+mmkal
+tstest

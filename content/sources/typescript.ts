@@ -757,4 +757,48 @@ export const typescriptSources: TopicSources = {
         "Describes the result objects, each with a status of fulfilled or rejected and a value or reason, returned in input order once every promise settles.",
     },
   ],
+  "ts-testing-typed-code": [
+    {
+      label: "Vitest guide: Testing Types",
+      url: "https://vitest.dev/guide/testing-types",
+      kind: "docs",
+      backs:
+        "Explains expectTypeOf and assertType, that type tests in *.test-d.ts files are checked by tsc in typecheck mode, and the use of @ts-expect-error for negative tests.",
+    },
+    {
+      label: "Vitest API reference: vi",
+      url: "https://vitest.dev/api/vi",
+      kind: "docs",
+      backs:
+        "Documents vi.fn, vi.mock with a dynamic import for a typed factory and importOriginal, and vi.mocked as a type helper that returns the object it was given.",
+    },
+    {
+      label: "Vite guide: Features, TypeScript",
+      url: "https://vite.dev/guide/features#typescript",
+      kind: "docs",
+      backs:
+        "States that Vite only transpiles .ts files and does not type-check them, suggests running tsc --noEmit separately, and explains isolatedModules for per-file transpiling.",
+    },
+    {
+      label: "Jest docs: Getting Started, using TypeScript",
+      url: "https://jestjs.io/docs/getting-started#using-typescript",
+      kind: "docs",
+      backs:
+        "Shows TypeScript support through Babel, notes that Jest does not type-check tests as they run, and points to ts-jest or a separate tsc run for type checking.",
+    },
+    {
+      label: "TypeScript 3.9 release notes: // @ts-expect-error comments",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html",
+      kind: "docs",
+      backs:
+        "Introduces // @ts-expect-error, which suppresses an error on the next line and reports an unused directive when there is none, and compares it with // @ts-ignore.",
+    },
+    {
+      label: "expect-type on GitHub (mmkal/expect-type)",
+      url: "https://github.com/mmkal/expect-type",
+      kind: "code",
+      backs:
+        "The library behind Vitest's expectTypeOf: documents toEqualTypeOf, toExtend, toMatchObjectType, toBeCallableWith and the deprecation of toMatchTypeOf.",
+    },
+  ],
 };

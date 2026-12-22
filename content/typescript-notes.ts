@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsTestingTypedCode } from "./typescript/ts-testing-typed-code";
 import { tsAsyncTyping } from "./typescript/ts-async-typing";
 import { tsThirdPartyTypes } from "./typescript/ts-third-party-types";
 import { tsTsconfigRealProjects } from "./typescript/ts-tsconfig-real-projects";
@@ -49,17 +50,7 @@ export const typescriptNotes: NotesFile = {
     tsTsconfigRealProjects,
     tsThirdPartyTypes,
     tsAsyncTyping,
-    {
-      id: "ts-testing-typed-code",
-      num: "I11",
-      title: "Testing typed code",
-      short: "Testing typed code",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsTestingTypedCode,
 
     {
       id: "ts-advanced-generics",

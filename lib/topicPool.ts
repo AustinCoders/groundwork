@@ -40,6 +40,7 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["ts-tsconfig-real-projects", () => import("@/content/typescript/quiz/ts-tsconfig-real-projects")],
   ["ts-third-party-types", () => import("@/content/typescript/quiz/ts-third-party-types")],
   ["ts-async-typing", () => import("@/content/typescript/quiz/ts-async-typing")],
+  ["ts-testing-typed-code", () => import("@/content/typescript/quiz/ts-testing-typed-code")],
 ]);
 
 export function topicPoolChapterIds(): string[] {
