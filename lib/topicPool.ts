@@ -29,6 +29,7 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["ts-union-intersection", () => import("@/content/typescript/quiz/ts-union-intersection")],
   ["ts-enums-literals", () => import("@/content/typescript/quiz/ts-enums-literals")],
   ["ts-classes", () => import("@/content/typescript/quiz/ts-classes")],
+  ["ts-dom-json", () => import("@/content/typescript/quiz/ts-dom-json")],
 ]);
 
 export function topicPoolChapterIds(): string[] {

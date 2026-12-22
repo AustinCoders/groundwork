@@ -287,4 +287,48 @@ export const typescriptSources: TopicSources = {
         "Documents JavaScript # private fields and methods, that accessing them outside the class is a syntax error, and the #x in obj brand check.",
     },
   ],
+  "ts-dom-json": [
+    {
+      label: "TypeScript Handbook: DOM Manipulation",
+      url: "https://www.typescriptlang.org/docs/handbook/dom-manipulation.html",
+      kind: "docs",
+      backs:
+        "Explains lib.dom.d.ts, the HTMLElement type chain, and how querySelector's overloads use HTMLElementTagNameMap to return a specific element type or Element.",
+    },
+    {
+      label: "TSConfig reference: lib",
+      url: "https://www.typescriptlang.org/tsconfig/#lib",
+      kind: "docs",
+      backs:
+        "Describes the lib option: which built-in declaration files (es20xx, dom, dom.iterable, webworker) are loaded, and that the default list depends on target.",
+    },
+    {
+      label: "MDN: Document.querySelector()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector",
+      kind: "docs",
+      backs:
+        "States that querySelector returns the first Element matching the selectors, or null when there is no match.",
+    },
+    {
+      label: "MDN: Event.currentTarget",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/Event/currentTarget",
+      kind: "docs",
+      backs:
+        "Defines currentTarget as the element the listener is attached to, unlike target, and notes it is only available while the event is being handled.",
+    },
+    {
+      label: "MDN: JSON.parse()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+      kind: "docs",
+      backs:
+        "Describes JSON.parse, the SyntaxError it throws on invalid text, and the reviver function called for each key and value, innermost first.",
+    },
+    {
+      label: "MDN: Response.json()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/Response/json",
+      kind: "docs",
+      backs:
+        "States that response.json() reads the body to completion and returns a promise of the parsed result, rejecting with a SyntaxError if the body is not JSON.",
+    },
+  ],
 };

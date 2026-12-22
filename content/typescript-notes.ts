@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsDomJson } from "./typescript/ts-dom-json";
 import { tsClasses } from "./typescript/ts-classes";
 import { tsEnumsLiterals } from "./typescript/ts-enums-literals";
 import { tsUnionIntersection } from "./typescript/ts-union-intersection";
@@ -26,17 +27,7 @@ export const typescriptNotes: NotesFile = {
     tsUnionIntersection,
     tsEnumsLiterals,
     tsClasses,
-    {
-      id: "ts-dom-json",
-      num: "B8",
-      title: "Working with the DOM & JSON",
-      short: "DOM & JSON",
-      levels: ["beginner"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsDomJson,
 
     {
       id: "ts-structural-typing",

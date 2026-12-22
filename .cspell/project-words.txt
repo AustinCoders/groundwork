@@ -1200,3 +1200,5 @@ noimplicitoverride
 strictpropertyinitialization
 tsclass
 tsenum
+queryselector
+tsdom
