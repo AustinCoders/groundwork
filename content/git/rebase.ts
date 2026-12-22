@@ -577,5 +577,6 @@ $ git range-diff ORIG_HEAD...HEAD</code></pre>
     let the merge button (a merge commit, a squash, or a rebase
     merge, as the team prefers) land it on main.
   </p>
+  <div data-play="git-rebase"></div>
 `,
 };

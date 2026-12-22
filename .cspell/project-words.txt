@@ -1153,3 +1153,6 @@ wsgi
 oneline
 ABCDEFGHJKLMNPQRSTUVWXYZ
 exctx
+pathspec
+NEWBASE
+comit

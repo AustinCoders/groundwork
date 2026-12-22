@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { ChapterSources } from "@/components/chapter/ChapterSources";
 import type { ChapterSource } from "@/lib/sourceKinds";
-import { useCallback, useMemo, useState, useEffect } from "react";
+import type { BodySegment } from "@/lib/chapterIslands";
+import { useCallback, useMemo, useState, useEffect, type ReactNode } from "react";
 import { topicKit } from "@/components/topic/TopicKit";
 import { TopicFrame, type FrameTopic } from "@/components/topic/TopicFrame";
 import { useChapterBody } from "@/components/reader/useChapterBody";
@@ -37,6 +38,8 @@ export function ChapterView({
   basePath,
   chapter,
   html,
+  segments,
+  islands,
   toc,
   chapters,
   diagrams,
@@ -51,6 +54,8 @@ export function ChapterView({
   basePath: string;
   chapter: SeriesCard<string>;
   html: string;
+  segments?: BodySegment[];
+  islands?: ReactNode[];
   toc: TocItem[];
   chapters: SeriesCard<string>[];
   diagrams: number;
@@ -168,7 +173,13 @@ export function ChapterView({
 
           {toc.length > 2 && <ChapterInlineToc toc={toc} />}
 
-          <Prose html={html} bodyRef={bodyRef} codeLabel={codeLabelFor(basePath.replace(/^\//, ""))} />
+          <Prose
+            html={html}
+            segments={segments}
+            islands={islands}
+            bodyRef={bodyRef}
+            codeLabel={codeLabelFor(basePath.replace(/^\//, ""))}
+          />
 
           <ChapterSources sources={sources} />
 
