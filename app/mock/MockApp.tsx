@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { SiteDrawer } from "@/components/SiteDrawer";
+import { SiteDrawer } from "@/components/SiteDrawerShell";
 import { FrameHeader, type FrameLink } from "@/components/frame/FrameHeader";
 import { smoothScroll, useScrollFx } from "@/lib/scrollFx";
 import styles from "./shell.module.css";

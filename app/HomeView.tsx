@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useAccount } from "@/lib/account/session";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MenuButton } from "@/components/MenuButton";
-import { SiteDrawer } from "@/components/SiteDrawer";
+import { SiteDrawer } from "@/components/SiteDrawerShell";
 import { AccountMenu } from "@/components/account/AccountMenu";
 import { NavIcon, type NavIconName } from "@/components/home/NavIcon";
 import { useNavFit } from "@/components/home/useNavFit";

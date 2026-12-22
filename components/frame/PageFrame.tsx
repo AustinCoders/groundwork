@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
-import { SiteDrawer } from "@/components/SiteDrawer";
+import { SiteDrawer } from "@/components/SiteDrawerShell";
 import { DiagramDefs } from "@/components/chapter/DiagramDefs";
 import { FrameHeader, type FrameLink } from "@/components/frame/FrameHeader";
 import { smoothScroll, useScrollFx } from "@/lib/scrollFx";

@@ -243,7 +243,7 @@ export const archDesignSystem: Chapter = {
   <code>PageFrame</code> renders, taken out so the tools can use it with a back pill that shrinks to an
   icon, no brand name and a row that wraps on narrow screens. The problems list is a page in
   <code>PageFrame</code> like the interview question bank. The whiteboard is the one tool with its own
-  chrome and board menu. Every other page opens <code>components/SiteDrawer.tsx</code> from the same Menu pill. It is a portal with
+  chrome and board menu. Every other page opens <code>components/SiteDrawer.tsx</code> from the same Menu pill. Only a small shell, <code>components/SiteDrawerShell.tsx</code>, ships with the page and listens for Ctrl or Cmd plus K; the drawer itself is a separate chunk that loads when the browser is idle or on the first open, so its appearance and narrator controls do not slow the first paint. It is a portal with
   <code>role="dialog"</code> and <code>aria-modal</code>, laid out as four numbered sections in the
   home page's vocabulary: a Continue card from the one saved place in <code>groundwork:resume</code>
   with the level and streak as one quiet line, Go to rows in five groups (Learn, Practice, Interview,
