@@ -1124,4 +1124,48 @@ export const typescriptSources: TopicSources = {
         "The TypeScript team's announcement that the compiler and language service are being ported to native code written in Go, for large speed-ups.",
     },
   ],
+  "ts-fullstack-type-safety": [
+    {
+      label: "MDN: JSON.stringify()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify",
+      kind: "docs",
+      backs:
+        "Documents that toJSON is called (how a Date becomes a string), that undefined and functions are dropped from objects, and that a BigInt value throws a TypeError.",
+    },
+    {
+      label: "RFC 9457: Problem Details for HTTP APIs",
+      url: "https://www.rfc-editor.org/rfc/rfc9457",
+      kind: "spec",
+      backs:
+        "Defines a standard JSON error body (type, title, status, detail, instance, plus extension members) for HTTP APIs, served as application/problem+json.",
+    },
+    {
+      label: "tRPC documentation: Data transformers",
+      url: "https://trpc.io/docs/server/data-transformers",
+      kind: "docs",
+      backs:
+        "Shows configuring a transformer such as superjson on the server and the client link so values like Date survive the JSON round trip.",
+    },
+    {
+      label: "OpenAPI TypeScript (openapi-typescript and openapi-fetch)",
+      url: "https://openapi-ts.dev/",
+      kind: "docs",
+      backs:
+        "Describes generating TypeScript types (paths, components) from an OpenAPI document and calling the API through openapi-fetch's typed GET/POST client.",
+    },
+    {
+      label: "Kysely documentation: Getting started",
+      url: "https://kysely.dev/docs/getting-started",
+      kind: "docs",
+      backs:
+        "Shows the Database interface with one entry per table, Generated and ColumnType column helpers, and query results typed from the selected columns.",
+    },
+    {
+      label: "Zod documentation: Codecs",
+      url: "https://zod.dev/codecs",
+      kind: "docs",
+      backs:
+        "Describes z.codec with decode and encode functions, and z.decode / z.encode for converting between a wire format such as an ISO string and a Date.",
+    },
+  ],
 };

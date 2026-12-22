@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsFullstackTypeSafety } from "./typescript/ts-fullstack-type-safety";
 import { tsCompilerApi } from "./typescript/ts-compiler-api";
 import { tsMonorepoSetups } from "./typescript/ts-monorepo-setups";
 import { tsMigratingJs } from "./typescript/ts-migrating-js";
@@ -79,16 +80,6 @@ export const typescriptNotes: NotesFile = {
     tsMonorepoSetups,
     tsMigratingJs,
     tsCompilerApi,
-    {
-      id: "ts-fullstack-type-safety",
-      num: "A10",
-      title: "End-to-end type safety",
-      short: "End-to-end type safety",
-      levels: ["advanced"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsFullstackTypeSafety,
   ],
 };
