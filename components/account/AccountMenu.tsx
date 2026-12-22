@@ -221,6 +221,15 @@ export function AccountMenu({ compact }: { compact?: boolean }) {
           </div>
 
           <div className={styles.group} role="group" aria-label="Learning">
+            <Link href="/today" role="menuitem" className={styles.item} prefetch={false} onClick={() => close(false)}>
+              <span className={styles.icon} aria-hidden="true">
+                ☀
+              </span>
+              <span className={styles.itemText}>
+                Today
+                <small>What is due and coming up</small>
+              </span>
+            </Link>
             <Link
               href="/progress"
               role="menuitem"

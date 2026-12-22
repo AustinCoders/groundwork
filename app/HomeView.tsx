@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useAccount } from "@/lib/account/session";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MenuButton } from "@/components/MenuButton";
 import { SiteDrawer } from "@/components/SiteDrawer";
@@ -184,6 +185,7 @@ function TryIt() {
 }
 
 function WelcomeBack() {
+  const signedIn = useAccount().status === "in";
   const key = useProgressValue(() => {
     const s = computeStats();
     const due = progress.dueForReview(Object.keys(progress.all().chapters)).length;
@@ -191,6 +193,17 @@ function WelcomeBack() {
       ? `${s.level}|${s.chaptersRead}|${s.exercisesSolved}|${s.streak}|${due}`
       : "";
   }, "");
+  if (!key && signedIn) {
+    return (
+      <div className={styles.welcome}>
+        <span aria-hidden="true">👋</span>
+        <p>
+          <strong>Welcome back.</strong> Your day is ready: what is due, what to read next and what is coming up.
+        </p>
+        <Link href="/today">Open Today →</Link>
+      </div>
+    );
+  }
   if (!key) return null;
   const [level, read, solved, streak, due] = key.split("|").map(Number);
   return (
@@ -200,7 +213,11 @@ function WelcomeBack() {
         <strong>Welcome back.</strong> Level {level} · {plural(read, "chapter")} read · {plural(solved, "problem")}{" "}
         solved{streak > 0 ? ` · 🔥 ${streak}-day streak` : ""}
       </p>
-      <Link href={due > 0 ? "/review" : "/progress"}>{due > 0 ? `${due} due for review →` : "Your progress →"}</Link>
+      {signedIn ? (
+        <Link href="/today">{due > 0 ? `${due} due · open Today →` : "Open Today →"}</Link>
+      ) : (
+        <Link href={due > 0 ? "/review" : "/progress"}>{due > 0 ? `${due} due for review →` : "Your progress →"}</Link>
+      )}
     </div>
   );
 }
