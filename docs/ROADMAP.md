@@ -244,7 +244,16 @@ Built on `develop`, not yet released. Release steps are in `docs/handoff.md`.
 | Faster phone home page                  | Done: welcome card after the first scroll on phones, menu drawer split into its own chunk                                                                                  |
 | Certificates                            | Done: `/certificates` and `/certificate/<code>`; needs migration `20261222200000_certificates`. Track chapter lists live in `cert_tracks`; re-seed them when a track grows |
 | React quiz answer lengths               | Open: in 37 of 42 React questions the right answer is the longest choice; rebalance like the new banks                                                                     |
-| AI helper (first big bet)               | Not started: needs a provider, a key and a daily budget decided by the owner                                                                                               |
+
+---
+
+## Bucket list
+
+Ideas kept for later, not planned yet. Each one needs an owner decision before work starts.
+
+| Item                      | Why it waits                                                                                                                  |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| AI helper (first big bet) | Parked on 2026-12-22 so content and interactivity come first. Needs a provider, a key and a daily budget decided by the owner |
 
 ---
 
