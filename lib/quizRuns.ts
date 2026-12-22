@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from "react";
+import type { QuizBankId } from "@/content/quizzes/types";
+import { isQuizBankId, QUIZ_ITEM_ID } from "@/lib/quizBanks";
 import { isPlainObject, store } from "@/lib/storage";
 
 export const RUNS_KEY = "groundwork:quiz-runs";
@@ -6,7 +8,7 @@ const MAX_RUNS = 100;
 
 export interface QuizRun {
   id: string;
-  bank: "javascript" | "react" | "mixed";
+  bank: QuizBankId | "mixed";
   score: number;
   total: number;
   seconds: number;
@@ -18,7 +20,7 @@ function readRun(value: unknown): QuizRun | null {
   if (!isPlainObject(value)) return null;
   const { id, bank, score, total, seconds, at, missed } = value;
   if (typeof id !== "string" || id.length > 40) return null;
-  if (bank !== "javascript" && bank !== "react" && bank !== "mixed") return null;
+  if (bank !== "mixed" && !isQuizBankId(bank)) return null;
   const n = (v: unknown, max: number) =>
     typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= max ? Math.floor(v) : null;
   const s = n(score, 1000);
@@ -27,7 +29,7 @@ function readRun(value: unknown): QuizRun | null {
   const when = n(at, 1e14);
   if (s === null || t === null || t === 0 || s > t || sec === null || when === null) return null;
   const miss = Array.isArray(missed)
-    ? missed.filter((m): m is string => typeof m === "string" && /^(js|react)-\d{3}$/.test(m)).slice(0, 100)
+    ? missed.filter((m): m is string => typeof m === "string" && QUIZ_ITEM_ID.test(m)).slice(0, 100)
     : [];
   return { id, bank, score: s, total: t, seconds: sec, at: when, missed: miss };
 }

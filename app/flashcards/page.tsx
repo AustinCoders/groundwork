@@ -7,7 +7,7 @@ import { FlashcardsView } from "./FlashcardsView";
 export const metadata: Metadata = pageMetadata({
   title: "Flashcards with spaced repetition",
   description:
-    "Spaced-repetition flashcards for JavaScript, React and interview answers, plus decks you write yourself. Review what is due and the rest waits.",
+    "Spaced-repetition flashcards for JavaScript, React, System Design, Git and interview answers, plus decks you write yourself. Review what is due and the rest waits.",
   path: "/flashcards",
 });
 

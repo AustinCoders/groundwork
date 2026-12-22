@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import s from "@/components/study/study.module.css";
-import type { QuizBank, QuizItem, QuizLevel } from "@/content/quizzes/types";
+import type { QuizBank, QuizBankId, QuizItem, QuizLevel } from "@/content/quizzes/types";
 import { cardStates } from "@/lib/flashcards/model";
+import { bankLabel, bankOfItem } from "@/lib/quizBanks";
 import { type QuizRun, saveRun, useRuns } from "@/lib/quizRuns";
 import { useClock } from "@/lib/useClock";
 import q from "./quiz.module.css";
 
-type BankChoice = "javascript" | "react" | "mixed";
+type BankChoice = QuizBankId | "mixed";
 type LevelChoice = QuizLevel | "any";
 
 interface Shown {
@@ -34,8 +35,6 @@ const LEVELS: { id: LevelChoice; label: string }[] = [
   { id: "intermediate", label: "Intermediate" },
   { id: "advanced", label: "Advanced" },
 ];
-
-const BANK_LABEL: Record<BankChoice, string> = { javascript: "JavaScript", react: "React", mixed: "Mixed" };
 
 function shuffle<T>(list: T[]): T[] {
   const out = list.slice();
@@ -107,8 +106,9 @@ export function QuizView({ banks }: { banks: QuizBank[] }) {
 
   const startMissed = (ids: string[]) => {
     const items = ids.map((id) => byId.get(id)).filter((i): i is QuizItem => Boolean(i));
-    const banksIn = new Set(items.map((i) => (i.id.startsWith("js-") ? "javascript" : "react")));
-    start(shuffle(items), banksIn.size === 1 ? ([...banksIn][0] as BankChoice) : "mixed");
+    const banksIn = new Set(items.map((i) => bankOfItem(i.id)));
+    const only = banksIn.size === 1 ? [...banksIn][0] : null;
+    start(shuffle(items), only ?? "mixed");
   };
 
   const pick = useCallback((shownIndex: number) => {
@@ -182,7 +182,7 @@ export function QuizView({ banks }: { banks: QuizBank[] }) {
         <div className={`${s.narrow} ${s.stack}`}>
           <div className={s.rowBetween}>
             <div className={s.row}>
-              <span className={s.chipAccent}>{BANK_LABEL[phase.bank]}</span>
+              <span className={s.chipAccent}>{bankLabel(phase.bank)}</span>
               <span className={s.chip}>{shown.item.topic}</span>
               <span className={s.chip}>{shown.item.level}</span>
             </div>
@@ -300,7 +300,7 @@ export function QuizView({ banks }: { banks: QuizBank[] }) {
       <div className={s.page}>
         <div className={`${s.narrow} ${s.stack}`}>
           <div className={s.panel}>
-            <p className={s.kicker}>{BANK_LABEL[phase.bank]} quiz finished</p>
+            <p className={s.kicker}>{bankLabel(phase.bank)} quiz finished</p>
             <h1 className={q.score} ref={headingRef} tabIndex={-1}>
               {right}/{total}
             </h1>
@@ -405,11 +405,11 @@ export function QuizView({ banks }: { banks: QuizBank[] }) {
       <header className={s.hero}>
         <p className={s.kicker}>Practice</p>
         <h1 className={s.heading} ref={headingRef} tabIndex={-1}>
-          JavaScript and React quizzes
+          Interview quizzes
         </h1>
         <p className={s.lead}>
-          Short timed rounds on the things interviews poke at. Every answer comes with the reason, and the ones you miss
-          can go straight into your flashcards.
+          Short timed rounds on JavaScript, React, System Design and Git. Every answer comes with the reason, and the
+          ones you miss can go straight into your flashcards.
         </p>
       </header>
 
@@ -423,9 +423,9 @@ export function QuizView({ banks }: { banks: QuizBank[] }) {
               Topic
             </span>
             <div className={s.segment} role="group" aria-labelledby="pick-bank">
-              {(["javascript", "react", "mixed"] as BankChoice[]).map((b) => (
+              {[...banks.map((b) => b.id), "mixed" as const].map((b) => (
                 <button key={b} type="button" aria-pressed={bank === b} onClick={() => setBank(b)}>
-                  {BANK_LABEL[b]}
+                  {bankLabel(b)}
                 </button>
               ))}
             </div>
@@ -467,7 +467,7 @@ export function QuizView({ banks }: { banks: QuizBank[] }) {
             </button>
             {bankRuns.length > 0 && (
               <span className={s.muted}>
-                Best {BANK_LABEL[bank]} score {best}% over {bankRuns.length} {bankRuns.length === 1 ? "run" : "runs"}
+                Best {bankLabel(bank)} score {best}% over {bankRuns.length} {bankRuns.length === 1 ? "run" : "runs"}
               </span>
             )}
           </div>
@@ -510,7 +510,7 @@ export function QuizView({ banks }: { banks: QuizBank[] }) {
                 return (
                   <li key={r.id} className={s.listItem}>
                     <span className={s.row}>
-                      <span className={s.chip}>{BANK_LABEL[r.bank]}</span>
+                      <span className={s.chip}>{bankLabel(r.bank)}</span>
                       <span className={s.muted}>
                         {when(r.at, now)} · {clock(r.seconds)}
                       </span>
