@@ -653,25 +653,42 @@ export const jsSources: TopicSources = {
       label: "MDN: try...catch",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch",
       kind: "docs",
-      backs: "Documents that a return inside finally replaces any return or throw from the try and catch blocks.",
+      backs:
+        "Documents try, catch and finally, the optional catch binding, and that a return or throw inside finally replaces the completion of the try and catch blocks.",
     },
     {
       label: "MDN: Error",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error",
       kind: "docs",
-      backs: "Lists the built-in error types and shows how to subclass Error for custom errors.",
+      backs:
+        "Lists the built-in error types, the cause option of the Error constructor, and how to write custom error classes that extend Error.",
     },
     {
       label: "MDN: debugger statement",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger",
       kind: "docs",
-      backs: "States that debugger acts as a breakpoint when developer tools are open and does nothing otherwise.",
+      backs: "States that debugger acts as a breakpoint when a debugger is available and has no effect otherwise.",
     },
     {
       label: "Chrome DevTools: Console API reference",
       url: "https://developer.chrome.com/docs/devtools/console/api",
       kind: "docs",
-      backs: "Reference for the console methods beyond log: table, group, time, assert, count and trace.",
+      backs:
+        "Reference for the console methods beyond log: table, group, time, count, assert, trace, dir, warn and error.",
+    },
+    {
+      label: "Chrome DevTools: Pause your code with breakpoints",
+      url: "https://developer.chrome.com/docs/devtools/javascript/breakpoints",
+      kind: "docs",
+      backs:
+        "Covers line-of-code, conditional and logpoint breakpoints, the debugger statement, and pausing on caught and uncaught exceptions.",
+    },
+    {
+      label: "Chrome DevTools: Network features reference",
+      url: "https://developer.chrome.com/docs/devtools/network/reference",
+      kind: "docs",
+      backs:
+        "Documents the Network panel: filtering by request type, the Headers, Payload, Preview and Response tabs, Preserve log, Disable cache and throttling.",
     },
   ],
   "guided-project-todo": [

@@ -16,6 +16,7 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["objects-arrays-basics", () => import("@/content/js/quiz/objects-arrays-basics")],
   ["dom-events", () => import("@/content/js/quiz/dom-events")],
   ["basic-async", () => import("@/content/js/quiz/basic-async")],
+  ["errors-tools", () => import("@/content/js/quiz/errors-tools")],
 ]);
 
 export function topicPoolChapterIds(): string[] {
