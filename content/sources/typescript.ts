@@ -412,4 +412,48 @@ export const typescriptSources: TopicSources = {
         "With strictFunctionTypes, function parameters are checked contravariantly, while parameters of members written with method syntax stay bivariant.",
     },
   ],
+  "ts-runtime-validation": [
+    {
+      label: "TypeScript Handbook: The Basics (Erased Types)",
+      url: "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+      kind: "docs",
+      backs:
+        "Shows that type annotations are not part of JavaScript and are erased when tsc compiles, so they never change the program's behaviour at run time.",
+    },
+    {
+      label: "Zod documentation: Basic usage",
+      url: "https://zod.dev/basics",
+      kind: "docs",
+      backs:
+        "Defines schemas with z.object, parsing with .parse (throws ZodError) and .safeParse (returns a success/error result), the issues array, and inferring types with z.infer.",
+    },
+    {
+      label: "Zod documentation: Defining schemas (API)",
+      url: "https://zod.dev/api",
+      kind: "docs",
+      backs:
+        "Documents z.coerce, z.stringbool, z.strictObject and z.looseObject, .refine and .superRefine, .transform and .pipe, and defaults.",
+    },
+    {
+      label: "Zod documentation: Formatting errors",
+      url: "https://zod.dev/error-formatting",
+      kind: "docs",
+      backs:
+        "Describes z.treeifyError, z.flattenError and z.prettifyError for turning a ZodError's issues into nested, flat or human-readable forms.",
+    },
+    {
+      label: "Standard Schema specification",
+      url: "https://standardschema.dev/",
+      kind: "spec",
+      backs:
+        "Defines the shared ~standard interface (validate returning value or issues, possibly as a promise) implemented by Zod, Valibot, ArkType and other libraries.",
+    },
+    {
+      label: "Node.js documentation: process.env",
+      url: "https://nodejs.org/api/process.html#processenv",
+      kind: "docs",
+      backs:
+        "States that process.env holds the user environment and that assigning a property on it implicitly converts the value to a string.",
+    },
+  ],
 };

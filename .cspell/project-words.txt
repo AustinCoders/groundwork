@@ -1207,3 +1207,7 @@ narrowings
 tsnarrow
 timout
 tsstruct
+safeparse
+stringbool
+treeify
+tsvalid

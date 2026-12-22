@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsRuntimeValidation } from "./typescript/ts-runtime-validation";
 import { tsStructuralTyping } from "./typescript/ts-structural-typing";
 import { tsNarrowing } from "./typescript/ts-narrowing";
 import { tsDomJson } from "./typescript/ts-dom-json";
@@ -33,17 +34,7 @@ export const typescriptNotes: NotesFile = {
 
     tsStructuralTyping,
     tsNarrowing,
-    {
-      id: "ts-runtime-validation",
-      num: "I3",
-      title: "Runtime validation with Zod",
-      short: "Runtime validation",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsRuntimeValidation,
     {
       id: "ts-generics",
       num: "I4",
