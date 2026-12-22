@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
 import { FocusTrap } from "@/components/FocusTrap";
 import { AccountChip } from "@/components/account/AccountChip";
@@ -16,14 +16,11 @@ import { HitLink, TopicsSection, topicHit, type Hit } from "@/components/menu/To
 import { TOUR_OPEN_EVENT } from "@/components/tour/tourRules";
 import { ClearButton, CloseButton, KeyHint, SearchPill, kit } from "@/components/ui/MenuKit";
 import { continueCard } from "@/lib/continueCard";
-import { isEditableTarget, isMenuShortcut } from "@/lib/menuShortcut";
 import { readResume } from "@/lib/resume";
 import { useGuidesNav, useTopicsNav } from "@/lib/topicNav";
 import { SITE_NAME } from "@/lib/site";
 import type { TopicNav } from "@/content/types";
 import styles from "./SiteDrawer.module.css";
-
-const MENU_BUTTON = "button[data-menu-button]";
 
 function topicBases(t: TopicNav): string[] {
   return [`/${(t.notes || "notes.html").replace(/\.html$/, "")}`, `/level/${t.id}`];
@@ -162,62 +159,18 @@ function DrawerBody({
   );
 }
 
-export function SiteDrawer({
-  open,
-  onClose: closeMenu,
-  reading = false,
+export function SiteDrawerPanel({
+  onClose,
+  reading,
+  searchRef,
+  searchOnOpen,
 }: {
-  open: boolean;
   onClose: () => void;
-  reading?: boolean;
+  reading: boolean;
+  searchRef: React.RefObject<HTMLInputElement | null>;
+  searchOnOpen: boolean;
 }) {
-  const searchRef = useRef<HTMLInputElement>(null);
-  const [searchOnOpen, setSearchOnOpen] = useState(false);
-  const onClose = useCallback(() => {
-    setSearchOnOpen(false);
-    closeMenu();
-  }, [closeMenu]);
-
-  useEffect(() => {
-    function onShortcut(e: KeyboardEvent) {
-      if (!isMenuShortcut(e) || isEditableTarget(e.target)) return;
-      if (open) {
-        e.preventDefault();
-        searchRef.current?.focus();
-        return;
-      }
-      if (document.querySelector("[aria-modal=true]")) return;
-      const button = document.querySelector<HTMLButtonElement>(MENU_BUTTON);
-      if (!button) return;
-      e.preventDefault();
-      setSearchOnOpen(true);
-      button.focus();
-      button.click();
-    }
-    document.addEventListener("keydown", onShortcut);
-    return () => document.removeEventListener("keydown", onShortcut);
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    function onKey(e: KeyboardEvent) {
-      if (e.key !== "Escape") return;
-      const field = e.target as HTMLInputElement | null;
-      if (field?.type === "search" && field.value) return;
-      if ((e.target as HTMLElement | null)?.closest?.("[role=listbox], [data-radix-popper-content-wrapper]")) return;
-      e.stopPropagation();
-      onClose();
-    }
-    document.addEventListener("keydown", onKey, true);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey, true);
-      document.body.style.overflow = overflow;
-    };
-  }, [open, onClose]);
-
-  if (!open || typeof document === "undefined") return null;
+  if (typeof document === "undefined") return null;
 
   return createPortal(
     <div className={styles.root}>

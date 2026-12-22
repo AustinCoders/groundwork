@@ -12,7 +12,7 @@ import { ShortcutHelp } from "@/components/practice/ShortcutHelp";
 import { TopIcon } from "@/components/practice/TopIcon";
 import { NewFileDialog, RenameFileDialog } from "@/components/practice/FileDialogs";
 import { ConfirmDialog } from "@/components/Modal";
-import { SiteDrawer } from "@/components/SiteDrawer";
+import { SiteDrawer } from "@/components/SiteDrawerShell";
 import { Dropdown } from "@/components/ui/select";
 import { isLanguage, LANG_ORDER, LANGUAGES, type LanguageKey } from "@/lib/codeLanguages";
 import { canGrade, gradeResults, isResultLine, parseResultLine, withHarness } from "@/lib/polyglot/grade";
