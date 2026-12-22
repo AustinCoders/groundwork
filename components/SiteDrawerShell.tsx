@@ -3,6 +3,10 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isEditableTarget, isMenuShortcut } from "@/lib/menuShortcut";
+import "@/components/AppearancePicker.module.css";
+import "@/components/account/account.module.css";
+import "@/components/SiteDrawer.module.css";
+import "@/components/ui/menuKit.module.css";
 
 const MENU_BUTTON = "button[data-menu-button]";
 
