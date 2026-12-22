@@ -1006,4 +1006,48 @@ export const typescriptSources: TopicSources = {
         "A metadata object shared by a class's decorators, exposed as Symbol.metadata, with a subclass's object inheriting from its parent's through the prototype chain.",
     },
   ],
+  "ts-migrating-js": [
+    {
+      label: "TypeScript Handbook: Migrating from JavaScript",
+      url: "https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html",
+      kind: "docs",
+      backs:
+        "Mixing JavaScript and TypeScript with allowJs, setting outDir so output does not overwrite sources, and tightening checks such as noImplicitAny and strictNullChecks gradually.",
+    },
+    {
+      label: "TypeScript Handbook: Type Checking JavaScript Files",
+      url: "https://www.typescriptlang.org/docs/handbook/type-checking-javascript-files.html",
+      kind: "docs",
+      backs:
+        "How the checker reads .js files differently: constructor functions treated as classes, functions that use arguments treated as variadic, and properties inferred from assignments.",
+    },
+    {
+      label: "TypeScript Handbook: JS Projects Utilizing TypeScript",
+      url: "https://www.typescriptlang.org/docs/handbook/intro-to-js-ts.html",
+      kind: "docs",
+      backs:
+        "Checking JavaScript with checkJs or a per-file // @ts-check comment, and turning it off for one file with // @ts-nocheck.",
+    },
+    {
+      label: "TSConfig Reference",
+      url: "https://www.typescriptlang.org/tsconfig/",
+      kind: "docs",
+      backs:
+        "The options used here: allowJs, checkJs, outDir, noEmit, strict and the flags it enables, extends, include, exclude and erasableSyntaxOnly.",
+    },
+    {
+      label: "TypeScript 3.9 release notes: // @ts-expect-error comments",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html",
+      kind: "docs",
+      backs:
+        "The @ts-expect-error comment, which suppresses an error like @ts-ignore but is itself reported when no error follows it, and when to prefer it.",
+    },
+    {
+      label: "ts-migrate (Airbnb) source repository",
+      url: "https://github.com/airbnb/ts-migrate",
+      kind: "code",
+      backs:
+        "A codemod tool that converts a JavaScript project to TypeScript that compiles, by renaming files and adding types, any, and suppression comments through plugins.",
+    },
+  ],
 };

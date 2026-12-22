@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsMigratingJs } from "./typescript/ts-migrating-js";
 import { tsDecorators } from "./typescript/ts-decorators";
 import { tsStructuralVsNominal } from "./typescript/ts-structural-vs-nominal";
 import { tsTypeLevelProgramming } from "./typescript/ts-type-level-programming";
@@ -84,17 +85,7 @@ export const typescriptNotes: NotesFile = {
       subtitle: "",
       body: "",
     },
-    {
-      id: "ts-migrating-js",
-      num: "A8",
-      title: "Migrating a JS codebase to TypeScript",
-      short: "Migrating from JS",
-      levels: ["advanced"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsMigratingJs,
     {
       id: "ts-compiler-api",
       num: "A9",

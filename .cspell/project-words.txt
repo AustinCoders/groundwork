@@ -1246,3 +1246,8 @@ tsbrand
 tsdeco
 untranspiled
 usra
+allowjs
+anys
+jscodeshift
+tsmigr
+unreviewable
