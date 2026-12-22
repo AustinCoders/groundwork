@@ -1,0 +1,175 @@
+.face {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 260px;
+  padding: clamp(18px, 3vw, 28px);
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.front {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.divider {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--line);
+  border: 0;
+}
+
+.answer {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.grades {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.grade {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 58px;
+  padding: 6px 4px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.grade:hover {
+  background: var(--sheet-2);
+}
+
+.grade:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.grade[data-grade="again"] {
+  border-color: var(--danger);
+}
+
+.grade[data-grade="again"]:hover {
+  background: var(--danger-soft);
+}
+
+.grade[data-grade="hard"]:hover {
+  background: var(--caution-soft);
+}
+
+.grade[data-grade="good"] {
+  border-color: var(--success);
+}
+
+.grade[data-grade="good"]:hover {
+  background: var(--success-soft);
+}
+
+.grade[data-grade="easy"]:hover {
+  background: var(--primary-soft);
+}
+
+.gradeName {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.gradeWhen {
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cardRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 0.92rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.cardRow:first-child {
+  border-top: 0;
+}
+
+.cardCell {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardCellSoft {
+  color: var(--ink-soft);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .grades {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cardRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .cardRow .cardCellSoft {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .formGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.front code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0 4px;
+  background: var(--sheet-2);
+  border-radius: 5px;
+}
+
+.front[data-mine="true"] {
+  white-space: pre-wrap;
+}

@@ -28,6 +28,9 @@ const LINK_GLYPHS: [string, string][] = [
   ["/system-design", "⬡"],
   ["/company-questions", "⌂"],
   ["/questions", "?"],
+  ["/quiz", "✓"],
+  ["/flashcards", "▤"],
+  ["/tracker", "◧"],
   ["/people", "⚇"],
   ["/messages", "✉"],
 ];

@@ -183,6 +183,9 @@ export function SiteFooter() {
             {link("/mock", "Mock interview")}
             {link("/resume", "Resume lab")}
             {link("/whiteboard", "Whiteboard")}
+            {link("/quiz", "Quizzes")}
+            {link("/flashcards", "Flashcards")}
+            {link("/tracker", "Job tracker")}
             {link("/questions", "Q&A")}
           </nav>
           <nav aria-label="You and the site" className={styles.footNav}>
