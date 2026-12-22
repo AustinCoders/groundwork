@@ -71,6 +71,8 @@
   --c-blue: #1c64b8;
   --c-purple: #8a36aa;
   --c-grey: #6b727c;
+  --c-pink: #b02a6a;
+  --c-indigo: #4b4dc0;
 
   --primary: #2451b3;
   --on-primary: #fffdf6;
@@ -152,6 +154,8 @@ html[data-font="marker"] {
   --c-blue-soft: color-mix(in srgb, var(--c-blue) 20%, var(--sheet));
   --c-purple-soft: color-mix(in srgb, var(--c-purple) 20%, var(--sheet));
   --c-grey-soft: color-mix(in srgb, var(--c-grey) 18%, var(--sheet));
+  --c-pink-soft: color-mix(in srgb, var(--c-pink) 20%, var(--sheet));
+  --c-indigo-soft: color-mix(in srgb, var(--c-indigo) 20%, var(--sheet));
   --primary-soft: color-mix(in srgb, var(--primary) 16%, var(--sheet));
   --success-soft: color-mix(in srgb, var(--success) 16%, var(--sheet));
   --danger-soft: color-mix(in srgb, var(--danger) 16%, var(--sheet));
@@ -290,6 +294,8 @@ html[data-font="roboto"] {
   --c-blue: #79b8ff;
   --c-purple: #d2a8ff;
   --c-grey: #9aa4b2;
+  --c-pink: #ff8cc6;
+  --c-indigo: #a9abff;
 
   --primary: #8fb0ff;
   --on-primary: #10131a;
@@ -376,6 +382,8 @@ html[data-font="roboto"] {
   --c-blue: #2a5585;
   --c-purple: #6a3a76;
   --c-grey: #655b4c;
+  --c-pink: #b02a6a;
+  --c-indigo: #4b4dc0;
 
   --primary: #8a3a12;
   --on-primary: #fbf3df;
@@ -462,6 +470,8 @@ html[data-font="roboto"] {
   --c-blue: #a9d4ff;
   --c-purple: #d9b8ff;
   --c-grey: #b7c6d8;
+  --c-pink: #ff8cc6;
+  --c-indigo: #a9abff;
 
   --primary: #7fd8ff;
   --on-primary: #0f2439;
@@ -548,6 +558,8 @@ html[data-font="roboto"] {
   --c-blue: #385e88;
   --c-purple: #734681;
   --c-grey: #716554;
+  --c-pink: #b02a6a;
+  --c-indigo: #4b4dc0;
 
   --primary: #7a2e2a;
   --on-primary: #faf1dc;
@@ -634,6 +646,8 @@ html[data-font="roboto"] {
   --c-blue: #2c6388;
   --c-purple: #764687;
   --c-grey: #646d60;
+  --c-pink: #b02a6a;
+  --c-indigo: #4b4dc0;
 
   --primary: #2d6a43;
   --on-primary: #f8fbf2;
@@ -720,6 +734,8 @@ html[data-font="roboto"] {
   --c-blue: #9cc4ff;
   --c-purple: #e0a8ff;
   --c-grey: #bfa9b7;
+  --c-pink: #ff8cc6;
+  --c-indigo: #a9abff;
 
   --primary: #ff8fb8;
   --on-primary: #241823;
@@ -806,6 +822,8 @@ html[data-font="roboto"] {
   --c-blue: #1d58a3;
   --c-purple: #733087;
   --c-grey: #555555;
+  --c-pink: #b02a6a;
+  --c-indigo: #4b4dc0;
 
   --primary: #161616;
   --on-primary: #ffffff;
@@ -892,6 +910,8 @@ html[data-font="roboto"] {
   --c-blue: #3858b8;
   --c-purple: #7446b8;
   --c-grey: #686376;
+  --c-pink: #b02a6a;
+  --c-indigo: #4b4dc0;
 
   --primary: #6a3fb8;
   --on-primary: #faf7fe;

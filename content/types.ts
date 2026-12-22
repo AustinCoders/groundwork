@@ -17,7 +17,8 @@ export interface Level {
   syllabus: SyllabusSection[];
 }
 
-export type TopicCategoryId = "languages" | "web" | "backend" | "data" | "cs" | "devops" | "engineering" | "ai";
+export type TopicCategoryId =
+  "languages" | "web" | "mobile" | "backend" | "data" | "cs" | "devops" | "engineering" | "ai" | "career";
 
 export interface Topic {
   id: string;

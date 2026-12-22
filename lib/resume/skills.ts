@@ -32,7 +32,7 @@ export const SKILLS: readonly Skill[] = [
   { id: "java", name: "Java", kind: "language", pattern: w("java(?!\\s*script)"), topic: "java" },
   { id: "go", name: "Go", kind: "language", pattern: w("golang|go\\s+lang"), topic: "go" },
   { id: "cpp", name: "C++", kind: "language", pattern: /(?<![A-Za-z0-9])c\+\+/i, topic: "cpp" },
-  { id: "csharp", name: "C#", kind: "language", pattern: /(?<![A-Za-z0-9])c#|\.net(?![A-Za-z0-9])/i },
+  { id: "csharp", name: "C#", kind: "language", pattern: /(?<![A-Za-z0-9])c#|\.net(?![A-Za-z0-9])/i, topic: "csharp" },
   { id: "rust", name: "Rust", kind: "language", pattern: w("rust"), topic: "rust" },
   { id: "ruby", name: "Ruby", kind: "language", pattern: w("ruby|rails"), topic: "ruby" },
   { id: "php", name: "PHP", kind: "language", pattern: w("php|laravel") },
@@ -54,7 +54,7 @@ export const SKILLS: readonly Skill[] = [
     topic: "react",
     rounds: ["r4"],
   },
-  { id: "react-native", name: "React Native", kind: "frontend", pattern: w("react\\s*native") },
+  { id: "react-native", name: "React Native", kind: "frontend", pattern: w("react\\s*native"), topic: "react-native" },
   {
     id: "nextjs",
     name: "Next.js",
@@ -63,7 +63,13 @@ export const SKILLS: readonly Skill[] = [
     topic: "nextjs",
     rounds: ["r4"],
   },
-  { id: "redux", name: "Redux", kind: "frontend", pattern: w("redux(?:\\s*toolkit)?|zustand|recoil|mobx") },
+  {
+    id: "redux",
+    name: "Redux",
+    kind: "frontend",
+    pattern: w("redux(?:\\s*toolkit)?|zustand|recoil|mobx"),
+    topic: "state-management",
+  },
   { id: "angular", name: "Angular", kind: "frontend", pattern: w("angular(?:js)?") },
   { id: "vue", name: "Vue", kind: "frontend", pattern: w("vue(?:\\.js|js)?|nuxt") },
   { id: "webpack", name: "Build tools", kind: "frontend", pattern: w("webpack|vite|babel|esbuild|rollup|turbopack") },
@@ -90,9 +96,15 @@ export const SKILLS: readonly Skill[] = [
     topic: "nestjs",
     rounds: ["r5"],
   },
-  { id: "django", name: "Django", kind: "backend", pattern: w("django|flask|fastapi") },
-  { id: "spring", name: "Spring", kind: "backend", pattern: w("spring(?:\\s*boot)?|hibernate") },
-  { id: "rest", name: "REST APIs", kind: "backend", pattern: w("restful|rest\\s*apis?|api design|openapi|swagger") },
+  { id: "django", name: "Django", kind: "backend", pattern: w("django|flask|fastapi"), topic: "python-backend" },
+  { id: "spring", name: "Spring", kind: "backend", pattern: w("spring(?:\\s*boot)?|hibernate"), topic: "spring-boot" },
+  {
+    id: "rest",
+    name: "REST APIs",
+    kind: "backend",
+    pattern: w("restful|rest\\s*apis?|api design|openapi|swagger"),
+    topic: "rest-api",
+  },
   { id: "graphql", name: "GraphQL", kind: "backend", pattern: w("graphql|apollo|federation"), topic: "graphql" },
   { id: "grpc", name: "gRPC", kind: "backend", pattern: w("grpc|protobuf|protocol buffers") },
   {
@@ -106,6 +118,7 @@ export const SKILLS: readonly Skill[] = [
     name: "Microservices",
     kind: "backend",
     pattern: w("micro-?services?|service mesh|event-driven|domain-driven|ddd"),
+    topic: "microservices",
   },
   {
     id: "auth",
@@ -124,6 +137,7 @@ export const SKILLS: readonly Skill[] = [
     name: "Queues and events",
     kind: "backend",
     pattern: w("kafka|rabbitmq|sqs|sns|bullmq|bull|pub/?sub|message queues?|event bus|kinesis"),
+    topic: "microservices",
   },
   {
     id: "sql",
@@ -138,7 +152,7 @@ export const SKILLS: readonly Skill[] = [
     name: "PostgreSQL",
     kind: "data",
     pattern: w("postgres(?:ql)?|psql|aurora"),
-    topic: "databases",
+    topic: "postgresql",
     rounds: ["r6"],
   },
   { id: "mysql", name: "MySQL", kind: "data", pattern: w("mysql|mariadb"), topic: "databases", rounds: ["r6"] },
@@ -158,7 +172,13 @@ export const SKILLS: readonly Skill[] = [
     topic: "redis",
     rounds: ["r6"],
   },
-  { id: "orm", name: "ORMs", kind: "data", pattern: w("prisma|typeorm|sequelize|drizzle|kysely|knex") },
+  {
+    id: "orm",
+    name: "ORMs",
+    kind: "data",
+    pattern: w("prisma|typeorm|sequelize|drizzle|kysely|knex"),
+    topic: "postgresql",
+  },
   { id: "dynamodb", name: "DynamoDB", kind: "data", pattern: w("dynamo(?:db)?|cassandra|nosql") },
   { id: "elasticsearch", name: "Search", kind: "data", pattern: w("elastic(?:search)?|opensearch|algolia|solr") },
   {
@@ -172,7 +192,7 @@ export const SKILLS: readonly Skill[] = [
     name: "AWS",
     kind: "cloud",
     pattern: w("aws|amazon web services|ec2|s3|lambda|ecs|eks|cloudfront|rds|cloudwatch"),
-    topic: "cloud-devops",
+    topic: "aws",
     rounds: ["r9"],
   },
   {
@@ -207,7 +227,7 @@ export const SKILLS: readonly Skill[] = [
     pattern: w(
       "ci/cd|cicd|github actions|gitlab ci|jenkins|circleci|argo\\s*cd|(?:ci|build|deployment|deploy|release)\\s+pipelines?|continuous (?:integration|delivery|deployment)"
     ),
-    topic: "cloud-devops",
+    topic: "ci-cd",
     rounds: ["r9"],
   },
   {
@@ -222,7 +242,7 @@ export const SKILLS: readonly Skill[] = [
     kind: "cloud",
     pattern: w("observability|monitoring|logging|tracing|datadog|grafana|prometheus|sentry|new relic|opentelemetry"),
   },
-  { id: "linux", name: "Linux", kind: "cloud", pattern: w("linux|bash|shell scripting|nginx") },
+  { id: "linux", name: "Linux", kind: "cloud", pattern: w("linux|bash|shell scripting|nginx"), topic: "linux" },
   { id: "git", name: "Git", kind: "practice", pattern: w("git|github|gitlab|bitbucket"), topic: "git" },
   {
     id: "testing",
@@ -238,7 +258,7 @@ export const SKILLS: readonly Skill[] = [
     pattern: w("owasp|xss|csrf|security|encryption|ssl|tls|https"),
     topic: "security",
   },
-  { id: "agile", name: "Agile", kind: "practice", pattern: w("agile|scrum|kanban|jira|sprint") },
+  { id: "agile", name: "Agile", kind: "practice", pattern: w("agile|scrum|kanban|jira|sprint"), topic: "agile" },
   {
     id: "mentoring",
     name: "Leading people",
@@ -275,6 +295,7 @@ export const SKILLS: readonly Skill[] = [
     name: "Low-level design",
     kind: "cs",
     pattern: w("low-level design|lld|design patterns?|solid principles|object-oriented|oop"),
+    topic: "oop-lld",
   },
   {
     id: "dbms",

@@ -3,12 +3,14 @@ import type { TopicCategoryId, TopicNav } from "@/content/types";
 export const TOPIC_CATEGORIES: { id: TopicCategoryId; label: string }[] = [
   { id: "languages", label: "Languages" },
   { id: "web", label: "Web" },
+  { id: "mobile", label: "Mobile" },
   { id: "backend", label: "Backend and APIs" },
   { id: "data", label: "Data" },
   { id: "cs", label: "Computer science" },
   { id: "devops", label: "DevOps and cloud" },
   { id: "engineering", label: "Engineering practice" },
   { id: "ai", label: "AI" },
+  { id: "career", label: "Placement prep" },
 ];
 
 export interface CategoryGroup {

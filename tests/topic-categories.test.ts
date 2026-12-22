@@ -9,6 +9,7 @@ import { plannedRelatedTopicId, relatedTopicId } from "@/lib/topicRelated";
 import { outlineTopicIds } from "@/lib/topicIds";
 import { PINNED_OUTLINE_TOPIC_IDS } from "@/next.config";
 import { existsSync } from "node:fs";
+import { chapters } from "@/lib/content";
 import { join } from "node:path";
 
 const known = new Set<string>(TOPIC_CATEGORIES.map((c) => c.id));
@@ -18,16 +19,18 @@ const listed = topics().filter((t) => !guideIds.has(t.id));
 const NEW_TOPIC_IDS = ["python", "java", "cpp", "rust", "ruby", "go", "mongodb", "dbms", "networks", "os", "ai"];
 
 describe("topic categories", () => {
-  it("lists the eight categories in order, each with a label", () => {
+  it("lists the ten categories in order, each with a label", () => {
     expect(TOPIC_CATEGORIES.map((c) => c.id)).toEqual([
       "languages",
       "web",
+      "mobile",
       "backend",
       "data",
       "cs",
       "devops",
       "engineering",
       "ai",
+      "career",
     ]);
     for (const c of TOPIC_CATEGORIES) expect(c.label.trim(), `${c.id} has no label`).not.toBe("");
   });
@@ -56,15 +59,29 @@ describe("topic categories", () => {
 
   it("files the topics where the platform plan puts them", () => {
     const of = (id: string) => topics().find((t) => t.id === id)?.category;
-    for (const id of ["js", "typescript", "python", "java", "cpp", "rust", "ruby", "go"])
+    for (const id of ["js", "typescript", "python", "java", "cpp", "csharp", "rust", "ruby", "go"])
       expect(of(id)).toBe("languages");
-    for (const id of ["html", "css", "react", "nextjs"]) expect(of(id)).toBe("web");
-    for (const id of ["nestjs", "node", "graphql"]) expect(of(id)).toBe("backend");
-    for (const id of ["databases", "redis", "mongodb", "dbms"]) expect(of(id)).toBe("data");
-    for (const id of ["dsa", "system-design", "networks", "os"]) expect(of(id)).toBe("cs");
-    for (const id of ["docker", "kubernetes", "cloud-devops"]) expect(of(id)).toBe("devops");
-    for (const id of ["testing", "security"]) expect(of(id)).toBe("engineering");
-    expect(of("ai")).toBe("ai");
+    for (const id of [
+      "html",
+      "css",
+      "react",
+      "nextjs",
+      "tailwind",
+      "state-management",
+      "internet",
+      "frontend-machine-coding",
+    ])
+      expect(of(id)).toBe("web");
+    for (const id of ["react-native", "flutter"]) expect(of(id)).toBe("mobile");
+    for (const id of ["nestjs", "node", "graphql", "rest-api", "spring-boot", "python-backend", "microservices"])
+      expect(of(id)).toBe("backend");
+    for (const id of ["databases", "redis", "mongodb", "dbms", "postgresql", "python-data"])
+      expect(of(id)).toBe("data");
+    for (const id of ["dsa", "system-design", "networks", "os", "oop-lld", "discrete-math"]) expect(of(id)).toBe("cs");
+    for (const id of ["docker", "kubernetes", "cloud-devops", "linux", "aws", "ci-cd"]) expect(of(id)).toBe("devops");
+    for (const id of ["testing", "security", "clean-code", "agile"]) expect(of(id)).toBe("engineering");
+    for (const id of ["ai", "llm-apps", "ml-basics"]) expect(of(id)).toBe("ai");
+    expect(of("aptitude")).toBe("career");
   });
 
   it("lists ready topics before coming-soon ones inside each category", () => {
@@ -105,6 +122,78 @@ describe("coming-soon topics", () => {
 
   it("keeps every new topic on the shelf", () => {
     for (const id of NEW_TOPIC_IDS) expect(onShelf(id)).toBe(true);
+  });
+});
+
+const OUTLINED_DEC_2026 = [
+  "csharp",
+  "internet",
+  "tailwind",
+  "state-management",
+  "frontend-machine-coding",
+  "rest-api",
+  "spring-boot",
+  "python-backend",
+  "microservices",
+  "postgresql",
+  "python-data",
+  "oop-lld",
+  "discrete-math",
+  "linux",
+  "aws",
+  "ci-cd",
+  "clean-code",
+  "agile",
+  "llm-apps",
+  "ml-basics",
+  "react-native",
+  "flutter",
+  "aptitude",
+];
+
+describe("the topics outlined in December 2026", () => {
+  it("each has three levels, a chapter outline and its own routes", () => {
+    for (const id of OUTLINED_DEC_2026) {
+      const t = topics().find((x) => x.id === id);
+      expect(t, `${id} is missing`).toBeDefined();
+      expect(t!.status).toBe("ready");
+      expect(t!.levels!.map((l) => l.id)).toEqual(["beginner", "intermediate", "advanced"]);
+      for (const level of t!.levels!) {
+        expect(level.syllabus.length, `${id} ${level.id}`).toBeGreaterThanOrEqual(6);
+        for (const section of level.syllabus) expect(section.chapter, `${id}: ${section.title}`).toBeTruthy();
+      }
+      expect(curriculumNotes(id).length, `${id} curriculum notes`).toBeGreaterThan(0);
+      expect(outlineTopicIds()).toContain(id);
+      expect(PINNED_OUTLINE_TOPIC_IDS).toContain(id);
+      for (const file of ["page.tsx", "[chapter]/page.tsx", "search-index.json/route.ts"])
+        expect(existsSync(join(process.cwd(), "app", id, file)), `app/${id}/${file}`).toBe(true);
+    }
+  });
+
+  it("gives every outlined section a chapter page, and no chapter id twice across the site", () => {
+    const seen = new Set<string>();
+    for (const t of topics()) {
+      for (const level of t.levels ?? [])
+        for (const section of level.syllabus) {
+          if (!section.chapter) continue;
+          if (OUTLINED_DEC_2026.includes(t.id))
+            expect(
+              chapters(t.id).some((c) => c.id === section.chapter),
+              `${t.id}/${section.chapter}`
+            ).toBe(true);
+        }
+      for (const c of chapters(t.id)) {
+        expect(seen.has(`${t.id}:${c.id}`)).toBe(false);
+        seen.add(`${t.id}:${c.id}`);
+      }
+    }
+    const ids = OUTLINED_DEC_2026.flatMap((id) => chapters(id).map((c) => c.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of OUTLINED_DEC_2026)
+      expect(
+        chapters(id).every((c) => !c.ready),
+        id
+      ).toBe(true);
   });
 });
 

@@ -190,7 +190,7 @@ describe("the metro layout of the topic map", () => {
   it("makes interchanges only between existing lines and topics", () => {
     const lineIds = new Set(LINES.map((line) => line.id));
     const joined = metro.stations.filter((s) => s.lines.length > 1);
-    expect(joined.map((s) => s.id).sort()).toEqual(["databases", "docker", "js", "typescript"]);
+    expect(joined.map((s) => s.id).sort()).toEqual(["databases", "docker", "interview", "js", "typescript"]);
     for (const station of joined) {
       expect(station.lines[0]).toBe(station.line);
       for (const id of station.lines) expect(lineIds.has(id), `${station.id} on ${id}`).toBe(true);
@@ -341,7 +341,7 @@ describe("the metro layout of the topic map", () => {
     const crowd = layoutMetro(
       [
         ...inputs,
-        ...Array.from({ length: 40 }, (_, k) => ({ id: `x-${k}`, name: `X${k}`, category: "ai", lit: false })),
+        ...Array.from({ length: 40 }, (_, k) => ({ id: `x-${k}`, name: `X${k}`, category: "mobile", lit: false })),
       ],
       TOPIC_CATEGORIES
     );

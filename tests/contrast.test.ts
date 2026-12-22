@@ -96,7 +96,16 @@ describe("editor syntax colours", () => {
 });
 
 describe("the theme palette", () => {
-  const PALETTE = ["--c-orange", "--c-yellow", "--c-teal", "--c-blue", "--c-purple", "--c-grey"] as const;
+  const PALETTE = [
+    "--c-orange",
+    "--c-yellow",
+    "--c-teal",
+    "--c-blue",
+    "--c-purple",
+    "--c-grey",
+    "--c-pink",
+    "--c-indigo",
+  ] as const;
   const withPalette = blocks().filter((b) => declaration(b.body, "--c-blue") && declaration(b.body, "--sheet"));
 
   it("is defined by every theme", () => {
