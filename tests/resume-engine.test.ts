@@ -140,7 +140,9 @@ describe("resume analysis", () => {
 
   it("points study links only at written chapters or interview rounds", () => {
     for (const item of sample().study)
-      expect(item.href).toMatch(/^\/(notes|react|dsa|system-design|git|level\/dsa|interview\/[a-z0-9]+)$/);
+      expect(item.href).toMatch(
+        /^\/(notes|react|dsa|system-design|git|typescript|html|css|node|level\/dsa|interview\/[a-z0-9]+)$/
+      );
   });
 });
 

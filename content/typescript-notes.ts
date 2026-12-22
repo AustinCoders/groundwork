@@ -1,4 +1,9 @@
 import type { NotesFile } from "./types";
+import { tsUnionIntersection } from "./typescript/ts-union-intersection";
+import { tsInterfacesAliases } from "./typescript/ts-interfaces-aliases";
+import { tsFunctions } from "./typescript/ts-functions";
+import { tsSetupCompiler } from "./typescript/ts-setup-compiler";
+import { tsBasicTypes } from "./typescript/ts-basic-types";
 
 export const typescriptNotes: NotesFile = {
   meta: {
@@ -12,61 +17,11 @@ export const typescriptNotes: NotesFile = {
   hero: { figure: "" },
 
   chapters: [
-    {
-      id: "ts-setup-compiler",
-      num: "B1",
-      title: "Setup & the compiler",
-      short: "Setup & compiler",
-      levels: ["beginner"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
-    {
-      id: "ts-basic-types",
-      num: "B2",
-      title: "Basic types",
-      short: "Basic types",
-      levels: ["beginner"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
-    {
-      id: "ts-functions",
-      num: "B3",
-      title: "Functions",
-      short: "Functions",
-      levels: ["beginner"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
-    {
-      id: "ts-interfaces-aliases",
-      num: "B4",
-      title: "Interfaces & type aliases",
-      short: "Interfaces & aliases",
-      levels: ["beginner"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
-    {
-      id: "ts-union-intersection",
-      num: "B5",
-      title: "Union & intersection types",
-      short: "Union & intersection",
-      levels: ["beginner"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsSetupCompiler,
+    tsBasicTypes,
+    tsFunctions,
+    tsInterfacesAliases,
+    tsUnionIntersection,
     {
       id: "ts-enums-literals",
       num: "B6",

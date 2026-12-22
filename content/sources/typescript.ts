@@ -1,0 +1,209 @@
+import type { TopicSources } from "./types";
+
+export const typescriptSources: TopicSources = {
+  "ts-basic-types": [
+    {
+      label: "TypeScript Handbook: Everyday Types",
+      url: "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      kind: "docs",
+      backs:
+        "Covers the primitives, arrays, any and noImplicitAny, annotations and inference, object types, optional properties, type assertions, literal types, literal inference with as const, and strictNullChecks.",
+    },
+    {
+      label: "TypeScript Handbook: Object Types",
+      url: "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      kind: "docs",
+      backs:
+        "Covers optional and readonly properties, excess property checks on object literals, the ReadonlyArray type, tuple types with optional elements, and readonly tuples.",
+    },
+    {
+      label: "TypeScript Handbook: Narrowing",
+      url: "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      kind: "docs",
+      backs:
+        "Explains narrowing with typeof and equality checks, the never type, and exhaustiveness checking by assigning the leftover value to a variable of type never.",
+    },
+    {
+      label: "TypeScript 3.0 release notes: the unknown type",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html",
+      kind: "docs",
+      backs:
+        "Introduces unknown as the type-safe counterpart of any: anything is assignable to it, but it can only be used after narrowing to a more specific type.",
+    },
+    {
+      label: "TSConfig reference: strictNullChecks",
+      url: "https://www.typescriptlang.org/tsconfig/#strictNullChecks",
+      kind: "docs",
+      backs:
+        "Describes how null and undefined are ignored by the checker when the option is off, and become distinct types that must be handled when it is on.",
+    },
+    {
+      label: "TSConfig reference: noUncheckedIndexedAccess",
+      url: "https://www.typescriptlang.org/tsconfig/#noUncheckedIndexedAccess",
+      kind: "docs",
+      backs:
+        "Describes the option that adds undefined to the type of values read through an index signature, so that a value that may not be there has to be handled before use.",
+    },
+  ],
+  "ts-setup-compiler": [
+    {
+      label: "TypeScript Handbook: The Basics",
+      url: "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+      kind: "docs",
+      backs:
+        "Introduces tsc, shows that it emits JavaScript even when there are type errors (and noEmitOnError), that types are erased, and the noImplicitAny and strictNullChecks flags.",
+    },
+    {
+      label: "TypeScript docs: What is a tsconfig.json",
+      url: "https://www.typescriptlang.org/docs/handbook/tsconfig-json.html",
+      kind: "docs",
+      backs:
+        "Explains how tsc finds tsconfig.json by searching up from the current folder, that naming input files on the command line ignores it, and the project file layout.",
+    },
+    {
+      label: "TSConfig Reference",
+      url: "https://www.typescriptlang.org/tsconfig/",
+      kind: "docs",
+      backs:
+        "Documents every option used here: extends and its inheritance rules, strict and its family, isolatedModules, verbatimModuleSyntax, erasableSyntaxOnly and noEmit.",
+    },
+    {
+      label: "Node.js documentation: Modules: TypeScript",
+      url: "https://nodejs.org/api/typescript.html",
+      kind: "docs",
+      backs:
+        "Describes Node's type stripping: types replaced with whitespace, no type checking, tsconfig.json ignored, enums and similar syntax refused, file extensions required.",
+    },
+    {
+      label: "TypeScript 5.8 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html",
+      kind: "docs",
+      backs:
+        "Introduces the erasableSyntaxOnly flag for code run by Node's type stripping, which reports enums, namespaces with values and parameter properties.",
+    },
+  ],
+  "ts-functions": [
+    {
+      label: "TypeScript Handbook: More on Functions",
+      url: "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      kind: "docs",
+      backs:
+        "Function type expressions, call signatures, contextual typing of callbacks, optional parameters, overloads and implementation signatures, declaring this, rest parameters, and void return types.",
+    },
+    {
+      label: "TypeScript Handbook: Declaration Files, Do's and Don'ts",
+      url: "https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html",
+      kind: "docs",
+      backs:
+        "Use void for ignored callback results, avoid optional callback parameters, order overloads from specific to general, and prefer union parameters to overloads.",
+    },
+    {
+      label: "TSConfig Reference: strictFunctionTypes",
+      url: "https://www.typescriptlang.org/tsconfig/#strictFunctionTypes",
+      kind: "docs",
+      backs:
+        "With the flag on, function parameters are checked contravariantly instead of bivariantly; members written in method syntax are exempt.",
+    },
+    {
+      label: "TypeScript 2.6 release notes: strict function types",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html",
+      kind: "docs",
+      backs:
+        "Why parameters were bivariant, how strictFunctionTypes makes them contravariant, and why method and constructor declarations keep the old check (for example Array<T>).",
+    },
+    {
+      label: "MDN: Function: length",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/length",
+      kind: "docs",
+      backs: "length counts the parameters before the first one with a default value, and excludes a rest parameter.",
+    },
+  ],
+  "ts-interfaces-aliases": [
+    {
+      label: "TypeScript Handbook: Object Types",
+      url: "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      kind: "docs",
+      backs:
+        "Covers optional properties, readonly properties, index signatures, extending types with extends, intersection types, and how interfaces compare with intersections.",
+    },
+    {
+      label: "TypeScript Handbook: Everyday Types, type aliases and interfaces",
+      url: "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces",
+      kind: "docs",
+      backs:
+        "Lists the differences between type aliases and interfaces, including that interfaces can be reopened to add members while an alias cannot be changed after it is created.",
+    },
+    {
+      label: "TypeScript Handbook: Declaration Merging",
+      url: "https://www.typescriptlang.org/docs/handbook/declaration-merging.html",
+      kind: "docs",
+      backs:
+        "Defines how interface declarations merge, that non-function members must have the same type, and that later declarations' overloads are ordered first.",
+    },
+    {
+      label: "TypeScript Handbook: More on Functions",
+      url: "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      kind: "docs",
+      backs:
+        "Documents function type expressions, call signatures for functions with properties, and construct signatures written with new.",
+    },
+    {
+      label: "TypeScript Handbook: Classes, implements clauses",
+      url: "https://www.typescriptlang.org/docs/handbook/2/classes.html#implements-clauses",
+      kind: "docs",
+      backs:
+        "States that implements only checks a class against an interface and does not change the class's types, so method parameters are not typed from it.",
+    },
+    {
+      label: "TypeScript wiki: Performance, preferring interfaces over intersections",
+      url: "https://github.com/microsoft/TypeScript/wiki/Performance#preferring-interfaces-over-intersections",
+      kind: "docs",
+      backs:
+        "Recommends interfaces that extend over intersections of object types, because interface relationships are cached and conflicts are reported.",
+    },
+  ],
+  "ts-union-intersection": [
+    {
+      label: "TypeScript Handbook: Everyday Types (Union Types)",
+      url: "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types",
+      kind: "docs",
+      backs:
+        "Defines union types and their members, and explains that TypeScript only allows an operation on a union if it is valid for every member, until the value is narrowed.",
+    },
+    {
+      label: "TypeScript Handbook: Narrowing",
+      url: "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      kind: "docs",
+      backs:
+        "Covers typeof, equality and in narrowing, control flow analysis, discriminated unions, the never type and exhaustiveness checking in a switch default.",
+    },
+    {
+      label: "TypeScript Handbook: Object Types (Intersection Types)",
+      url: "https://www.typescriptlang.org/docs/handbook/2/objects.html#intersection-types",
+      kind: "docs",
+      backs:
+        "Introduces intersection types written with &, and compares combining object types by intersection with extending interfaces, including how conflicts are handled.",
+    },
+    {
+      label: "TypeScript 3.9 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html",
+      kind: "docs",
+      backs:
+        "Describes intersections reduced by discriminant properties: an intersection whose members have conflicting literal-typed properties is reduced to never.",
+    },
+    {
+      label: "TypeScript 4.6 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html",
+      kind: "docs",
+      backs:
+        "Introduces control flow analysis for destructured discriminated unions, so checking a tag destructured into a const narrows the related properties.",
+    },
+    {
+      label: "TypeScript wiki: Performance",
+      url: "https://github.com/microsoft/TypeScript/wiki/Performance",
+      kind: "docs",
+      backs:
+        "Recommends preferring interfaces that extend each other over intersections of object types, because relationships between interfaces are cached by the checker.",
+    },
+  ],
+};

@@ -1182,3 +1182,15 @@ Promisifying
 asyncpro
 giveup
 safelisted
+nmae
+tsbasic
+Bivariance
+bivariance
+bivariant
+constructables
+stirct
+strippable
+tsfn
+tsiface
+tssetup
+tsunion

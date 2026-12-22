@@ -3,6 +3,7 @@ import { gitSources } from "./git";
 import { jsSources } from "./js";
 import { reactSources } from "./react";
 import { systemDesignSources } from "./system-design";
+import { typescriptSources } from "./typescript";
 import type { ChapterSource, TopicSources } from "./types";
 
 export const SOURCES_BY_TOPIC: Record<string, TopicSources> = {
@@ -11,6 +12,7 @@ export const SOURCES_BY_TOPIC: Record<string, TopicSources> = {
   dsa: dsaSources,
   "system-design": systemDesignSources,
   git: gitSources,
+  typescript: typescriptSources,
 };
 
 export function chapterSources(topicId: string, chapterId: string): ChapterSource[] {

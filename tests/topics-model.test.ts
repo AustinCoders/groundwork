@@ -147,7 +147,9 @@ describe("the home topic model", () => {
       expect(dot.y).toBeGreaterThanOrEqual(0);
       expect(dot.y).toBeLessThanOrEqual(24);
     }
-    expect(glyph.dots.filter((dot) => dot.lit)).toHaveLength(1);
+    const writtenLanguages = real.filter((topic) => topic.category === "languages" && topic.written > 0);
+    expect(glyph.dots.filter((dot) => dot.lit)).toHaveLength(writtenLanguages.length);
+    expect(writtenLanguages.length).toBeGreaterThan(0);
     expect(glyph.lines).toMatch(/^M[\d. -]+L[\d. -]+/);
     expect(lineGlyph(layout, "nowhere")).toBeNull();
     expect(lineGlyph(layout, "ai")!.dots).toHaveLength(3);

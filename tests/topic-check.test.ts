@@ -11,7 +11,9 @@ import { duplicateIdProblems, type ChapterFacts } from "@/lib/quiz";
 import { loadPool, poolChapterIds } from "@/lib/quizPool";
 import { loadTopicPool, topicPoolChapterIds } from "@/lib/topicPool";
 
-const POOL_DIRS = ["js", "react", "git"].map((dir) => join(process.cwd(), "content", dir, "quiz"));
+const POOL_DIRS = ["js", "react", "git", "typescript", "html", "css", "node"].map((dir) =>
+  join(process.cwd(), "content", dir, "quiz")
+);
 
 const written = topics().flatMap((topic) => chapters(topic.id).filter((chapter) => chapter.ready));
 

@@ -22,6 +22,11 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["objects-deep", () => import("@/content/js/quiz/objects-deep")],
   ["prototypes-oop", () => import("@/content/js/quiz/prototypes-oop")],
   ["async-properly", () => import("@/content/js/quiz/async-properly")],
+  ["ts-basic-types", () => import("@/content/typescript/quiz/ts-basic-types")],
+  ["ts-setup-compiler", () => import("@/content/typescript/quiz/ts-setup-compiler")],
+  ["ts-functions", () => import("@/content/typescript/quiz/ts-functions")],
+  ["ts-interfaces-aliases", () => import("@/content/typescript/quiz/ts-interfaces-aliases")],
+  ["ts-union-intersection", () => import("@/content/typescript/quiz/ts-union-intersection")],
 ]);
 
 export function topicPoolChapterIds(): string[] {
