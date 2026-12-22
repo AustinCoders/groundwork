@@ -1235,3 +1235,6 @@ tstest
 tsrec
 fbound
 tsadvgen
+emial
+tslevel
+twoslash

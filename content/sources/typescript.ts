@@ -888,4 +888,41 @@ export const typescriptSources: TopicSources = {
         "Measuring type-check cost with --extendedDiagnostics and traces, and writing types that are cheaper to check, such as named interfaces and explicit return types.",
     },
   ],
+  "ts-type-level-programming": [
+    {
+      label: "TypeScript Handbook: Template Literal Types",
+      url: "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+      kind: "docs",
+      backs:
+        "Template literal types built from unions, and inference with infer inside a template, shown on an event-name example that derives listener names and payload types from an object type.",
+    },
+    {
+      label: "TypeScript Handbook: Conditional Types",
+      url: "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+      kind: "docs",
+      backs:
+        "Conditional types as if/else over types, infer for pulling parts out of a type, and distribution over unions, switched off by wrapping both sides of extends in brackets.",
+    },
+    {
+      label: "TypeScript 4.6 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html",
+      kind: "docs",
+      backs:
+        "Control-flow analysis for dependent parameters: a rest parameter typed as a union of tuples lets a check on one parameter narrow the type of another.",
+    },
+    {
+      label: "TypeScript 4.5 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html",
+      kind: "docs",
+      backs:
+        "Tail-recursion elimination on conditional types, which lets accumulator-style recursive types such as BuildTuple run to much greater depth.",
+    },
+    {
+      label: "type-challenges repository",
+      url: "https://github.com/type-challenges/type-challenges",
+      kind: "code",
+      backs:
+        "The type challenges collection, whose test cases are written as tuples of Expect<Equal<...>> checks, with @ts-expect-error marking inputs that must be rejected.",
+    },
+  ],
 };

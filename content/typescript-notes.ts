@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsTypeLevelProgramming } from "./typescript/ts-type-level-programming";
 import { tsAdvancedGenerics } from "./typescript/ts-advanced-generics";
 import { tsConditionalRecursiveTypes } from "./typescript/ts-conditional-recursive-types";
 import { tsTestingTypedCode } from "./typescript/ts-testing-typed-code";
@@ -56,17 +57,7 @@ export const typescriptNotes: NotesFile = {
 
     tsAdvancedGenerics,
     tsConditionalRecursiveTypes,
-    {
-      id: "ts-type-level-programming",
-      num: "A3",
-      title: "Type-level programming",
-      short: "Type-level programming",
-      levels: ["advanced"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsTypeLevelProgramming,
     {
       id: "ts-decorators",
       num: "A4",
