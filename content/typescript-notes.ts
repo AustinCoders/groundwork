@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsModulesDeclarations } from "./typescript/ts-modules-declarations";
 import { tsMappedConditional } from "./typescript/ts-mapped-conditional";
 import { tsUtilityTypes } from "./typescript/ts-utility-types";
 import { tsGenerics } from "./typescript/ts-generics";
@@ -41,17 +42,7 @@ export const typescriptNotes: NotesFile = {
     tsGenerics,
     tsUtilityTypes,
     tsMappedConditional,
-    {
-      id: "ts-modules-declarations",
-      num: "I7",
-      title: "Modules, namespaces & declaration files",
-      short: "Modules & .d.ts",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsModulesDeclarations,
     {
       id: "ts-tsconfig-real-projects",
       num: "I8",

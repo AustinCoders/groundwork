@@ -588,4 +588,48 @@ export const typescriptSources: TopicSources = {
         "await waits for a promise or a thenable object by calling its then method, and gives back a value that is not a thenable as it is.",
     },
   ],
+  "ts-modules-declarations": [
+    {
+      label: "TypeScript Handbook: Modules Reference",
+      url: "https://www.typescriptlang.org/docs/handbook/modules/reference.html",
+      kind: "docs",
+      backs:
+        "The module and moduleResolution options, format detection from extensions and the package.json type field, required extensions for relative ES imports under nodenext, and .js to .ts substitution.",
+    },
+    {
+      label: "TSConfig Reference: verbatimModuleSyntax",
+      url: "https://www.typescriptlang.org/tsconfig/#verbatimModuleSyntax",
+      kind: "docs",
+      backs:
+        "Imports and exports without a type modifier are kept and those with it are dropped; import { type A } becomes import {} while import type is removed; the option replaces importsNotUsedAsValues and preserveValueImports.",
+    },
+    {
+      label: "TSConfig Reference: esModuleInterop",
+      url: "https://www.typescriptlang.org/tsconfig/#esModuleInterop",
+      kind: "docs",
+      backs:
+        "Explains why namespace imports of CommonJS modules break the ES module spec, the __importDefault and __importStar helpers it emits, and that allowSyntheticDefaultImports affects only type checking.",
+    },
+    {
+      label: "TypeScript Handbook: Declaration Merging",
+      url: "https://www.typescriptlang.org/docs/handbook/declaration-merging.html",
+      kind: "docs",
+      backs:
+        "Interface and namespace merging, merging a namespace with a function or class to add properties, module augmentation with declare module, and global augmentation with declare global.",
+    },
+    {
+      label: "TypeScript Handbook: Triple-Slash Directives",
+      url: "https://www.typescriptlang.org/docs/handbook/triple-slash-directives.html",
+      kind: "docs",
+      backs:
+        "The reference path, reference types and reference lib directives, and that they are only valid at the top of a file before any statement.",
+    },
+    {
+      label: "TSConfig Reference: declaration",
+      url: "https://www.typescriptlang.org/tsconfig/#declaration",
+      kind: "docs",
+      backs:
+        "Generating .d.ts files for every TypeScript or JavaScript file, alongside the related emitDeclarationOnly, declarationMap and isolatedDeclarations options on the same reference page.",
+    },
+  ],
 };
