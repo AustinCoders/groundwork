@@ -48,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/flashcards`, lastModified: stale, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/tracker`, lastModified: stale, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/privacy`, lastModified: stale, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/terms`, lastModified: stale, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/about`, lastModified: stale, changeFrequency: "yearly", priority: 0.4 },
     { url: `${SITE_URL}/changelog`, lastModified: stale, changeFrequency: "monthly", priority: 0.3 },
     { url: `${SITE_URL}/contact`, lastModified: stale, changeFrequency: "yearly", priority: 0.3 },

@@ -223,6 +223,10 @@ export function AskView() {
               <li>Paste the exact error message.</li>
               <li>Say what you expected and what you got.</li>
               <li>Mark the answer that solved it with ✓.</li>
+              <li>
+                Keep to the <Link href="/terms#posting">posting rules</Link>: no confidential interview questions, no
+                one&rsquo;s private details.
+              </li>
             </ol>
           </section>
         </aside>

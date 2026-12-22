@@ -1353,7 +1353,7 @@ function pointInCirclePolar(radius, cx, cy, rng) {
   operations with no randomness (a dynamic array's push), nor with the
   <em>average case</em> over random inputs, which a random pivot makes
   unnecessary.
-</p>
+</div>
 <p>
   If the interviewer wants a hard guarantee, name the alternatives: a heap of
   size k gives O(n log k) worst case, and the median-of-medians pivot rule gives

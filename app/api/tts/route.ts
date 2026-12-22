@@ -1,6 +1,6 @@
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
 import { EDGE_VOICES } from "@/lib/edge-voices";
-import { overRateLimit } from "@/lib/rateLimit";
+import { crossSite, overRateLimit } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
@@ -121,6 +121,7 @@ async function synthesise(
 }
 
 export async function GET(req: Request) {
+  if (crossSite(req)) return Response.json({ error: "Not allowed" }, { status: 403 });
   if (overRateLimit(req, "tts", 40)) return Response.json({ error: "Too many requests" }, { status: 429 });
 
   const { searchParams } = new URL(req.url);
@@ -137,6 +138,7 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  if (crossSite(req)) return Response.json({ error: "Not allowed" }, { status: 403 });
   if (overRateLimit(req, "tts", 40)) return Response.json({ error: "Too many requests" }, { status: 429 });
 
   let body: { text?: unknown; voice?: unknown; rate?: unknown; pitch?: unknown };

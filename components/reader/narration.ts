@@ -141,6 +141,8 @@ export function setupNarration(container: HTMLElement): () => void {
   let objectUrl: string | null = null;
   let nextPrefetch: Promise<NarrationResult> | null = null;
   let stopped = false;
+  let browserVoice = false;
+  const synth = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
 
   let currentWords: ResolvedWord[] = [];
   let currentMap: NodeMapEntry[] = [];
@@ -168,6 +170,8 @@ export function setupNarration(container: HTMLElement): () => void {
 
   function stop() {
     stopped = true;
+    browserVoice = false;
+    synth?.cancel();
     audio.pause();
     audio.removeAttribute("src");
     releaseUrl();
@@ -232,6 +236,15 @@ export function setupNarration(container: HTMLElement): () => void {
           : null;
       await audio.play();
     } catch (err) {
+      if (stopped || !current) return;
+      if (synth) {
+        console.warn("Narration service failed, using the browser voice:", err);
+        browserVoice = true;
+        nextPrefetch = null;
+        btn.disabled = false;
+        speakInBrowser(i);
+        return;
+      }
       console.error("Narration failed:", err);
       label(btn, "⚠ Unavailable");
       setTimeout(() => label(btn, "🔊 Listen"), 2200);
@@ -239,6 +252,47 @@ export function setupNarration(container: HTMLElement): () => void {
       return;
     }
     if (current) current.btn.disabled = false;
+  }
+
+  function speakInBrowser(i: number) {
+    if (stopped || !current || !synth) return;
+    if (i >= chunks.length) {
+      clearHighlight();
+      label(current.btn, "🔊 Listen");
+      current = null;
+      browserVoice = false;
+      return;
+    }
+    const chunk = chunks[i];
+    const settings = savedNarration();
+    clearHighlight();
+    chunk.elements.forEach((el) => el.classList.add("is-narrating"));
+    chunk.elements[0]?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const utterance = new SpeechSynthesisUtterance(chunk.text);
+    utterance.rate = Math.min(2, Math.max(0.5, settings.rate));
+    const lang = settings.voice.slice(0, 5);
+    const match = synth.getVoices().find((v) => v.lang.replace("_", "-") === lang);
+    if (match) utterance.voice = match;
+    utterance.onboundary = (event) => {
+      if (!canHighlight || event.name !== "word") return;
+      const end = chunk.text.slice(event.charIndex).search(/\s|$/);
+      const range = rangeForOffsets(chunk.map, event.charIndex, event.charIndex + Math.max(1, end));
+      if (range)
+        (CSS as unknown as { highlights: Map<string, unknown> }).highlights.set("narration", new Highlight(range));
+    };
+    utterance.onend = () => {
+      if (!stopped && current && browserVoice) speakInBrowser(i + 1);
+    };
+    utterance.onerror = (event) => {
+      if (event.error === "canceled" || event.error === "interrupted") return;
+      if (current) {
+        label(current.btn, "⚠ Unavailable");
+        const btn = current.btn;
+        setTimeout(() => label(btn, "🔊 Listen"), 2200);
+      }
+      stop();
+    };
+    synth.speak(utterance);
   }
 
   audio.addEventListener("ended", () => {
@@ -254,6 +308,16 @@ export function setupNarration(container: HTMLElement): () => void {
       const id = btn.dataset.listen!;
 
       if (current && current.id === id) {
+        if (browserVoice && synth) {
+          if (synth.paused) {
+            synth.resume();
+            label(btn, "⏸ Pause");
+          } else {
+            synth.pause();
+            label(btn, "▶ Resume");
+          }
+          return;
+        }
         if (!audio.paused) {
           audio.pause();
           label(btn, "▶ Resume");

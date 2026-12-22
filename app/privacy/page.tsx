@@ -73,7 +73,9 @@ export default function PrivacyPage() {
             boards, saved whiteboard parts, code drafts, your interview plan (the date, daily goal, target companies and
             how you rated your skills), quiz scores, flashcards and their review schedule, and the job applications you
             track. Settings that belong to one device, such as the theme, font, text size and narrator, stay in the
-            browser. Database rules let each account read and change only its own rows.
+            browser. Database rules let each account read and change only its own rows. Once a week the database is
+            copied, encrypted with a key only we hold, and kept for 90 days in our private code repository on GitHub so
+            it can be restored if something goes wrong; a deleted account drops out of those copies as they expire.
           </p>
           <p>
             A public profile is off unless you turn it on. When you do, your browser publishes a card to your account
@@ -89,7 +91,7 @@ export default function PrivacyPage() {
             request; turn off search and suggestions and only people you are connected with see it (someone who already
             knows your exact username can still send you a request). Requests, connections, blocks, cheers and reports
             are stored with both accounts. Reports are read by us and never shown to the person reported. Cheers older
-            than 60 days are deleted. There are no messages. Leaving removes the card at once.
+            than 60 days are deleted. Leaving removes the card at once.
           </p>
           <p>
             Connections can also pair up as study buddies, join study groups of up to 20 people and book mock interviews
@@ -99,6 +101,18 @@ export default function PrivacyPage() {
             the call itself happens on that service, not here. The bell at the top lists requests, cheers and group and
             mock interview news for 60 days. The day you solve each problem is kept with your progress so the daily
             problem and the weekly challenge can count it.
+          </p>
+          <p>
+            Messages go only between connections, or inside a study group. They are stored with the chat and only its
+            members can read them; you can delete your own, and every message is removed after 90 days. A whiteboard
+            opened from a chat is shared the same way and removed 180 days after its last change. If you report a
+            message, we read that message. A group&rsquo;s live classes keep the title, time, call link, recording link
+            and who said they will come, for the group&rsquo;s members only.
+          </p>
+          <p>
+            Questions and answers in <Link href="/questions">Q&amp;A</Link> are public: anyone can read them, with or
+            without an account, and search engines may index them, shown with your username and reputation. Votes are
+            stored to keep scores fair, but nobody sees who voted.
           </p>
           <p>
             To show you where your account is signed in, the site keeps a short log of sign-ins and account changes
@@ -111,8 +125,9 @@ export default function PrivacyPage() {
           <p>
             On the <Link href="/account">account page</Link> you can download everything saved, erase it, sign out and
             remove this device&rsquo;s copy, or delete the account, which removes the account and all of its saved data
-            at once. Your browser keeps its sign-in session in local storage under <code>gw-auth</code>, not in a
-            cookie.
+            at once. Questions, answers and messages you posted stay so threads still make sense, but no longer show
+            your name; delete them first if you want them gone. Your browser keeps its sign-in session in local storage
+            under <code>gw-auth</code>, not in a cookie.
           </p>
         </PrivacySection>
 

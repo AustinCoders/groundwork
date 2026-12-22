@@ -2,10 +2,12 @@
 
 import { useEffect } from "react";
 import { GLOBAL_ERROR_CSS } from "@/components/frame/globalErrorCss";
+import { reloadForNewDeploy } from "@/lib/chunkReload";
 import { reportError } from "@/lib/errorTracking";
 
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
+    if (reloadForNewDeploy(`${error.name} ${error.message}`)) return;
     console.error("Fatal error:", error);
     reportError(error, { boundary: "global", digest: error.digest || "" });
   }, [error]);

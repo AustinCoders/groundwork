@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { reloadForNewDeploy } from "@/lib/chunkReload";
 import { reportError } from "@/lib/errorTracking";
 import { clearSavedData } from "@/lib/storage";
 import { PageFrame } from "@/components/frame/PageFrame";
@@ -17,6 +18,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   }
 
   useEffect(() => {
+    if (reloadForNewDeploy(`${error.name} ${error.message}`)) return;
     console.error("Reader crashed:", error);
     reportError(error, { boundary: "reader", digest: error.digest || "" });
   }, [error]);

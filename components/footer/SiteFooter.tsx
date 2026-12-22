@@ -198,6 +198,7 @@ export function SiteFooter() {
             {link("/contact", "Contact")}
             {link("/accessibility", "Accessibility")}
             {link("/privacy", "Privacy")}
+            {link("/terms", "Terms")}
             {link("/architecture", "How this is built")}
           </nav>
         </div>

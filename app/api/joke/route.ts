@@ -1,4 +1,4 @@
-import { overRateLimit } from "@/lib/rateLimit";
+import { crossSite, overRateLimit } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
@@ -22,6 +22,7 @@ interface JokeApiError {
 type JokeApiResponse = JokeApiSingle | JokeApiTwoPart | JokeApiError;
 
 export async function GET(req: Request) {
+  if (crossSite(req)) return Response.json({ error: "Not allowed" }, { status: 403 });
   if (overRateLimit(req, "joke", 20)) return Response.json({ error: "Too many requests" }, { status: 429 });
 
   try {
