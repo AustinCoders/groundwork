@@ -63,3 +63,56 @@ describe("member profiles", () => {
     expect(readMemberProfile({ status: "ok", face, relation: "boss" })?.relation).toBe("none");
   });
 });
+
+describe("group classes and plans", () => {
+  const host = { username: "ada-dev", name: "Ada", color: "purple" };
+  it("keeps only classes with safe links and valid fields", async () => {
+    const { readClasses } = await import("@/lib/account/groupClasses");
+    const list = readClasses([
+      {
+        id: UUID,
+        title: "Closures",
+        at: "2026-12-22T10:00:00Z",
+        minutes: 60,
+        link: "https://meet.google.com/abc",
+        host,
+        mine: "going",
+        going: 2,
+        people: [host],
+      },
+      { id: UUID, title: "Bad", at: "2026-12-22T10:00:00Z", minutes: 60, link: "javascript:alert(1)" },
+      {
+        id: UUID,
+        title: "Rec",
+        at: "2026-12-20T10:00:00Z",
+        minutes: 5,
+        link: "https://youtu.be/x",
+        recording: "https://evil.example/x",
+        status: "cancelled",
+      },
+    ]);
+    expect(list).toHaveLength(2);
+    expect(list[0]).toMatchObject({ title: "Closures", mine: "going", going: 2 });
+    expect(list[1]).toMatchObject({ recording: null, cancelled: true, minutes: 15 });
+  });
+
+  it("reads a plan and drops ticks for chapters outside it", async () => {
+    const { readPlan, weekLabel, addDays } = await import("@/lib/account/groupClasses");
+    const plan = readPlan({
+      status: "ok",
+      this_week: "2026-12-21",
+      weeks: [
+        {
+          week: "2026-12-21",
+          chapters: ["closures", "closures", "BAD ID", "react-custom-hooks"],
+          members: [{ ...host, me: true, done: ["closures", "other"] }],
+        },
+      ],
+    });
+    expect(plan?.weeks[0].chapters).toEqual(["closures", "react-custom-hooks"]);
+    expect(plan?.weeks[0].members[0].done).toEqual(["closures"]);
+    expect(addDays("2026-12-28", 7)).toBe("2027-01-04");
+    expect(weekLabel("2026-12-28", "2026-12-21")).toBe("Next week");
+    expect(readPlan({ status: "not_found" })).toBeNull();
+  });
+});

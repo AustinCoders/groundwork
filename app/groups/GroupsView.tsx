@@ -24,6 +24,7 @@ import { useToday } from "@/lib/profile/useStudy";
 import { SITE_URL } from "@/lib/site";
 import people from "@/app/people/people.module.css";
 import { GroupGoal, GroupRace, GroupToday } from "./GroupExtras";
+import { GroupClasses, GroupPlanPanel } from "./GroupLive";
 import styles from "./groups.module.css";
 
 type Note = { ok: boolean; text: string } | null;
@@ -236,7 +237,7 @@ function Groups({ tracks }: { tracks: TopicTrack[] }) {
                 {group.role !== "pending" && (
                   <div className={people.row}>
                     <Link href={`/messages?group=${group.id}`} className={people.btnPrimary} prefetch={false}>
-                      <span aria-hidden="true">💬</span> Group chat
+                      <span aria-hidden="true">💬</span>&nbsp;Group chat
                     </Link>
                   </div>
                 )}
@@ -330,6 +331,8 @@ function Groups({ tracks }: { tracks: TopicTrack[] }) {
                       ))}
                     </ol>
 
+                    <GroupClasses group={group} />
+                    <GroupPlanPanel group={group} />
                     <GroupRace group={group} busy={busy} act={act} />
 
                     {link && (

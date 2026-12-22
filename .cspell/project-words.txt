@@ -1114,3 +1114,5 @@ pubname
 nspname
 pkey
 regclass
+isodow
+youtu

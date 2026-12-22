@@ -70,6 +70,12 @@ export const NOTE_KINDS = [
   "race_accepted",
   "invite_joined",
   "message",
+  "class_new",
+  "class_moved",
+  "class_cancelled",
+  "class_recording",
+  "class_soon",
+  "plan_set",
 ] as const;
 
 export type NoteKind = (typeof NOTE_KINDS)[number];
@@ -142,6 +148,12 @@ const NOTE_TEXT: Record<NoteKind, string> = {
   race_accepted: "accepted your group race",
   invite_joined: "joined with your invite link",
   message: "sent you a message",
+  class_new: "scheduled a live class in your group",
+  class_moved: "moved a live class to a new time",
+  class_cancelled: "cancelled a live class",
+  class_recording: "added a class recording",
+  class_soon: "is starting a live class soon",
+  plan_set: "set this week's chapter plan",
 };
 
 export function noteText(note: Note): string {
@@ -151,7 +163,12 @@ export function noteText(note: Note): string {
 export function noteHref(note: Note): string {
   if (note.kind === "message" && note.ref) return `/messages?c=${note.ref}`;
   if (note.kind.startsWith("mock_") && note.ref) return `/mock/peer/${note.ref}`;
-  if (note.kind.startsWith("group_") || note.kind.startsWith("race_"))
+  if (
+    note.kind.startsWith("group_") ||
+    note.kind.startsWith("race_") ||
+    note.kind.startsWith("class_") ||
+    note.kind.startsWith("plan_")
+  )
     return note.ref ? `/groups#group-${note.ref}` : "/groups";
   if (note.kind.startsWith("buddy_")) return "/people#people-buddy";
   return note.actor ? `/people/${note.actor.username}` : "/people";
