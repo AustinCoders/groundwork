@@ -31,4 +31,11 @@ describe("links between chapters", () => {
     );
     expect(broken).toEqual([]);
   });
+
+  it.each(withNotes.map((topic) => [topic.id]))("no chapter subtitle in %s carries an HTML entity", (topicId) => {
+    const escaped = chapters(topicId)
+      .filter((chapter) => /&(#\d+|[a-z]+);/.test(chapter.subtitle ?? ""))
+      .map((chapter) => chapter.id);
+    expect(escaped).toEqual([]);
+  });
 });

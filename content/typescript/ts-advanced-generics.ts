@@ -14,8 +14,7 @@ export const tsAdvancedGenerics: Chapter = {
     "ex-tsadvgen-max-comparable",
   ],
   ready: true,
-  subtitle:
-    "When Box&lt;Dog&gt; may stand in for Box&lt;Animal&gt;, how generics flow through other generics, and when to stop.",
+  subtitle: "When Box<Dog> may stand in for Box<Animal>, how generics flow through other generics, and when to stop.",
   body: `<h3>Three questions the basics leave open</h3>
 <p>
   <a href="/typescript/ts-generics">Generics</a> treated a type parameter
