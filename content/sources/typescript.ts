@@ -375,4 +375,41 @@ export const typescriptSources: TopicSources = {
         "Explains that Array.isArray works across realms such as iframes, where instanceof Array fails because each realm has its own Array constructor.",
     },
   ],
+  "ts-structural-typing": [
+    {
+      label: "TypeScript Handbook: Type Compatibility",
+      url: "https://www.typescriptlang.org/docs/handbook/type-compatibility.html",
+      kind: "docs",
+      backs:
+        "Structural typing, the member-by-member assignability rule, comparing functions (parameter count, parameter bivariance, return types), optional and rest parameters, and any, unknown and never.",
+    },
+    {
+      label: "TypeScript Handbook: Object Types",
+      url: "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      kind: "docs",
+      backs:
+        "Optional and readonly properties, index signatures, excess property checks on object literals, and the ReadonlyArray type behind readonly arrays.",
+    },
+    {
+      label: "TypeScript 2.4 release notes: Weak Type Detection",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html",
+      kind: "docs",
+      backs:
+        "The weak type check: a type whose properties are all optional must share at least one property with the value assigned to it.",
+    },
+    {
+      label: "TypeScript Handbook: Type Inference",
+      url: "https://www.typescriptlang.org/docs/handbook/type-inference.html",
+      kind: "docs",
+      backs:
+        "How types are inferred from initialisers, the best common type of several candidates, and contextual typing from the location of an expression.",
+    },
+    {
+      label: "TSConfig reference: strictFunctionTypes",
+      url: "https://www.typescriptlang.org/tsconfig/#strictFunctionTypes",
+      kind: "docs",
+      backs:
+        "With strictFunctionTypes, function parameters are checked contravariantly, while parameters of members written with method syntax stay bivariant.",
+    },
+  ],
 };

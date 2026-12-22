@@ -31,6 +31,7 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["ts-classes", () => import("@/content/typescript/quiz/ts-classes")],
   ["ts-dom-json", () => import("@/content/typescript/quiz/ts-dom-json")],
   ["ts-narrowing", () => import("@/content/typescript/quiz/ts-narrowing")],
+  ["ts-structural-typing", () => import("@/content/typescript/quiz/ts-structural-typing")],
 ]);
 
 export function topicPoolChapterIds(): string[] {

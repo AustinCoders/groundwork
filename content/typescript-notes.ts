@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsStructuralTyping } from "./typescript/ts-structural-typing";
 import { tsNarrowing } from "./typescript/ts-narrowing";
 import { tsDomJson } from "./typescript/ts-dom-json";
 import { tsClasses } from "./typescript/ts-classes";
@@ -30,17 +31,7 @@ export const typescriptNotes: NotesFile = {
     tsClasses,
     tsDomJson,
 
-    {
-      id: "ts-structural-typing",
-      num: "I1",
-      title: "Structural typing & inference in depth",
-      short: "Structural typing",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsStructuralTyping,
     tsNarrowing,
     {
       id: "ts-runtime-validation",

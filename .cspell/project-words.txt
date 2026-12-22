@@ -1205,3 +1205,5 @@ tsdom
 hmoe
 narrowings
 tsnarrow
+timout
+tsstruct
