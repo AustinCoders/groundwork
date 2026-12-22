@@ -17,6 +17,9 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["dom-events", () => import("@/content/js/quiz/dom-events")],
   ["basic-async", () => import("@/content/js/quiz/basic-async")],
   ["errors-tools", () => import("@/content/js/quiz/errors-tools")],
+  ["scope-functions", () => import("@/content/js/quiz/scope-functions")],
+  ["guided-project-todo", () => import("@/content/js/quiz/guided-project-todo")],
+  ["objects-deep", () => import("@/content/js/quiz/objects-deep")],
 ]);
 
 export function topicPoolChapterIds(): string[] {

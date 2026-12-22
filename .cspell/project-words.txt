@@ -1172,3 +1172,7 @@ textcontent
 Logpoint
 errtools
 logpoint
+fnadv
+memoizer
+loopable
+objdeep

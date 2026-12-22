@@ -1128,41 +1128,23 @@ export const jsApplied: Exercise[] = [
     chapter: "guided-project-todo",
     level: "beginner",
     title: "Tick a to-do off, without mutating",
-    brief:
-      '<p>The to-do app keeps one rule: the array is the truth, and the DOM is a picture of it. Every update therefore returns a <b>new</b> array instead of editing the old one — that is what lets you re-render from state and compare before/after.</p><p>Write <code>toggleTodo(todos, id)</code> that returns a new array where the matching to-do has its <code>done</code> flipped.</p><ul><li>the original array and its objects must be left untouched</li><li>to-dos that did not change should be the <em>same object</em> in the new array</li><li>an id that matches nothing just returns an equivalent list</li></ul>',
-    starter:
-      'function toggleTodo(todos, id) {\n  // TODO: map, and replace only the one that matches\n}\n\nconst todos = [{ id: 1, text: "ship it", done: false }];\nconsole.log(toggleTodo(todos, 1)); // [{ id: 1, text: "ship it", done: true }]\nconsole.log(todos[0].done);        // still false\n',
+    brief: "<p>The to-do app keeps one rule: the state is the truth, and the page is a picture of it. Every update therefore returns a <b>new</b> array instead of editing the old one, which is what lets the app redraw from state and spot a change with <code>===</code>.</p><p>Write <code>toggleTodo(todos, id)</code> that returns a new array where the matching to-do has its <code>done</code> flipped.</p><ul><li>the original array and its objects must be left untouched</li><li>to-dos that did not change should be the <em>same object</em> in the new array</li><li>an id that matches nothing returns an equivalent list</li></ul>",
+    starter: "function toggleTodo(todos, id) {\n  // TODO: map, and replace only the one that matches\n}\n\nconst todos = [{ id: \"t1\", title: \"ship it\", done: false }];\nconsole.log(toggleTodo(todos, \"t1\")); // [{ id: \"t1\", title: \"ship it\", done: true }]\nconsole.log(todos[0].done);           // still false\n",
     hints: [
-      "map gives you a new array for free — the question is only what you return for each item.",
+      "map gives you a new array for free; the question is only what you return for each item.",
       "For the matching one, build a fresh object with spread: { ...todo, done: !todo.done }.",
-      "For every other one, return the item itself. Do not copy it — reusing the reference is the point.",
+      "For every other one, return the item itself. Do not copy it: reusing the reference is the point.",
     ],
-    solution:
-      "function toggleTodo(todos, id) {\n  return todos.map((todo) => (todo.id === id ? { ...todo, done: !todo.done } : todo));\n}\n",
+    solution: "function toggleTodo(todos, id) {\n  return todos.map((todo) => (todo.id === id ? { ...todo, done: !todo.done } : todo));\n}\n",
     tests: [
-      {
-        name: "flips the matching to-do",
-        body: 'const next = toggleTodo([{ id: 1, text: "a", done: false }], 1);\nassert.equal(next[0].done, true);',
-      },
-      {
-        name: "flips a done one back to not done",
-        body: 'assert.equal(toggleTodo([{ id: 7, text: "a", done: true }], 7)[0].done, false);',
-      },
-      {
-        name: "leaves the original array and object alone",
-        body: 'const todos = [{ id: 1, text: "a", done: false }];\nconst next = toggleTodo(todos, 1);\nassert.equal(todos[0].done, false, "the original object was mutated");\nassert.ok(next !== todos, "you returned the same array — re-rendering will not notice a change");',
-      },
-      {
-        name: "untouched to-dos keep their identity",
-        body: 'const todos = [{ id: 1, text: "a", done: false }, { id: 2, text: "b", done: false }];\nconst next = toggleTodo(todos, 1);\nassert.ok(next[1] === todos[1], "unchanged items should be reused, not copied");',
-      },
-      {
-        name: "an unknown id changes nothing",
-        body: 'const todos = [{ id: 1, text: "a", done: false }];\nassert.deepEqual(toggleTodo(todos, 99), todos);',
-      },
-      { name: "toggling twice restores the original done value on a new object", body: "const todos = [{ id: 1, text: \"a\", done: false }];\nconst once = toggleTodo(todos, 1);\nconst twice = toggleTodo(once, 1);\nassert.equal(twice[0].done, false);\nassert.ok(twice[0] !== todos[0]);" },
-      { name: "extra fields on a to-do are preserved", body: "const todos = [{ id: 1, text: \"a\", done: false, priority: \"high\" }];\nconst next = toggleTodo(todos, 1);\nassert.equal(next[0].priority, \"high\");\nassert.equal(next[0].text, \"a\");" },
-      { name: "toggles the right item among several, keeping order", body: "const todos = [{ id: 1, done: false }, { id: 2, done: false }, { id: 3, done: false }];\nconst next = toggleTodo(todos, 2);\nassert.deepEqual(next.map((t) => t.done), [false, true, false]);\nassert.equal(next.length, 3);" },
+      { name: "flips the matching to-do", body: "const next = toggleTodo([{ id: \"t1\", title: \"a\", done: false }], \"t1\");\nassert.equal(next[0].done, true);" },
+      { name: "flips a done one back to not done", body: "assert.equal(toggleTodo([{ id: \"t7\", title: \"a\", done: true }], \"t7\")[0].done, false);" },
+      { name: "leaves the original array and object alone", body: "const todos = [{ id: \"t1\", title: \"a\", done: false }];\nconst next = toggleTodo(todos, \"t1\");\nassert.equal(todos[0].done, false, \"the original object was mutated\");\nassert.ok(next !== todos, \"you returned the same array: a redraw would not notice a change\");" },
+      { name: "untouched to-dos keep their identity", body: "const todos = [{ id: \"t1\", title: \"a\", done: false }, { id: \"t2\", title: \"b\", done: false }];\nconst next = toggleTodo(todos, \"t1\");\nassert.ok(next[1] === todos[1], \"unchanged items should be reused, not copied\");" },
+      { name: "an unknown id changes nothing", body: "const todos = [{ id: \"t1\", title: \"a\", done: false }];\nassert.deepEqual(toggleTodo(todos, \"t99\"), todos);" },
+      { name: "toggling twice restores the done value on a new object", body: "const todos = [{ id: \"t1\", title: \"a\", done: false }];\nconst twice = toggleTodo(toggleTodo(todos, \"t1\"), \"t1\");\nassert.equal(twice[0].done, false);\nassert.ok(twice[0] !== todos[0]);" },
+      { name: "extra fields on a to-do are preserved", body: "const todos = [{ id: \"t1\", title: \"a\", done: false, priority: \"high\" }];\nconst next = toggleTodo(todos, \"t1\");\nassert.equal(next[0].priority, \"high\");\nassert.equal(next[0].title, \"a\");" },
+      { name: "toggles the right item among several, keeping order", body: "const todos = [{ id: \"t1\", done: false }, { id: \"t2\", done: false }, { id: \"t3\", done: false }];\nconst next = toggleTodo(todos, \"t2\");\nassert.deepEqual(next.map((t) => t.done), [false, true, false]);\nassert.equal(next.length, 3);" },
     ],
   },
   {

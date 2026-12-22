@@ -693,29 +693,45 @@ export const jsSources: TopicSources = {
   ],
   "guided-project-todo": [
     {
-      label: "MDN: Event bubbling",
+      label: "MDN: Event bubbling and delegation",
       url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling",
       kind: "docs",
       backs:
-        "Explains bubbling and event delegation, the one-listener-on-the-list technique used for toggling and deleting.",
+        "Explains bubbling and event delegation, the one listener on the list that handles every row's checkbox and buttons.",
     },
     {
-      label: "MDN: Element.closest()",
-      url: "https://developer.mozilla.org/en-US/docs/Web/API/Element/closest",
+      label: "MDN: Window localStorage property",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
       kind: "docs",
-      backs: "Documents closest, used to find the list item that owns a clicked button.",
+      backs:
+        "Documents localStorage as per-origin storage of string keys and values that persists across sessions, and the SecurityError thrown when access is denied.",
     },
     {
-      label: "MDN: Using the Web Storage API",
-      url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API",
+      label: "MDN: Storage setItem() method",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem",
       kind: "docs",
-      backs: "Shows saving and reading values with localStorage so state survives a page reload.",
+      backs:
+        "States that setItem can throw a QuotaExceededError when the storage is full, the failure the app's save function catches and reports.",
     },
     {
-      label: "MDN: Element.replaceChildren()",
-      url: "https://developer.mozilla.org/en-US/docs/Web/API/Element/replaceChildren",
+      label: "MDN: Storage quotas and eviction criteria",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
       kind: "docs",
-      backs: "Documents replacing all children of an element in one call, the basis of a render-from-state function.",
+      backs: "Gives the Web Storage limit of about 5 MiB per origin that a saved to-do list counts against.",
+    },
+    {
+      label: "MDN: ARIA live regions",
+      url: "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions",
+      kind: "docs",
+      backs:
+        "Explains polite live regions and role=status, used to announce results such as a deleted task and the new count to screen readers.",
+    },
+    {
+      label: "WAI-ARIA Authoring Practices: Button pattern",
+      url: "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+      kind: "docs",
+      backs:
+        "Describes toggle buttons with aria-pressed, used for the filter buttons, and the Enter and Space keys a native button handles.",
     },
   ],
   "scope-functions": [
@@ -723,47 +739,66 @@ export const jsSources: TopicSources = {
       label: "MDN: Function: length",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/length",
       kind: "docs",
-      backs: "States that length counts parameters before the first default or rest parameter.",
+      backs:
+        "States that length counts the parameters before the first one with a default value, and excludes the rest parameter, which is why curry needs an arity argument.",
     },
     {
       label: "MDN: Function: name",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/name",
       kind: "docs",
-      backs: "Documents how functions get their name, including inferred names for anonymous function expressions.",
+      backs:
+        "Documents that name is read-only but configurable, so a wrapper restores it with Object.defineProperty, and how anonymous functions get inferred names.",
+    },
+    {
+      label: "MDN: Map (global object)",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
+      kind: "docs",
+      backs:
+        "States that a Map remembers the original insertion order of its keys and iterates in that order, the property the LRU memoize relies on.",
+    },
+    {
+      label: "MDN: WeakMap",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap",
+      kind: "docs",
+      backs:
+        "Explains that a WeakMap does not keep its object keys alive and cannot be enumerated, the trade-off of keying a cache by object identity.",
+    },
+    {
+      label: "lodash documentation: debounce",
+      url: "https://lodash.com/docs/4.17.15#debounce",
+      kind: "docs",
+      backs:
+        "Documents the leading, trailing and maxWait options and the cancel and flush methods that this chapter's debounce and its exercise reproduce.",
     },
     {
       label: "ECMAScript Language Specification: Tail Position Calls",
       url: "https://tc39.es/ecma262/#sec-tail-position-calls",
       kind: "spec",
       backs:
-        "The specification requires proper tail calls in strict mode, the optimization the recursion section discusses.",
-    },
-    {
-      label: "WebKit blog: ECMAScript 6 Proper Tail Calls in WebKit",
-      url: "https://webkit.org/blog/6240/ecmascript-6-proper-tail-calls-in-webkit/",
-      kind: "article",
-      backs: "Documents that JavaScriptCore, the Safari engine, implements proper tail calls.",
-    },
-    {
-      label: "MDN: Closures",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
-      kind: "docs",
-      backs:
-        "Backs the closure review and the function factory pattern that currying and partial application build on.",
+        "Defines which calls are in tail position in strict code, the calls the specification lets an engine run without growing the stack.",
     },
   ],
   "objects-deep": [
     {
-      label: "MDN: Window.structuredClone()",
-      url: "https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone",
+      label: "MDN: Object.defineProperty()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty",
       kind: "docs",
-      backs: "Documents deep copying with structuredClone, including support for circular references.",
+      backs:
+        "Data and accessor descriptors, the writable, enumerable and configurable flags, and that flags left out of defineProperty default to false.",
+    },
+    {
+      label: "MDN: Object.freeze()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze",
+      kind: "docs",
+      backs:
+        "Freeze prevents extensions and makes existing properties non-writable and non-configurable, throws on change in strict mode, and is shallow.",
     },
     {
       label: "MDN: Map (JavaScript)",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
       kind: "docs",
-      backs: "Compares Map with Object: any value as a key, insertion order, size, and no accidental prototype keys.",
+      backs:
+        "Compares Map with Object: any value as a key, SameValueZero key equality, insertion order, size, and no accidental prototype keys.",
     },
     {
       label: "MDN: WeakMap",
@@ -772,23 +807,18 @@ export const jsSources: TopicSources = {
       backs: "States that WeakMap keys are held weakly, do not prevent garbage collection and cannot be enumerated.",
     },
     {
-      label: "MDN: Array.prototype.toSorted()",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted",
-      kind: "docs",
-      backs: "Documents toSorted as the copying version of sort that leaves the original array unchanged.",
-    },
-    {
-      label: "MDN: Set.prototype.union()",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/union",
-      kind: "docs",
-      backs: "Documents the set-algebra methods added to Set, starting with union.",
-    },
-    {
-      label: "MDN: Array.prototype.sort()",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      label: "MDN: Iteration protocols",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols",
       kind: "docs",
       backs:
-        "States that sort is stable since ECMAScript 2019 and converts elements to strings when no comparator is given.",
+        "Defines iterables ([Symbol.iterator]) and iterators (next returning value and done), and the optional return() called on early exit.",
+    },
+    {
+      label: "V8 blog: Fast properties in V8",
+      url: "https://v8.dev/blog/fast-properties",
+      kind: "article",
+      backs:
+        "Explains hidden classes (maps), transition trees shared by objects with the same keys, and the slower dictionary mode for objects.",
     },
   ],
   "prototypes-oop": [
