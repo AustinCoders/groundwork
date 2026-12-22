@@ -47,7 +47,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "Accepts the declaration and treats Queue as covariant, because annotations override the structure.",
+          text: "Accepts the declaration and treats Queue as covariant from then on, because variance annotations override the measured structure.",
           why: "Annotations are checked against the structure. A claim looser than the structure supports is rejected, so out cannot paper over push.",
         },
         {
@@ -113,7 +113,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "compose runs its functions in the wrong order at run time, and the compiler detects it.",
+          text: "compose runs its two functions in the wrong order at run time, and the compiler detects that ordering mistake while it checks the call.",
           why: "Both run box first and list second. The compiler does not judge run-time order; the difference is in how inference reads the arguments.",
         },
         {
@@ -123,16 +123,16 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "Inference reads arguments left to right; in compose the first argument needs a type that only the second argument supplies.",
-          why: "In pipe the step that determines the type parameter comes first. In compose, list is checked while B is still unknown, so the generic cannot be lifted and the call fails.",
-        },
-        {
-          id: "d",
           text: "list returns an array, and arrays cannot be inferred through a function parameter.",
           why: "pipe(box, list) infers through the same array type without trouble. The failure comes from argument order.",
         },
+        {
+          id: "d",
+          text: "Inference reads arguments left to right; in compose the first argument needs a type that only the second argument supplies.",
+          why: "In pipe the step that determines the type parameter comes first. In compose, list is checked while B is still unknown, so the generic cannot be lifted and the call fails.",
+        },
       ],
-      answer: "c",
+      answer: "d",
     },
     {
       id: "tsadvgen-overload-union",
@@ -161,7 +161,7 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: 'Put the overloads in the opposite order, so the compiler tries "many" first.',
+          text: 'Put the two overloads in the opposite order, so the compiler tries the "many" signature first.',
           why: "Order does not help: neither literal overload accepts the whole union, whichever is tried first.",
         },
       ],
@@ -217,7 +217,7 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "Annotations are never used for inference; assert the result with as Cell&lt;string | number&gt;.",
+          text: "Annotations are never used for inference on a generic call; assert the result with as Cell&lt;string | number&gt; instead.",
           why: "The expected type is used, at lower priority, and it keeps literals literal. An assertion would hide the mismatch rather than fix where T is chosen.",
         },
         {

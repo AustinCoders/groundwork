@@ -85,7 +85,7 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "count must be marked readonly in the constraint before a new object can be returned.",
+          text: "count must be marked readonly in the constraint before a new object can be returned in place of x.",
           why: "readonly would change what the body may write, not what it may return. The returned object is still not a T.",
         },
         {

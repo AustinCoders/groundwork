@@ -52,7 +52,7 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "TypeScript ignores the types condition unless it is listed in tsconfig's customConditions.",
+          text: "TypeScript ignores the types condition in exports unless it is also listed by name in tsconfig's customConditions.",
           why: "types is always part of TypeScript's condition set under nodenext and bundler; customConditions only adds extra names.",
         },
         {
@@ -80,7 +80,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "The library is broken; downgrade it to 3.4 so it matches the types.",
+          text: "The library release is broken; downgrade it to 3.4 and pin that version so it keeps matching the installed types.",
           why: "The JavaScript works. Downgrading throws away the feature to satisfy a description that is simply out of date.",
         },
         {
@@ -146,7 +146,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "A module augmentation that redeclares fill as string | number.",
+          text: "A module augmentation in a .d.ts file that redeclares fill on PadOptions as string | number.",
           why: "Augmentation can only add. Redeclaring an existing property with a different type fails with TS2717: Subsequent property declarations must have the same type.",
         },
         {

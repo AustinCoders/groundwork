@@ -212,7 +212,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "5, one for each distinct literal that appears in the placeholders.",
+          text: "5, one for each distinct literal that appears in the placeholders, because a union used twice is pooled.",
           why: "Placeholders are not pooled. Each one independently picks one member of its union, and the choices are combined.",
         },
         {

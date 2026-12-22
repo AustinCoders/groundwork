@@ -14,7 +14,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "It is compiled into a typeof check that throws when the value is not a number.",
+          text: "It is compiled into a typeof check that runs at that line and throws when the value is not a number.",
           why: "tsc adds no checks. Every type is removed from the JavaScript it writes out, so nothing at run time looks at the annotation.",
         },
         {
@@ -62,7 +62,7 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "toUpperCase is not checked because methods on strings are resolved at run time.",
+          text: "toUpperCase is not checked because methods on strings are only looked up and resolved at run time.",
           why: "The compiler does check method calls on strings. It allowed this one because the type said string, which the empty array could not deliver.",
         },
       ],

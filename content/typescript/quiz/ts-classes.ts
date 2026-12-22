@@ -90,7 +90,7 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "Initialise it to an empty string so the type stays string.",
+          text: "Initialise it to an empty string where it is declared, so the type can stay string and every existing read keeps compiling.",
           why: 'This compiles and avoids the crash, but "" now means "no avatar" by convention only. Readers cannot tell from the type that the value can be missing, so they may build a URL from it.',
         },
         {
@@ -208,7 +208,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "Turning on strict, which checks overrides.",
+          text: "Turning on strict, which checks that every method a subclass redefines still exists on the base class.",
           why: "strict does not include noImplicitOverride, and nothing marked these methods as overrides, so there was nothing to check.",
         },
         {

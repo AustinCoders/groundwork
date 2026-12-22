@@ -47,7 +47,7 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "Parse with setParentNodes set to true so pos ignores comments.",
+          text: "Parse with setParentNodes set to true, so that pos skips the leading comments and points at the statement.",
           why: "Parent pointers change what methods can find, not the positions. pos includes trivia with or without parents.",
         },
       ],
@@ -103,7 +103,7 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "Nothing: every any in a TypeScript file is written as the any keyword somewhere in that file.",
+          text: "Nothing: under strict, every any in a TypeScript file is written out as the any keyword somewhere in that file.",
           why: "JSON.parse returns any from a lib file, so data is any with no keyword in the user's file at all.",
         },
         {
@@ -131,7 +131,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "The transformer was registered in after instead of before, so it saw JavaScript.",
+          text: "The transformer was registered in the after slot instead of before, so it only saw emitted JavaScript and matched nothing.",
           why: "Either slot can see console.debug calls; they exist in both TypeScript and JavaScript. The slot is not why nothing happened.",
         },
         {
@@ -179,7 +179,7 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "Print the whole tree with ts.createPrinter after renaming instead.",
+          text: "Print the whole tree with ts.createPrinter after renaming the identifiers, instead of applying text edits by offset.",
           why: "That avoids offsets but reformats the entire file, turning a rename into a diff of every line.",
         },
       ],

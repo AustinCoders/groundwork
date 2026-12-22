@@ -29,7 +29,7 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "Promise&lt;unknown&gt;, because Promise.resolve gives no information about its value.",
+          text: "Promise&lt;unknown&gt;, because Promise.resolve gives the compiler no information about the value it holds.",
           why: 'Promise.resolve("ana") is typed Promise&lt;string&gt; from its argument. Promise&lt;unknown&gt; is what new Promise gives when no type argument is written.',
         },
       ],
@@ -57,7 +57,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "The destructuring needs an explicit type argument, Promise.all&lt;[User, Post[]]&gt;(jobs).",
+          text: "The destructuring needs an explicit type argument on the call to keep the positions, as in Promise.all&lt;[User, Post[]]&gt;(jobs).",
           why: "That would be rejected: jobs is already an array of a union, which does not fit a two-position tuple. The fix belongs where jobs is declared.",
         },
         {
@@ -90,7 +90,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "Rejections are always Error objects, so err.message is safe there, and the crash must come from elsewhere.",
+          text: "Rejections are always Error objects under strict, so err.message is safe in that callback, and the crash must come from elsewhere.",
           why: "A promise can be rejected with any value, including a string. The crash is exactly the case the any type hides.",
         },
         {
@@ -205,7 +205,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "A better result type: the first one can only return Promise&lt;unknown&gt;.",
+          text: "A better result type: the first one loses T when it races the timer, so it can only return Promise&lt;unknown&gt;.",
           why: "Both carry T through. Racing Promise&lt;T&gt; against a Promise&lt;never&gt; timeout still gives Promise&lt;T&gt;, since T | never is T.",
         },
         {

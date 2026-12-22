@@ -29,7 +29,7 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "applied is 0 and calls is 4, because decorators only run when the method is first called.",
+          text: "applied is 0 and calls is 4, because decorators are lazy and only run when the decorated method is first called.",
           why: "Decorators are not lazy. They run during class definition, even if the method is never called at all.",
         },
       ],
@@ -57,7 +57,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "Decorated methods lose access to fields, because the decorator runs before the fields exist.",
+          text: "Decorated methods lose access to instance fields, because the decorator runs during class definition, before any of the fields exist.",
           why: "The decorator does run before any instance exists, but the wrapper runs later, on the call. With the right this it can read every field.",
         },
         {
@@ -80,7 +80,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "Do it: the standard decorators are a newer release of the same feature, and NestJS picks the mode automatically.",
+          text: "Do it: the standard decorators are a newer release of the same feature, and NestJS detects the mode and adapts to it automatically at startup.",
           why: "The two systems have different signatures, and the standard one is not a superset. NestJS's decorators are written for the legacy signature.",
         },
         {

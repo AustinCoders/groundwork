@@ -52,7 +52,7 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "number, because the later member of the intersection overrides the earlier one.",
+          text: "number, because the later member of the intersection overrides the earlier one, the way object spread does.",
           why: "Overriding is what object spread does at run time. In the type system nothing overrides; the two types are combined.",
         },
         {
@@ -128,7 +128,7 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "r must be declared before kind for the compiler to match the Circle member.",
+          text: "r must be declared before kind in the object literal, because the compiler matches union members by the order of their properties.",
           why: "Property order never affects whether an object matches a type. Only the types of the properties matter.",
         },
       ],

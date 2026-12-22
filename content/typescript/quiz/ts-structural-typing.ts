@@ -52,7 +52,7 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "The return type should have stripped passwordHash, so this is a compiler bug in strict mode.",
+          text: "The PublicUser return type should have stripped passwordHash from the object, so this is a compiler bug in strict mode.",
           why: "No type annotation changes a value at run time. TypeScript never adds code to remove properties that a type does not mention.",
         },
         {
@@ -199,7 +199,7 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "The array is frozen at run time, so a caller that mutates it later gets a TypeError.",
+          text: "The array is frozen with Object.freeze at run time, so any caller that mutates it after the call gets a TypeError.",
           why: "readonly is erased like every other type. Nothing is frozen; only code that sees the array through the read-only type is stopped from changing it.",
         },
       ],
@@ -227,7 +227,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "push returns a number, so the callback's return type is wrong; return acc.concat(n) instead.",
+          text: "push returns the new length, a number, so the callback's return type is wrong; return acc.concat(n) from it instead.",
           why: "The callback already returns acc. With an initial value of never[], concat would fail for the same reason, because n still does not fit never.",
         },
         {

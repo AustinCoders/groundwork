@@ -19,8 +19,8 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "There is one definition, so the rename changes the type both sides compile against, and the app's use of fullName fails to compile in the same change.",
-          why: "Right. The drift came from two definitions. With one, the compiler checks every use of the type on both sides whenever it changes.",
+          text: "The package manager installs one hoisted copy of every dependency at the repository root, which keeps the two separate User types in sync on every install.",
+          why: "The User types were never dependencies; they were copied source. Deduplicated dependencies are a separate benefit.",
         },
         {
           id: "c",
@@ -29,11 +29,11 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "The package manager installs one copy of every dependency, which keeps the two User types in sync.",
-          why: "The User types were never dependencies; they were copied source. Deduplicated dependencies are a separate benefit.",
+          text: "There is one definition, so the rename changes the type both sides compile against, and the app's use of fullName fails to compile in the same change.",
+          why: "Right. The drift came from two definitions. With one, the compiler checks every use of the type on both sides whenever it changes.",
         },
       ],
-      answer: "b",
+      answer: "d",
     },
     {
       id: "tsmono-workspace-protocol-npm",
@@ -47,13 +47,13 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: 'Add the workspace folders to the root package.json "workspaces" field; npm then understands workspace:*.',
+          text: 'Add the workspace folders to the root package.json "workspaces" field; npm then understands the workspace:* ranges as they are.',
           why: "npm needs that field, but it still rejects the workspace: protocol itself. The ranges must change too.",
         },
         {
           id: "b",
-          text: 'Replace each workspace: range with an ordinary range the local version satisfies, such as "*" or "^1.0.0".',
-          why: "Right. npm links a workspace package when its version satisfies an ordinary range. The protocol belongs to pnpm and Yarn 2 and later.",
+          text: "Run npm install --legacy-peer-deps, which skips protocol checks.",
+          why: "That flag changes how peer dependency conflicts are handled. It does not teach npm a new protocol.",
         },
         {
           id: "c",
@@ -62,11 +62,11 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "Run npm install --legacy-peer-deps, which skips protocol checks.",
-          why: "That flag changes how peer dependency conflicts are handled. It does not teach npm a new protocol.",
+          text: 'Replace each workspace: range with an ordinary range the local version satisfies, such as "*" or "^1.0.0".',
+          why: "Right. npm links a workspace package when its version satisfies an ordinary range. The protocol belongs to pnpm and Yarn 2 and later.",
         },
       ],
-      answer: "b",
+      answer: "d",
     },
     {
       id: "tsmono-source-strict-consumer",
@@ -217,7 +217,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "Delete rootDir so the shared file fits under the computed root.",
+          text: "Delete rootDir from server's tsconfig, so the shared file fits under the root folder that tsc computes.",
           why: "The error goes, but tsc then emits shared's file inside server's dist under a new folder layout, and the emitted import of @acme/shared still has nothing to resolve to at run time.",
         },
         {

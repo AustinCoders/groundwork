@@ -57,7 +57,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "TypeScript matches property names without regard to spelling when it computes keyof.",
+          text: "TypeScript matches property names loosely, ignoring small spelling differences, when it computes keyof for Omit.",
           why: 'keyof gives exact literal names. "passwrod" and "password" are different literal types, which is why the real password survives.',
         },
         {

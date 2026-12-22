@@ -52,7 +52,7 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "They lose support for TypeScript syntax, so the tests must be rewritten in JavaScript.",
+          text: "They lose support for TypeScript syntax such as enums and generics, so every test file must be rewritten in plain JavaScript.",
           why: "SWC understands TypeScript syntax and strips it. The tests stay in TypeScript; only checking goes away.",
         },
         {
@@ -95,7 +95,7 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "Nothing can catch it: mock return values are only known at run time.",
+          text: "Nothing can catch it: a mock's return values are only known at run time, after mockResolvedValue has been called, so the compiler never sees them.",
           why: "They are known at compile time once the mock has a function type, because mockResolvedValue's parameter comes from that type.",
         },
       ],

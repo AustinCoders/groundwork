@@ -19,7 +19,7 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "allowJs turns off type checking for every file that imports JavaScript.",
+          text: "allowJs turns off type checking for every TypeScript file that imports from a JavaScript file, main.ts included.",
           why: "allowJs only puts JavaScript files into the program. The importing TypeScript file is checked as usual, which is why other mistakes in it would still be reported.",
         },
         {
@@ -90,7 +90,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "The path in exclude is written wrong; with the right path the errors would go away.",
+          text: "The path in exclude is written wrong for a nested config; with the right relative path to src/shared, the errors in date.ts would go away.",
           why: "exclude only removes files from the starting set. A file that an included file imports is loaded and checked whatever exclude says.",
         },
         {
@@ -128,7 +128,7 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "It deletes the @ts-expect-error comment from the file automatically.",
+          text: "It deletes the now unused @ts-expect-error comment from the file automatically and leaves the @ts-ignore in place.",
           why: "tsc does not edit source files. It reports the unused directive, and a person or a fix-all command removes it.",
         },
       ],
@@ -184,7 +184,7 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "Rewrite Serializable as a mixin function that returns a subclass, and use the subclass everywhere in the same commit.",
+          text: "Rewrite Serializable as a mixin function that returns a typed subclass of Doc, and use that subclass at every call site in the same commit.",
           why: "That is the better end state, but it changes how Doc is built and every place it is created, which is not a behaviour-free rename.",
         },
         {

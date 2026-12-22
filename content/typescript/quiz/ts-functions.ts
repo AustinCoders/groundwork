@@ -118,7 +118,7 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "The declaration is hoisted, and hoisted functions are checked with strict rules turned off.",
+          text: "The declaration is hoisted, and hoisted functions are checked with the strict rules turned off for their parameters.",
           why: "Hoisting is a run-time behaviour and has nothing to do with type checking. The declaration is checked under the same strict rules as everything else.",
         },
         {
@@ -179,7 +179,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "The overloads cannot be called with variables, only with literal values the compiler can see.",
+          text: "The overloads cannot be called with variables, only with literal values the compiler can see at the call site.",
           why: "Variables are fine: parse(s) works when s is a string. The trouble is the union type of raw, not that it is a variable.",
         },
         {

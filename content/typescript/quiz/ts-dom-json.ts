@@ -85,7 +85,7 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "querySelector never returns null under strict mode, so the bug is in the browser.",
+          text: "querySelector never returns null under strict mode, so the crash must come from a bug in the browser's own DOM code.",
           why: "querySelector returns null whenever nothing matches, strict or not; strictNullChecks is what makes the type say so.",
         },
         {
@@ -118,7 +118,7 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "Write (e.target as any).value, since the event is known to come from an input.",
+          text: "Write (e.target as any).value, since the event is known to come from an input element anyway.",
           why: "That switches checking off for the line and would still compile if the listener moved to an element that is not an input.",
         },
         {
@@ -151,21 +151,21 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "Nothing: JSON.parse returns any, which is assignable to User, so the line acts like an assertion.",
-          why: "any is accepted wherever a User is expected, so the annotation makes a claim without checking it, the same as JSON.parse(text) as User.",
-        },
-        {
-          id: "c",
           text: "That text is valid JSON, which is why a bad string is a compile error.",
           why: "text is only known to be a string; its contents are not checked by the compiler. Invalid JSON throws a SyntaxError at run time.",
         },
         {
+          id: "c",
+          text: "Nothing: JSON.parse returns any, which is assignable to User, so the line acts like an assertion.",
+          why: "any is accepted wherever a User is expected, so the annotation makes a claim without checking it, the same as JSON.parse(text) as User.",
+        },
+        {
           id: "d",
-          text: "Only that the value is an object, because any narrows to object when annotated.",
+          text: "Only that the parsed value is an object, because any narrows to object when it is assigned to an annotated variable.",
           why: "any does not narrow at all; it is assignable to every type and is accepted as a User outright.",
         },
       ],
-      answer: "b",
+      answer: "c",
     },
     {
       id: "tsdom-build-new-object",

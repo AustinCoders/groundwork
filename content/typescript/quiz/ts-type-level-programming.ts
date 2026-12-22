@@ -14,7 +14,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "The compiler gave up on an infinite recursion and fell back to the last value it had.",
+          text: "The compiler gave up on an infinite recursion in <code>BuildTuple&lt;number&gt;</code> and quietly fell back to the last length it had reached.",
           why: "Giving up produces error TS2589 and an any, not a quiet literal. Here the recursion never starts.",
         },
         {
@@ -85,7 +85,7 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "Check returns never for bad input, and the compiler explains why the type is never.",
+          text: "Check returns never for bad input, and the compiler then explains in the error message why the parameter type became never.",
           why: "Returning never gives \"not assignable to parameter of type 'never'\", with no explanation. That is what the technique avoids.",
         },
         {
@@ -172,7 +172,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "The chapter's type-level parser, applied to a hand-written union of all 400 route patterns.",
+          text: "The chapter's type-level parser, applied to a hand-written union of all 400 route patterns kept in one shared file.",
           why: "It works, but the truth lives in the file system, so the hand-written union drifts, and 400 parsed patterns cost compile time at every call.",
         },
         {

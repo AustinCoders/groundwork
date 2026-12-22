@@ -14,7 +14,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "It converts total to a number, because Invoice says total is a number.",
+          text: "It converts total to a number when the object is returned, because Invoice says total is a number.",
           why: "Types never convert values. The assertion is erased, so total stays the string the server sent.",
         },
         {
@@ -128,7 +128,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "The schema should have declared role as optional so that it could be checked.",
+          text: "The schema should have declared role as an optional field, so that its value could be checked against the allowed roles.",
           why: "Declaring role would let users set it legally. The point is that undeclared keys should never reach the database.",
         },
         {

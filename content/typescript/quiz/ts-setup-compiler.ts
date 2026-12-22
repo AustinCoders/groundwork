@@ -156,7 +156,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "The installed Node is too old for TypeScript; any newer release runs enums in strip-only mode.",
+          text: "The installed Node is too old for TypeScript; any newer release understands enums and runs them in strip-only mode.",
           why: "Strip-only mode refuses enums by design, because they cannot be deleted. The version is not the issue.",
         },
         {

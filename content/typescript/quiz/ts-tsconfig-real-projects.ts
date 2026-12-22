@@ -24,7 +24,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "exclude only stops type checking; files that are excluded are still emitted to outDir.",
+          text: "exclude only stops type checking; files that are excluded are still compiled and emitted to outDir as usual.",
           why: "An excluded file that nothing imports is neither checked nor emitted. Being in the program, for any reason, is what makes a file both checked and emitted.",
         },
         {
@@ -52,7 +52,7 @@ export const pool: DesignPool = {
         },
         {
           id: "b",
-          text: "The ! assertion is emitted as a runtime check that resets the value when it is missing.",
+          text: "Under es2022 the ! assertion is emitted as a runtime check that resets the value to undefined when it is missing.",
           why: "The definite-assignment ! is type syntax and is erased. It never emits a check or an assignment.",
         },
         {

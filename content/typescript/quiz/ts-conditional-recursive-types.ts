@@ -62,7 +62,7 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "Date and functions are classes, and mapped types turn class instances into interfaces with no methods.",
+          text: "Date and functions are both classes, and mapped types turn every class instance into an interface with no methods.",
           why: "Functions are not class instances, and mapped types do not convert classes to interfaces. The mapping simply replaces each member's type, including methods, with a mapped version.",
         },
       ],
@@ -90,7 +90,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "The recursion is too deep for a string array, so the compiler gives up and returns the base case.",
+          text: "The recursion is too deep for a string array of unknown length, so the compiler gives up and returns the base case.",
           why: "Hitting the depth limit reports TS2589. Here there is no error at all: the first match already failed.",
         },
         {
@@ -123,7 +123,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: '["v", "1.2.3"], because an infer always captures exactly one character.',
+          text: '["v", "1.2.3"], because an infer placed before fixed text always captures exactly one character.',
           why: 'One character is the rule only when an infer is followed directly by another infer. Here Major is followed by the fixed text ".".',
         },
         {

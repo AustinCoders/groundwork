@@ -24,7 +24,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "Node caches modules, so register.ts ran once during the build and not again at run time.",
+          text: "Node caches modules, so register.ts ran once while tsc compiled the build and was not run again at run time.",
           why: "Nothing from the build runs at run time. The import is simply missing from main.js, so register.ts is never loaded.",
         },
         {
@@ -95,7 +95,7 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "Create an empty src/db.js so the checker can find the file it is asking for.",
+          text: "Create an empty src/db.js next to db.ts so the checker can find the file it is asking for.",
           why: "The checker is not asking for a db.js in src: once the specifier ends in .js it strips the extension and finds db.ts. The db.js that matters is the one tsc writes to dist.",
         },
       ],
@@ -163,7 +163,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "The map of class names, because *.module.css is the more specific pattern.",
+          text: "The map of class names, because *.module.css is the longer and more specific of the two matching patterns.",
           why: "Specificity of the whole pattern is not the rule. Only the text before the star counts, and both patterns have none.",
         },
         {

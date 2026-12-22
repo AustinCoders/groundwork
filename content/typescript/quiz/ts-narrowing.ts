@@ -227,7 +227,7 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "A satisfies string check, which validates the value when the program starts.",
+          text: "A satisfies string check on the variable, which validates the value once when the program starts.",
           why: "satisfies is a compile-time check on an expression the compiler can see. It never runs, so it cannot inspect an environment variable at start-up.",
         },
       ],

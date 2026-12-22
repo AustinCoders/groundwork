@@ -14,17 +14,17 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "Nothing: instanceof works with interfaces as long as the data has both members.",
-          why: "instanceof needs a constructor function that exists at runtime. An interface is deleted when tsc compiles the file, so there is nothing to compare against.",
-        },
-        {
-          id: "b",
           text: "The interface does not exist at runtime, so the check is a compile error and a runtime check must be written by hand.",
           why: "Interfaces and aliases are descriptions for the compiler only. Data from outside must be checked with ordinary code (or a validation library), which the runtime validation chapter covers.",
         },
         {
+          id: "b",
+          text: "Nothing: instanceof works with interfaces as long as the data has both members.",
+          why: "instanceof needs a constructor function that exists at runtime. An interface is deleted when tsc compiles the file, so there is nothing to compare against.",
+        },
+        {
           id: "c",
-          text: "It works only if User is changed to a type alias, because aliases are kept at runtime.",
+          text: "It works only if User is changed to a type alias, because aliases are kept at runtime as constructor functions that instanceof can use.",
           why: "Aliases are erased exactly like interfaces. Neither form leaves anything behind in the JavaScript output.",
         },
         {
@@ -33,7 +33,7 @@ export const pool: DesignPool = {
           why: "No engine ever sees the interface. There is nothing to compare, slowly or quickly, because the type is gone after compilation.",
         },
       ],
-      answer: "b",
+      answer: "a",
     },
     {
       id: "tsiface-optional-read-type",
@@ -90,7 +90,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "readonly only applies to the first assignment; later assignments are allowed by design.",
+          text: "readonly only applies to the first assignment after the object is created; every later assignment is allowed by design, without an error.",
           why: "Every assignment through a readonly member is rejected with TS2540. The change must have come through a different route.",
         },
       ],
@@ -174,13 +174,13 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "The plugin replaced Settings with its own version; it should have used a different name.",
+          text: "The plugin's declaration replaced the app's Settings with its own one-member version; it should have given its interface a different name.",
           why: "Interfaces are not replaced. The declarations merge, which is why theme and fontSize are still required alongside plugins.",
         },
         {
           id: "b",
-          text: "The two declarations merged, making plugins required for every Settings value; the plugin should add it as optional, plugins?: string[].",
-          why: "Declaration merging collects members from every declaration. A required member added by one file is required everywhere, so augmentations should add optional members.",
+          text: "Settings should have been a type alias, so the plugin's declaration would be ignored.",
+          why: "A second alias declaration is not ignored. It is an error, Duplicate identifier, so the plugin could not have extended the type at all.",
         },
         {
           id: "c",
@@ -189,11 +189,11 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "Settings should have been a type alias, so the plugin's declaration would be ignored.",
-          why: "A second alias declaration is not ignored. It is an error, Duplicate identifier, so the plugin could not have extended the type at all.",
+          text: "The two declarations merged, making plugins required for every Settings value; the plugin should add it as optional, plugins?: string[].",
+          why: "Declaration merging collects members from every declaration. A required member added by one file is required everywhere, so augmentations should add optional members.",
         },
       ],
-      answer: "b",
+      answer: "d",
     },
     {
       id: "tsiface-choose-order",
