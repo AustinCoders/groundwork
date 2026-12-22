@@ -2,6 +2,11 @@ import type { DesignPool } from "@/content/quiz-types";
 
 const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["this-keyword", () => import("@/content/js/quiz/this-keyword")],
+  ["setup-mental-model", () => import("@/content/js/quiz/setup-mental-model")],
+  ["execution-context", () => import("@/content/js/quiz/execution-context")],
+  ["var-let-const", () => import("@/content/js/quiz/var-let-const")],
+  ["scope", () => import("@/content/js/quiz/scope")],
+  ["single-thread", () => import("@/content/js/quiz/single-thread")],
 ]);
 
 export function topicPoolChapterIds(): string[] {

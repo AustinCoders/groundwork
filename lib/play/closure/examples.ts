@@ -74,4 +74,77 @@ for (let i = 0; i < 3; i++) {
 console.log(fns[0](), fns[1](), fns[2]());
 `,
   },
+  {
+    id: "ctx-fresh-per-call",
+    title: "A fresh context for every call",
+    source: `function counter() {
+  var n = 0;
+  n = n + 1;
+  return n;
+}
+
+var first = counter();
+var second = counter();
+console.log(first, second);
+`,
+  },
+  {
+    id: "ctx-outer-reference",
+    title: "Each context links to where its function was written",
+    source: `var level = "global";
+
+function outer() {
+  var tool = "hammer";
+  function inner() {
+    var own = "inner";
+    return own + " " + tool + " " + level;
+  }
+  return inner();
+}
+
+console.log(outer());
+`,
+  },
+  {
+    id: "closure-loop-block-copy",
+    title: "A var loop fixed by hand: a let copy in the body",
+    source: `var fns = [];
+for (var i = 0; i < 3; i++) {
+  let copy = i;
+  fns.push(() => copy);
+}
+console.log(fns[0](), fns[1](), fns[2]());
+`,
+  },
+  {
+    id: "closure-loop-let-body-write",
+    title: "A let loop copies the counter before i++ runs",
+    source: `const fns = [];
+for (let i = 0; i < 6; i++) {
+  fns.push(() => i);
+  i++;
+}
+console.log(fns[0](), fns[1](), fns[2]());
+`,
+  },
+  {
+    id: "scope-written-not-called",
+    title: "Called from inside, still sees where it was written",
+    source: `const who = "global";
+
+function report() {
+  return who;
+}
+
+function caller() {
+  const who = "caller";
+  function inside() {
+    return who;
+  }
+  console.log(report(), inside());
+}
+
+caller();
+`,
+  },
 ];

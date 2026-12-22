@@ -6,29 +6,18 @@ export const jsApplied: Exercise[] = [
     chapter: "setup-mental-model",
     level: "beginner",
     title: "Fix the temporal dead zone bug",
-    brief:
-      "<p><code>greetMember(name)</code> should return a welcome-back message for a known member, or a generic greeting otherwise — but right now, calling it with a name throws instead of returning anything.</p><ul><li>The bug is a <b>Temporal Dead Zone</b> error: something is read before its own <code>let</code> line has run</li><li>Don't change what the function returns — only reorder what's already there</li></ul>",
-    starter:
-      'function greetMember(name) {\n  if (name) {\n    return greeting + ", " + name + "!";\n  }\n  let greeting = "Welcome back";\n  return "Welcome, guest!";\n}\n',
+    brief: "<p><code>greetMember(name)</code> should return a welcome-back message for a known member, or a generic greeting otherwise. Right now, calling it with a name throws instead of returning anything.</p><ul><li>The bug is a <b>temporal dead zone</b> error: something is read before its own <code>let</code> line has run.</li><li>Do not change what the function returns; only reorder what is already there.</li></ul>",
+    starter: "function greetMember(name) {\n  if (name) {\n    return greeting + \", \" + name + \"!\";\n  }\n  let greeting = \"Welcome back\";\n  return \"Welcome, guest!\";\n}\n",
     hints: [
-      "The error happens on the line that reads \"greeting\" — but the real fix is where the let is declared, not that line.",
-      "let is hoisted to the top of its scope but stays uninitialized (the TDZ) until its own declaration line actually executes. Move the declaration so it runs before anything reads it.",
+      "Call it with a name and read the error: Cannot access 'greeting' before initialization. Which line reads greeting, and which line creates it?",
+      "The name greeting exists from the moment the function starts, but a let name stays uninitialised, in its temporal dead zone, until its own line runs. Here the return inside the if runs first.",
+      "A let name can be read only after its own line has run, so that line has to run before anything that reads greeting. One line in the wrong place is the whole bug.",
     ],
-    solution:
-      'function greetMember(name) {\n  let greeting = "Welcome back";\n  if (name) {\n    return greeting + ", " + name + "!";\n  }\n  return "Welcome, guest!";\n}\n',
+    solution: "function greetMember(name) {\n  let greeting = \"Welcome back\";\n  if (name) {\n    return greeting + \", \" + name + \"!\";\n  }\n  return \"Welcome, guest!\";\n}\n",
     tests: [
-      {
-        name: "returns the member greeting when a name is given",
-        body: 'assert.equal(greetMember("Ana"), "Welcome back, Ana!");',
-      },
-      {
-        name: "returns the generic greeting for no name",
-        body: 'assert.equal(greetMember(""), "Welcome, guest!");',
-      },
-      {
-        name: "works for a different name too",
-        body: 'assert.equal(greetMember("Ravi"), "Welcome back, Ravi!");',
-      },
+      { name: "returns the member greeting when a name is given", body: "assert.equal(greetMember(\"Ana\"), \"Welcome back, Ana!\");" },
+      { name: "returns the generic greeting for no name", body: "assert.equal(greetMember(\"\"), \"Welcome, guest!\");" },
+      { name: "works for a different name too", body: "assert.equal(greetMember(\"Ravi\"), \"Welcome back, Ravi!\");" },
       { name: "undefined name gets the generic greeting", body: "assert.equal(greetMember(undefined), \"Welcome, guest!\");" },
       { name: "null name gets the generic greeting", body: "assert.equal(greetMember(null), \"Welcome, guest!\");" },
       { name: "calling with no argument at all", body: "assert.equal(greetMember(), \"Welcome, guest!\");" },

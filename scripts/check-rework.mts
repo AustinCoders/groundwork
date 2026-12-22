@@ -75,7 +75,10 @@ async function runCode(code: string): Promise<string[]> {
     table: () => {},
   };
   try {
-    const run = new Function("console", "'use strict';\nreturn (async function () {\n" + code + "\n})();");
+    const run = new Function(
+      "console",
+      "'use strict';\nreturn (async function () {\ntry {\n" + code + "\n} catch (err) {\n  throw err;\n}\n})();"
+    );
     await Promise.race([run(fake), new Promise((r) => setTimeout(r, 2000))]);
     await new Promise((r) => setTimeout(r, 50));
   } catch (err) {
@@ -147,7 +150,9 @@ for (const source of sources) {
   if (!source.url.startsWith("https://")) problems.push(`source ${source.label}: not https`);
   if (!["spec", "docs", "paper", "book", "article", "talk", "code"].includes(source.kind))
     problems.push(`source ${source.label}: bad kind`);
-  if (source.backs.trim().length < 20) problems.push(`source ${source.label}: say what it backs`);
+  if (source.label.length <= 8) problems.push(`source ${source.label}: the label needs more than 8 characters`);
+  if (source.backs.length < 30 || source.backs.length > 220)
+    problems.push(`source ${source.label}: backs must be 30 to 220 characters`);
 }
 
 const blocks = [...body.matchAll(/<div class="(predict|try)"[\s\S]*?<pre><code>([\s\S]*?)<\/code><\/pre>/g)];

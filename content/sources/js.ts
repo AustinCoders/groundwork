@@ -3,87 +3,135 @@ import type { TopicSources } from "./types";
 export const jsSources: TopicSources = {
   "setup-mental-model": [
     {
+      label: "ECMAScript 2027 draft, section 4: Overview",
+      url: "https://tc39.es/ecma262/multipage/overview.html",
+      kind: "spec",
+      backs:
+        "States that ECMAScript is not computationally self-sufficient and has no provisions for input or output, which the host environment supplies; the basis of the engine and runtime split.",
+    },
+    {
       label: "MDN: JavaScript execution model",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
       kind: "docs",
       backs:
-        "Describes the single-threaded agent, its call stack and the job queue that the two-box picture simplifies.",
+        "Describes the engine and host environment, agents that run one statement at a time, run-to-completion jobs, the microtask queue drained before tasks, and workers as separate agents.",
     },
     {
-      label: "HTML Standard: Event loops",
-      url: "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops",
-      kind: "spec",
+      label: "V8 blog: Maglev, V8's fastest optimizing JIT",
+      url: "https://v8.dev/blog/maglev",
+      kind: "article",
       backs:
-        "Defines task queues and the microtask checkpoint, which is why a resolved promise runs before a 0 ms timer.",
+        "Names V8's tiers (Ignition bytecode interpreter, Sparkplug, Maglev, TurboFan), their use of type feedback gathered while running, and deoptimization when a speculation fails.",
     },
     {
       label: "MDN: Strict mode",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode",
       kind: "docs",
-      backs: "Lists what 'use strict' changes, including turning silent mistakes into thrown errors.",
+      backs:
+        "Lists what 'use strict' changes: undeclared assignments and read-only writes throw, this is undefined in plain calls, with and legacy octals are banned, more words reserved; modules and classes are strict automatically.",
     },
     {
-      label: "MDN: JavaScript modules",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+      label: "MDN: Using modules on the web",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules/Modules_on_the_web",
       kind: "docs",
       backs:
-        "Covers how module scripts differ from classic scripts: strict mode by default, deferred loading and their own scope.",
+        "Explains that module pages fail from file:// because module requests use CORS, that module scripts are deferred automatically, and that a module runs only once however often it is included.",
+    },
+    {
+      label: "Node.js docs: Determining module system",
+      url: "https://nodejs.org/api/packages.html#determining-module-system",
+      kind: "docs",
+      backs:
+        "Defines when Node treats a file as an ES module or CommonJS (.mjs, .cjs, the package.json type field) and the syntax detection for ambiguous .js files, with its startup cost.",
     },
   ],
   "execution-context": [
     {
       label: "ECMAScript Language Specification: Execution Contexts",
-      url: "https://tc39.es/ecma262/#sec-execution-contexts",
+      url: "https://tc39.es/ecma262/multipage/executable-code-and-execution-contexts.html#sec-execution-contexts",
       kind: "spec",
-      backs: "Defines an execution context and its LexicalEnvironment and VariableEnvironment components.",
+      backs:
+        "Defines an execution context, the execution context stack and the running context, and states that a context is purely a specification mechanism that code cannot observe.",
     },
     {
       label: "ECMAScript Language Specification: FunctionDeclarationInstantiation",
-      url: "https://tc39.es/ecma262/#sec-functiondeclarationinstantiation",
+      url: "https://tc39.es/ecma262/multipage/ordinary-and-exotic-objects-behaviours.html#sec-functiondeclarationinstantiation",
       kind: "spec",
-      backs: "The algorithm that creates parameter, var and function bindings before any line of a function body runs.",
+      backs:
+        "The order a call sets up its bindings: parameters and the arguments object, then var names as undefined, then uninitialised lexical names, then function declarations, with the last declaration of a name winning.",
+    },
+    {
+      label: "ECMAScript Language Specification: GlobalDeclarationInstantiation",
+      url: "https://tc39.es/ecma262/multipage/ecmascript-language-scripts-and-modules.html#sec-globaldeclarationinstantiation",
+      kind: "spec",
+      backs:
+        "How a script's declarations are created before it runs, why a var never overwrites a function of the same name, and why a lexical name clashing with another declaration is a SyntaxError.",
     },
     {
       label: "MDN Glossary: Hoisting",
       url: "https://developer.mozilla.org/en-US/docs/Glossary/Hoisting",
       kind: "docs",
       backs:
-        "Explains hoisting as declarations being processed before execution and separates the var, function and let cases.",
+        "Notes that hoisting is not a term the specification defines, and separates how functions, var, lexical declarations and imports behave before their line.",
     },
     {
       label: "MDN: let, Temporal dead zone (TDZ)",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let#temporal_dead_zone_tdz",
       kind: "docs",
       backs:
-        "States that a let or const binding exists from the start of its block but throws a ReferenceError until its declaration runs.",
+        "States that a let binding is in the TDZ from the start of its block until its declaration runs, that typeof throws there, and that the zone depends on execution order rather than position.",
+    },
+    {
+      label: "MDN: JavaScript execution model",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
+      kind: "docs",
+      backs:
+        "Describes the stack of execution contexts, how a generator's context is suspended and resumed, and how a function's bindings can outlive its execution context.",
     },
   ],
   "var-let-const": [
     {
-      label: "ECMAScript Language Specification: Let and Const Declarations",
-      url: "https://tc39.es/ecma262/#sec-let-and-const-declarations",
+      label:
+        "ECMAScript 2027 draft: Statements and Declarations (14.3.1 Let, Const, Using and Await Using; 14.7.4.3 ForBodyEvaluation)",
+      url: "https://tc39.es/ecma262/#sec-forbodyevaluation",
       kind: "spec",
       backs:
-        "States that let and const bindings are created with their environment but cannot be accessed until evaluated.",
+        "Shows a for loop copying its let bindings into a fresh environment before the first test and after each body, before the increment; const names are not copied.",
     },
     {
-      label: "MDN: var statement",
+      label: "MDN: let declaration",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let",
+      kind: "docs",
+      backs:
+        "Documents the temporal dead zone as depending on execution order, typeof throwing inside it, the single block of a switch, a let clashing with a parameter, and let not creating a global object property.",
+    },
+    {
+      label: "MDN: var declaration",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var",
       kind: "docs",
       backs:
-        "Documents that var is function scoped, can be redeclared and creates a property on the global object at the top level.",
+        "Lists where var binds (function body, static block, module, script), the non-configurable global property a script-level var creates, and that modules keep top-level vars off the global object.",
     },
     {
-      label: "MDN: const declaration",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const",
+      label: "MDN: for, Lexical declarations in the initialization block",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for",
       kind: "docs",
-      backs: "States that const fixes the binding, not the value, so an object held in a const can still be mutated.",
+      backs:
+        "Describes the per-iteration copy made before the afterthought runs, and shows that a closure created in the initialization keeps reading the first binding (0, 0, 0).",
     },
     {
-      label: "ECMAScript Language Specification: CreatePerIterationEnvironment",
-      url: "https://tc39.es/ecma262/#sec-createperiterationenvironment",
+      label: "MDN: using",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/using",
+      kind: "docs",
+      backs:
+        "States that using declarations are block-scoped, subject to the temporal dead zone, must be initialised and cannot be reassigned, cannot appear at the top level of a script, and are Baseline as of December 2026.",
+    },
+    {
+      label: "TC39: Finished Proposals",
+      url: "https://github.com/tc39/proposals/blob/main/finished-proposals.md",
       kind: "spec",
-      backs: "The step that copies let loop variables into a fresh environment on every iteration of a for loop.",
+      backs:
+        "Lists Explicit Resource Management, the proposal that adds using declarations, as finished (stage 4) with an expected publication year of 2027.",
     },
   ],
   scope: [
@@ -91,65 +139,79 @@ export const jsSources: TopicSources = {
       label: "MDN Glossary: Scope",
       url: "https://developer.mozilla.org/en-US/docs/Glossary/Scope",
       kind: "docs",
-      backs: "Lists the kinds of scope in JavaScript: global, module, function and block.",
+      backs: "Lists global, module, function and block scope, and shows that a block scopes let and const but not var.",
     },
     {
       label: "ECMAScript Language Specification: Environment Records",
-      url: "https://tc39.es/ecma262/#sec-environment-records",
+      url: "https://tc39.es/ecma262/multipage/executable-code-and-execution-contexts.html#sec-environment-records",
       kind: "spec",
-      backs: "Defines the chain of environment records, each with an outer reference, that name lookup walks.",
+      backs:
+        "Defines the [[OuterEnv]] link, the outward walk of GetIdentifierReference, function scopes taking their outer from [[Environment]], and the global record checking its declarative half first.",
     },
     {
-      label: "MDN: with statement",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/with",
+      label: "MDN: var declaration",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var",
       kind: "docs",
-      backs: "Explains why with is deprecated and forbidden in strict mode: it makes name resolution unpredictable.",
+      backs:
+        "Where var binds (function body, static block, module or global scope), that blocks do not stop it, and that a script-level var becomes a non-configurable global property.",
+    },
+    {
+      label: "MDN: Strict mode",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode",
+      kind: "docs",
+      backs:
+        "Assigning to an undeclared name throws instead of creating a global, with is a SyntaxError, eval keeps its variables to itself, and modules and class bodies are strict automatically.",
     },
     {
       label: "MDN: eval(), Direct and indirect eval",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval#direct_and_indirect_eval",
       kind: "docs",
       backs:
-        "Describes how direct eval can read and add to the surrounding local scope, while indirect eval runs in global scope.",
-    },
-    {
-      label: "MDN: globalThis",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis",
-      kind: "docs",
-      backs: "Documents the global object and the one standard name that reaches it in browsers, workers and Node.",
+        "Direct eval reads and, in sloppy code, adds to the local scope; indirect eval and the Function constructor run in the global scope; direct eval forces slow name lookups and switches off inlining.",
     },
   ],
   "single-thread": [
     {
-      label: "HTML Standard: Event loop processing model",
-      url: "https://html.spec.whatwg.org/multipage/webappapis.html#event-loop-processing-model",
-      kind: "spec",
-      backs:
-        "The algorithm behind the one-sentence event loop: take one task, run it to completion, drain microtasks, maybe render.",
-    },
-    {
-      label: "HTML Standard: Timers",
-      url: "https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timers",
-      kind: "spec",
-      backs: "States that a timer delay is a minimum and that nested timers are clamped to 4 ms after five levels.",
-    },
-    {
-      label: "MDN: PerformanceLongTaskTiming",
-      url: "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceLongTaskTiming",
+      label: "MDN: JavaScript execution model",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
       kind: "docs",
-      backs: "Defines a long task as any uninterrupted period where the main thread is busy for 50 ms or longer.",
+      backs:
+        "Describes one thread with a last-in-first-out stack of contexts, run-to-completion of each job, why a long job blocks input, and that only Safari's JavaScriptCore has proper tail calls.",
+    },
+    {
+      label: "MDN: setTimeout(), reasons for delays longer than specified",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout",
+      kind: "docs",
+      backs:
+        "The 4 ms minimum once nested timers reach five levels, background-tab throttling in Firefox and Chrome (once a second, and once a minute under intensive throttling), and the 2,147,483,647 ms limit on the delay.",
+    },
+    {
+      label: "web.dev: Optimize long tasks",
+      url: "https://web.dev/articles/optimize-long-tasks",
+      kind: "article",
+      backs:
+        "Defines a long task as one over 50 ms, explains yielding to the main thread, gives the scheduler.yield helper with a setTimeout fallback, and lists scheduler.yield support: Chrome and Edge 129, Firefox 142, not Safari.",
+    },
+    {
+      label: "web.dev: Measure performance with the RAIL model",
+      url: "https://web.dev/articles/rail",
+      kind: "article",
+      backs:
+        "Sets a 50 ms budget for handling input so the response stays within 100 ms, and a 10 ms frame target because browsers need about 6 ms of each 16 ms frame.",
+    },
+    {
+      label: "web.dev: Interaction to Next Paint (INP)",
+      url: "https://web.dev/articles/inp",
+      kind: "article",
+      backs:
+        "INP is the Core Web Vital for responsiveness, made of input delay, processing duration and presentation delay; 200 ms or less is good and over 500 ms is poor.",
     },
     {
       label: "MDN: Using Web Workers",
       url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers",
       kind: "docs",
-      backs: "Shows how a worker runs script on a separate thread and talks to the page only through messages.",
-    },
-    {
-      label: "MDN: JavaScript execution model",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model",
-      kind: "docs",
-      backs: "Describes run-to-completion on a single thread and why a long job blocks everything queued behind it.",
+      backs:
+        "Workers run on a background thread, cannot touch the DOM, receive copied messages, can take a transferred ArrayBuffer that leaves the sender's copy unusable, and report runtime errors as an error event on the Worker.",
     },
   ],
   "in-the-browser": [
