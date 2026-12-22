@@ -18,6 +18,7 @@ Two branches live forever. Everything else is short-lived and starts from `devel
 - Branch names are lowercase words joined by hyphens: `feature/aptitude-chapters`, `fix/narrator-403`.
 - No branch other than `main` and `develop` lives longer than two weeks. Work that has to pause is kept as a tag, `archive/<name>`, not as a branch.
 - Nobody pushes directly to `main` or `develop`, and nobody force-pushes either of them.
+- Dependabot opens its pull requests against `develop`, once a month. Merge them there or close them; closing one deletes its branch.
 
 ## 2. Day-to-day workflow
 

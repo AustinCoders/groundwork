@@ -186,7 +186,7 @@ export function SiteFooter() {
             {link("/quiz", "Quizzes")}
             {link("/flashcards", "Flashcards")}
             {link("/tracker", "Job tracker")}
-            {link("/questions", "Q&A")}
+            {link("/questions", "Q&A", undefined, false)}
           </nav>
           <nav aria-label="You and the site" className={styles.footNav}>
             <p className={styles.footHead}>You and the site</p>
