@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsCompilerApi } from "./typescript/ts-compiler-api";
 import { tsMonorepoSetups } from "./typescript/ts-monorepo-setups";
 import { tsMigratingJs } from "./typescript/ts-migrating-js";
 import { tsDecorators } from "./typescript/ts-decorators";
@@ -77,17 +78,7 @@ export const typescriptNotes: NotesFile = {
     },
     tsMonorepoSetups,
     tsMigratingJs,
-    {
-      id: "ts-compiler-api",
-      num: "A9",
-      title: "The TypeScript compiler API",
-      short: "Compiler API",
-      levels: ["advanced"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsCompilerApi,
     {
       id: "ts-fullstack-type-safety",
       num: "A10",

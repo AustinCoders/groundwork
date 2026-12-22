@@ -1087,4 +1087,41 @@ export const typescriptSources: TopicSources = {
         "The workspaces field in the root package.json, linking each workspace into node_modules by package name on install, and running scripts in workspaces.",
     },
   ],
+  "ts-compiler-api": [
+    {
+      label: "TypeScript wiki: Using the Compiler API",
+      url: "https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API",
+      kind: "docs",
+      backs:
+        "Building a Program with createProgram, reading diagnostics, parsing with createSourceFile, walking nodes with forEachChild, and querying types and symbols through the TypeChecker.",
+    },
+    {
+      label: "TypeScript wiki: Writing a Language Service Plugin",
+      url: "https://github.com/microsoft/TypeScript/wiki/Writing-a-Language-Service-Plugin",
+      kind: "docs",
+      backs:
+        "Plugins listed in compilerOptions.plugins decorate the language service used by editors, and are not run by tsc on the command line.",
+    },
+    {
+      label: "typescript-eslint: Custom Rules (typed rules)",
+      url: "https://typescript-eslint.io/developers/custom-rules",
+      kind: "docs",
+      backs:
+        "Type-aware rules get parser services with the TypeScript program and the ESTree-to-TypeScript node maps, and use the type checker to inspect node types.",
+    },
+    {
+      label: "ts-morph documentation",
+      url: "https://ts-morph.com/",
+      kind: "docs",
+      backs:
+        "ts-morph wraps the TypeScript compiler API for navigating and changing code, including renaming through the language service and saving changed files.",
+    },
+    {
+      label: "A 10x Faster TypeScript (TypeScript blog)",
+      url: "https://devblogs.microsoft.com/typescript/typescript-native-port/",
+      kind: "article",
+      backs:
+        "The TypeScript team's announcement that the compiler and language service are being ported to native code written in Go, for large speed-ups.",
+    },
+  ],
 };
