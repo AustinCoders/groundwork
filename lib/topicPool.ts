@@ -12,6 +12,9 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["strings-numbers-math", () => import("@/content/js/quiz/strings-numbers-math")],
   ["operators-flow", () => import("@/content/js/quiz/operators-flow")],
   ["functions-basics", () => import("@/content/js/quiz/functions-basics")],
+  ["closures", () => import("@/content/js/quiz/closures")],
+  ["objects-arrays-basics", () => import("@/content/js/quiz/objects-arrays-basics")],
+  ["dom-events", () => import("@/content/js/quiz/dom-events")],
 ]);
 
 export function topicPoolChapterIds(): string[] {

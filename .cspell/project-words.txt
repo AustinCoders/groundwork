@@ -1162,3 +1162,10 @@ strnum
 subnormals
 fnbasic
 uncallable
+stringifying
+objarr
+alikes
+dataid
+domev
+innerhtml
+textcontent

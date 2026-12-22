@@ -438,31 +438,43 @@ export const jsSources: TopicSources = {
       label: "MDN: Working with objects",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
       kind: "docs",
-      backs: "Covers object literals, property access, and that comparing or assigning objects works by reference.",
+      backs:
+        "Covers object literals, dot and bracket access, keys converted to strings, deleting properties, and comparing objects by reference.",
     },
     {
       label: "MDN: Array",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
       kind: "docs",
-      backs: "Lists which array methods mutate in place and which return a copy.",
+      backs:
+        "Explains length and indices, sparse arrays and how methods treat empty slots, and which methods mutate versus copy.",
+    },
+    {
+      label: "MDN: Array.prototype.sort()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      kind: "docs",
+      backs:
+        "Default sort converts elements to strings and compares UTF-16 code units; comparator return values; sort is stable and in place.",
+    },
+    {
+      label: "MDN: Object.hasOwn()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/hasOwn",
+      kind: "docs",
+      backs:
+        "Object.hasOwn checks own properties only, and is recommended over hasOwnProperty, which fails on null-prototype objects or when shadowed.",
     },
     {
       label: "MDN: Destructuring",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring",
       kind: "docs",
-      backs: "Reference for array and object destructuring, defaults, renaming and rest properties.",
+      backs:
+        "Object and array patterns, renaming, defaults that apply only to undefined, nested patterns and rest properties.",
     },
     {
-      label: "MDN: Spread syntax (...)",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
-      kind: "docs",
-      backs: "Documents spread in calls, array literals and object literals, and that the copy it makes is shallow.",
-    },
-    {
-      label: "MDN: Object initializer",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer",
-      kind: "docs",
-      backs: "Documents shorthand property names, shorthand methods and computed property keys.",
+      label: "ECMAScript Language Specification: OrdinaryOwnPropertyKeys",
+      url: "https://tc39.es/ecma262/#sec-ordinaryownpropertykeys",
+      kind: "spec",
+      backs:
+        "The own-key order: array indices in ascending numeric order, then string keys in creation order, then symbols in creation order.",
     },
   ],
   "this-keyword": [
@@ -507,70 +519,89 @@ export const jsSources: TopicSources = {
   ],
   closures: [
     {
-      label: "ECMAScript Language Specification: Environment Records",
-      url: "https://tc39.es/ecma262/#sec-environment-records",
-      kind: "spec",
-      backs: "Defines the environment records a function keeps a reference to, which is what a closure is.",
-    },
-    {
       label: "ECMAScript Language Specification: OrdinaryFunctionCreate",
       url: "https://tc39.es/ecma262/#sec-ordinaryfunctioncreate",
       kind: "spec",
-      backs: "Shows every function object storing the environment it was created in, in its [[Environment]] slot.",
+      backs:
+        "Every ordinary function object is created with an [[Environment]] slot set to the environment it was created in, which is the link a closure is made of.",
+    },
+    {
+      label: "ECMAScript Language Specification: Environment Records",
+      url: "https://tc39.es/ecma262/#sec-environment-records",
+      kind: "spec",
+      backs:
+        "Defines the environment records that hold bindings, each with an outer reference, which a function's [[Environment]] points at and which calls create.",
     },
     {
       label: "MDN: Closures",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
       kind: "docs",
       backs:
-        "Covers lexical scoping, private state with closures, closures in loops and the performance cost of creating them.",
+        "Covers lexical scoping, function factories, emulating private methods with closures, closures created in loops and the performance cost of creating functions inside functions.",
     },
     {
       label: "MDN: Memory management",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management",
       kind: "docs",
       backs:
-        "Explains reachability-based garbage collection, the reason a captured environment stays alive while a closure is reachable.",
+        "Explains garbage collection by reachability (mark-and-sweep), the reason an environment stays alive while a closure that refers to it is reachable.",
+    },
+    {
+      label: "MDN: EventTarget.addEventListener()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
+      kind: "docs",
+      backs:
+        "Documents the signal option: a listener added with an AbortSignal is removed when the controller's abort() is called, one way to release a listener's closure.",
+    },
+    {
+      label: "V8 blog: Blazingly fast parsing, part 2: lazy parsing",
+      url: "https://v8.dev/blog/preparser",
+      kind: "article",
+      backs:
+        "Explains that V8 must know which variables inner functions reference so it can allocate those in a heap context and keep the rest on the stack.",
     },
   ],
   "dom-events": [
     {
+      label: "DOM Standard: Dispatching events",
+      url: "https://dom.spec.whatwg.org/#dispatching-events",
+      kind: "spec",
+      backs:
+        "The event path is built before listeners run; capture, at-target and bubble phases; stopPropagation and stopImmediatePropagation flags; dispatchEvent's return value.",
+    },
+    {
       label: "DOM Standard: Interface EventTarget",
       url: "https://dom.spec.whatwg.org/#interface-eventtarget",
       kind: "spec",
-      backs: "Specifies addEventListener, removeEventListener and the once, passive and signal options.",
+      backs:
+        "addEventListener and removeEventListener, the capture, once, passive and signal options, duplicate listeners being ignored, and passive defaults for touch and wheel.",
     },
     {
-      label: "MDN: EventTarget.removeEventListener()",
-      url: "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener",
+      label: "MDN: EventTarget.addEventListener()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener",
       kind: "docs",
       backs:
-        "States that removal needs the same listener function reference and matching capture flag that were used to add it.",
+        "The options object, passive listeners and scrolling, passive defaults on window, document and body, and removal matching on the same function and capture flag.",
     },
     {
-      label: "MDN: HTMLCollection",
-      url: "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection",
+      label: "MDN: Element.innerHTML",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML",
       kind: "docs",
-      backs: "States that an HTMLCollection is live and updates itself when the document changes.",
+      backs:
+        "innerHTML parses its value as HTML; inserted script elements do not run but event-handler attributes such as onerror do, so it is an XSS risk; textContent for plain text.",
     },
     {
       label: "MDN: NodeList",
       url: "https://developer.mozilla.org/en-US/docs/Web/API/NodeList",
       kind: "docs",
-      backs: "Explains that querySelectorAll returns a static NodeList while childNodes returns a live one.",
+      backs: "querySelectorAll returns a static NodeList while childNodes returns a live one.",
     },
     {
-      label: "MDN: KeyboardEvent.code",
-      url: "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code",
-      kind: "docs",
-      backs: "Explains that code names the physical key regardless of layout, while key gives the character produced.",
-    },
-    {
-      label: "MDN: DocumentFragment",
-      url: "https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment",
+      label: "WAI-ARIA Authoring Practices: Button pattern",
+      url: "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
       kind: "docs",
       backs:
-        "Explains that a fragment is not part of the active document tree, so changes made to it do not affect the document.",
+        "A button is activated with Enter and Space, and a custom one needs role=button, keyboard focus and key handling that a native button element provides.",
     },
   ],
   "basic-async": [

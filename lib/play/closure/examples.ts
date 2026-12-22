@@ -173,4 +173,47 @@ console.log(first.length, second.length, first === second);
 console.log(sumTo(3));
 `,
   },
+  {
+    id: "closure-stale-render",
+    title: "Each render's handler keeps that render's value",
+    source: `let count = 0;
+
+function render() {
+  const shown = count;
+  return function onClick() {
+    return shown + 1;
+  };
+}
+
+const oldHandler = render();
+count = 5;
+const newHandler = render();
+console.log(oldHandler(), newHandler());
+`,
+  },
+  {
+    id: "closure-once",
+    title: "once: a flag and a result only the wrapper can see",
+    source: `function once(fn) {
+  let done = false;
+  let result;
+  return () => {
+    if (!done) {
+      done = true;
+      result = fn();
+    }
+    return result;
+  };
+}
+
+let runs = 0;
+const init = once(() => {
+  runs++;
+  return "ready";
+});
+init();
+init();
+console.log(init(), runs);
+`,
+  },
 ];
