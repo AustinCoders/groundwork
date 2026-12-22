@@ -190,9 +190,12 @@ export function SiteFooter() {
           </nav>
           <nav aria-label="You and the site" className={styles.footNav}>
             <p className={styles.footHead}>You and the site</p>
+            {link("/today", "Today", undefined, false)}
             {link("/progress", "Progress")}
             {link("/review", "Review")}
             {link("/people", "People")}
+            {link("/messages", "Messages", undefined, false)}
+            {link("/groups", "Study groups", undefined, false)}
             {link("/about", "About")}
             {link("/changelog", "Changelog")}
             {link("/contact", "Contact")}
