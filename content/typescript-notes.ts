@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsGenerics } from "./typescript/ts-generics";
 import { tsRuntimeValidation } from "./typescript/ts-runtime-validation";
 import { tsStructuralTyping } from "./typescript/ts-structural-typing";
 import { tsNarrowing } from "./typescript/ts-narrowing";
@@ -35,17 +36,7 @@ export const typescriptNotes: NotesFile = {
     tsStructuralTyping,
     tsNarrowing,
     tsRuntimeValidation,
-    {
-      id: "ts-generics",
-      num: "I4",
-      title: "Generics",
-      short: "Generics",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsGenerics,
     {
       id: "ts-utility-types",
       num: "I5",

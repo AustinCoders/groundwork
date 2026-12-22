@@ -456,4 +456,48 @@ export const typescriptSources: TopicSources = {
         "States that process.env holds the user environment and that assigning a property on it implicitly converts the value to a string.",
     },
   ],
+  "ts-generics": [
+    {
+      label: "TypeScript Handbook: Generics",
+      url: "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+      kind: "docs",
+      backs:
+        "Generic functions and type arguments, generic interfaces and classes (statics cannot use the type parameter), constraints with extends, and constraining one type parameter by another with keyof.",
+    },
+    {
+      label: "TypeScript Handbook: More on Functions",
+      url: "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      kind: "docs",
+      backs:
+        "Inference of type arguments, specifying them explicitly, and the guidelines: push type parameters down, use fewer of them, and a type parameter should appear twice.",
+    },
+    {
+      label: "TypeScript Handbook: Indexed Access Types",
+      url: "https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html",
+      kind: "docs",
+      backs:
+        "T[K] looks up the type of a property, a union of keys gives a union of property types, and keyof can be used as the index.",
+    },
+    {
+      label: "TypeScript 2.3 release notes: generic parameter defaults",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html",
+      kind: "docs",
+      backs:
+        "Rules for type parameter defaults: required parameters may not follow optional ones, defaults must satisfy constraints, and defaults may refer to earlier parameters.",
+    },
+    {
+      label: "TypeScript 5.0 release notes: const type parameters",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html",
+      kind: "docs",
+      backs:
+        "The const modifier on a type parameter infers as if the caller wrote as const, applies only to literals written in the call, and works best with a readonly array constraint.",
+    },
+    {
+      label: "TypeScript 5.4 release notes: the NoInfer utility type",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html",
+      kind: "docs",
+      backs:
+        "NoInfer<T> blocks inference from the position it wraps, so a value is checked against T without widening it; the older workaround is a second type parameter.",
+    },
+  ],
 };
