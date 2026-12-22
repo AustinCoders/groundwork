@@ -1,4 +1,6 @@
 import type { NotesFile } from "./types";
+import { tsClasses } from "./typescript/ts-classes";
+import { tsEnumsLiterals } from "./typescript/ts-enums-literals";
 import { tsUnionIntersection } from "./typescript/ts-union-intersection";
 import { tsInterfacesAliases } from "./typescript/ts-interfaces-aliases";
 import { tsFunctions } from "./typescript/ts-functions";
@@ -22,28 +24,8 @@ export const typescriptNotes: NotesFile = {
     tsFunctions,
     tsInterfacesAliases,
     tsUnionIntersection,
-    {
-      id: "ts-enums-literals",
-      num: "B6",
-      title: "Enums & literal types",
-      short: "Enums & literals",
-      levels: ["beginner"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
-    {
-      id: "ts-classes",
-      num: "B7",
-      title: "Classes in TypeScript",
-      short: "Classes",
-      levels: ["beginner"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsEnumsLiterals,
+    tsClasses,
     {
       id: "ts-dom-json",
       num: "B8",

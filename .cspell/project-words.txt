@@ -1194,3 +1194,9 @@ tsfn
 tsiface
 tssetup
 tsunion
+Uncapitalize
+erasablesyntaxonly
+noimplicitoverride
+strictpropertyinitialization
+tsclass
+tsenum

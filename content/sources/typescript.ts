@@ -206,4 +206,85 @@ export const typescriptSources: TopicSources = {
         "Recommends preferring interfaces that extend each other over intersections of object types, because relationships between interfaces are cached by the checker.",
     },
   ],
+  "ts-enums-literals": [
+    {
+      label: "TypeScript Handbook: Enums",
+      url: "https://www.typescriptlang.org/docs/handbook/enums.html",
+      kind: "docs",
+      backs:
+        "Numeric and string enums, auto-incrementing members, reverse mappings for numeric members only, const enums and their pitfalls, and as const objects as an alternative.",
+    },
+    {
+      label: "TypeScript Handbook: Indexed Access Types",
+      url: "https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html",
+      kind: "docs",
+      backs:
+        "Indexed access with a property name, a union of names or keyof, and typeof combined with number to get the element type of an array.",
+    },
+    {
+      label: "TypeScript Handbook: Template Literal Types",
+      url: "https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html",
+      kind: "docs",
+      backs:
+        "Template literal types, unions in placeholders producing every combination, and the intrinsic Uppercase, Lowercase, Capitalize and Uncapitalize types.",
+    },
+    {
+      label: "TSConfig Reference: isolatedModules",
+      url: "https://www.typescriptlang.org/tsconfig/#isolatedModules",
+      kind: "docs",
+      backs:
+        "Why single-file transpilers cannot handle some constructs, including references to ambient const enum members, and how isolatedModules reports them.",
+    },
+    {
+      label: "TypeScript 5.8 release notes: erasableSyntaxOnly",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html",
+      kind: "docs",
+      backs:
+        "Introduces the erasableSyntaxOnly option, which reports enums, namespaces with runtime code, parameter properties and import aliases so files suit type stripping.",
+    },
+    {
+      label: "Node.js documentation: Modules: TypeScript",
+      url: "https://nodejs.org/api/typescript.html",
+      kind: "docs",
+      backs:
+        "Node's type stripping replaces type syntax with whitespace and rejects syntax that needs transformation, such as enums, unless type transformation is turned on.",
+    },
+  ],
+  "ts-classes": [
+    {
+      label: "TypeScript Handbook: Classes",
+      url: "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+      kind: "docs",
+      backs:
+        "Covers class fields, strictPropertyInitialization and the ! assertion, readonly, implements, extends, member visibility, static members, this types, parameter properties and abstract classes.",
+    },
+    {
+      label: "TSConfig reference: strictPropertyInitialization",
+      url: "https://www.typescriptlang.org/tsconfig/#strictPropertyInitialization",
+      kind: "docs",
+      backs:
+        "Defines the check that a class property declared but not set in the constructor is an error, and the ways to satisfy it.",
+    },
+    {
+      label: "TSConfig reference: noImplicitOverride",
+      url: "https://www.typescriptlang.org/tsconfig/#noImplicitOverride",
+      kind: "docs",
+      backs:
+        "Explains that with this option a subclass member replacing a base member must be marked with the override keyword, catching renamed base methods.",
+    },
+    {
+      label: "TSConfig reference: useDefineForClassFields",
+      url: "https://www.typescriptlang.org/tsconfig/#useDefineForClassFields",
+      kind: "docs",
+      backs:
+        "Describes the switch to standard class field semantics and that it defaults to true when the target is ES2022 or higher, including ESNext.",
+    },
+    {
+      label: "MDN: Private properties (# names)",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_properties",
+      kind: "docs",
+      backs:
+        "Documents JavaScript # private fields and methods, that accessing them outside the class is a syntax error, and the #x in obj brand check.",
+    },
+  ],
 };
