@@ -331,4 +331,48 @@ export const typescriptSources: TopicSources = {
         "States that response.json() reads the body to completion and returns a promise of the parsed result, rejecting with a SyntaxError if the body is not JSON.",
     },
   ],
+  "ts-narrowing": [
+    {
+      label: "TypeScript Handbook: Narrowing",
+      url: "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      kind: "docs",
+      backs:
+        "Covers typeof, truthiness, equality, in and instanceof narrowing, assignments, control flow analysis, type predicates, discriminated unions and never.",
+    },
+    {
+      label: "TypeScript 5.5 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html",
+      kind: "docs",
+      backs:
+        "Introduces inferred type predicates, the conditions under which they are inferred, and the rule that false must mean the value is not the narrowed type.",
+    },
+    {
+      label: "TypeScript 3.7 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html",
+      kind: "docs",
+      backs:
+        "Introduces assertion functions in both forms, asserts condition and asserts value is Type, and how they narrow the code after the call.",
+    },
+    {
+      label: "TypeScript 5.4 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html",
+      kind: "docs",
+      backs:
+        "Describes preserved narrowing in closures created after the last assignment to a let variable or parameter.",
+    },
+    {
+      label: "TypeScript 4.9 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+      kind: "docs",
+      backs:
+        "Introduces the satisfies operator, which checks an expression against a type while keeping the expression's own inferred type.",
+    },
+    {
+      label: "MDN: Array.isArray()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray",
+      kind: "docs",
+      backs:
+        "Explains that Array.isArray works across realms such as iframes, where instanceof Array fails because each realm has its own Array constructor.",
+    },
+  ],
 };

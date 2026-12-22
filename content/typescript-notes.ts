@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsNarrowing } from "./typescript/ts-narrowing";
 import { tsDomJson } from "./typescript/ts-dom-json";
 import { tsClasses } from "./typescript/ts-classes";
 import { tsEnumsLiterals } from "./typescript/ts-enums-literals";
@@ -40,17 +41,7 @@ export const typescriptNotes: NotesFile = {
       subtitle: "",
       body: "",
     },
-    {
-      id: "ts-narrowing",
-      num: "I2",
-      title: "Narrowing",
-      short: "Narrowing",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsNarrowing,
     {
       id: "ts-runtime-validation",
       num: "I3",

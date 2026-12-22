@@ -30,6 +30,7 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["ts-enums-literals", () => import("@/content/typescript/quiz/ts-enums-literals")],
   ["ts-classes", () => import("@/content/typescript/quiz/ts-classes")],
   ["ts-dom-json", () => import("@/content/typescript/quiz/ts-dom-json")],
+  ["ts-narrowing", () => import("@/content/typescript/quiz/ts-narrowing")],
 ]);
 
 export function topicPoolChapterIds(): string[] {

@@ -1202,3 +1202,6 @@ tsclass
 tsenum
 queryselector
 tsdom
+hmoe
+narrowings
+tsnarrow
