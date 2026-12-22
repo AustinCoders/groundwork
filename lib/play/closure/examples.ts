@@ -147,4 +147,30 @@ function caller() {
 caller();
 `,
   },
+  {
+    id: "fn-default-per-call",
+    title: "A default is a fresh value on every call",
+    source: `function addItem(item, list = []) {
+  list.push(item);
+  return list;
+}
+
+const first = addItem("a");
+const second = addItem("b");
+console.log(first.length, second.length, first === second);
+`,
+  },
+  {
+    id: "fn-recursion-stack",
+    title: "Each recursive call gets its own frame",
+    source: `function sumTo(n) {
+  if (n === 0) {
+    return 0;
+  }
+  return n + sumTo(n - 1);
+}
+
+console.log(sumTo(3));
+`,
+  },
 ];

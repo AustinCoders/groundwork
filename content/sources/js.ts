@@ -304,74 +304,89 @@ export const jsSources: TopicSources = {
   ],
   "strings-numbers-math": [
     {
+      label: "ECMAScript Language Specification: The Number Type",
+      url: "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-number-type",
+      kind: "spec",
+      backs:
+        "Defines Number as the IEEE 754-2019 binary64 values, with one NaN, +0 and -0, and +Infinity and -Infinity.",
+    },
+    {
+      label: "ECMAScript Language Specification: Number.prototype.toFixed",
+      url: "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-number.prototype.tofixed",
+      kind: "spec",
+      backs:
+        "toFixed returns a String and rounds the exact value of the double; on an exact tie the larger magnitude wins (it works on the absolute value).",
+    },
+    {
       label: "MDN: String",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String",
       kind: "docs",
       backs:
-        "Reference for the string instance methods used in the chapter, such as padStart, at, replaceAll and localeCompare.",
+        "Strings as UTF-16 code units, surrogate pairs and lone surrogates, code points versus grapheme clusters, and the instance methods used here.",
     },
     {
-      label: "MDN: Intl.Collator",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator",
+      label: "MDN: String.prototype.normalize()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/normalize",
       kind: "docs",
-      backs: "Documents language-sensitive string comparison, including the sensitivity option.",
+      backs: "Canonical and compatibility equivalence, and the NFC (default), NFD, NFKC and NFKD forms.",
     },
     {
       label: "MDN: Math.random()",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random",
       kind: "docs",
       backs:
-        "Gives the range of Math.random, the random-integer formulas, and the warning that it is not cryptographically secure.",
-    },
-    {
-      label: "MDN: Number.isSafeInteger()",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isSafeInteger",
-      kind: "docs",
-      backs: "Defines safe integers as those between -(2^53 - 1) and 2^53 - 1 that a double can represent exactly.",
+        "Math.random returns a value in [0, 1), the random-integer formulas, and the warning to use Crypto.getRandomValues for anything security-related.",
     },
     {
       label: "MDN: Intl.NumberFormat",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat",
       kind: "docs",
-      backs: "Reference for locale-aware number, currency, unit and compact formatting.",
+      backs:
+        "Locale-aware number formatting with currency, percent and compact notation options, the roundingMode option (including halfEven), and the format method.",
     },
   ],
   "operators-flow": [
     {
+      label: "ECMAScript Language Specification: IsLooselyEqual",
+      url: "https://tc39.es/ecma262/multipage/abstract-operations.html#sec-islooselyequal",
+      kind: "spec",
+      backs:
+        "The exact steps of ==: same type uses strict equality, null equals undefined, strings and booleans become numbers, objects go through ToPrimitive, otherwise false.",
+    },
+    {
+      label: "MDN: Equality (==)",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality",
+      kind: "docs",
+      backs:
+        "Describes the loose equality conversions, including that null and undefined are only loosely equal to each other, and how objects and booleans are converted.",
+    },
+    {
       label: "MDN: Operator precedence",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence",
       kind: "docs",
-      backs: "The full precedence and associativity table, including right-associative exponentiation.",
-    },
-    {
-      label: "MDN: Remainder (%)",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder",
-      kind: "docs",
-      backs: "States that the result of % takes the sign of the dividend, the left operand.",
+      backs:
+        "The full precedence and associativity table, right-associative ** and assignment, and that operands are evaluated left to right whatever the grouping.",
     },
     {
       label: "MDN: Nullish coalescing operator (??)",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
       kind: "docs",
-      backs: "Shows that ?? falls back only for null and undefined, unlike ||, which falls back for every falsy value.",
+      backs:
+        "?? falls back only for null and undefined, short-circuits, and cannot be combined with && or || without parentheses.",
     },
     {
-      label: "MDN: Optional chaining (?.)",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining",
+      label: "MDN: switch statement",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch",
       kind: "docs",
-      backs: "Documents that ?. short-circuits to undefined when the value before it is null or undefined.",
+      backs:
+        "switch compares with strict equality, runs from the matching case until break, can place default anywhere, and shares one block scope across cases.",
     },
     {
-      label: "MDN: for...of statement",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
+      label: "MDN: for...in statement",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in",
       kind: "docs",
-      backs: "Explains that for...of iterates values of an iterable while for...in iterates enumerable property keys.",
-    },
-    {
-      label: "MDN: Logical OR assignment (||=)",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_OR_assignment",
-      kind: "docs",
-      backs: "Documents that x ||= y assigns only when x is falsy and short-circuits otherwise.",
+      backs:
+        "for...in iterates enumerable string keys including inherited ones, in a defined order, and is not recommended for arrays where index order matters.",
     },
   ],
   "functions-basics": [
@@ -379,25 +394,36 @@ export const jsSources: TopicSources = {
       label: "MDN: Functions guide",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
       kind: "docs",
-      backs: "Covers declarations, expressions, function hoisting, scope and the arguments object.",
+      backs:
+        "Covers declarations and expressions, function hoisting, calling, recursion, the arguments object, and default and rest parameters.",
     },
     {
       label: "MDN: Arrow function expressions",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions",
       kind: "docs",
-      backs: "Lists what arrow functions lack: their own this, arguments and super, and use as constructors.",
-    },
-    {
-      label: "MDN: Rest parameters",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters",
-      kind: "docs",
-      backs: "Explains rest parameters and how they differ from the array-like arguments object.",
+      backs:
+        "Arrows have no own this, arguments or super, cannot be used as constructors, and need parentheses to return an object literal.",
     },
     {
       label: "MDN: Default parameters",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters",
       kind: "docs",
-      backs: "States that a default applies only when the argument is undefined and is evaluated at call time.",
+      backs:
+        "A default applies only when the argument is undefined, is evaluated at call time on each call, and can use earlier parameters.",
+    },
+    {
+      label: "MDN: The arguments object",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments",
+      kind: "docs",
+      backs:
+        "arguments is array-like but not an array, is not available in arrow functions, and only tracks parameters in sloppy functions with simple parameters.",
+    },
+    {
+      label: "MDN: Function: name",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function/name",
+      kind: "docs",
+      backs:
+        "How a function's name is set: declared names, and names inferred from the variable or property an anonymous function is first assigned to.",
     },
     {
       label: "ECMAScript Language Specification: Rules of Automatic Semicolon Insertion",

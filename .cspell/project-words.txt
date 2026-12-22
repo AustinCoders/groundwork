@@ -1156,3 +1156,9 @@ exctx
 pathspec
 NEWBASE
 comit
+DFFD
+precomposed
+strnum
+subnormals
+fnbasic
+uncallable
