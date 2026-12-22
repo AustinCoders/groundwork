@@ -1178,3 +1178,7 @@ loopable
 objdeep
 Subclassing
 subclassing
+Promisifying
+asyncpro
+giveup
+safelisted

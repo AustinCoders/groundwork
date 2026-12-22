@@ -21,6 +21,7 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["guided-project-todo", () => import("@/content/js/quiz/guided-project-todo")],
   ["objects-deep", () => import("@/content/js/quiz/objects-deep")],
   ["prototypes-oop", () => import("@/content/js/quiz/prototypes-oop")],
+  ["async-properly", () => import("@/content/js/quiz/async-properly")],
 ]);
 
 export function topicPoolChapterIds(): string[] {

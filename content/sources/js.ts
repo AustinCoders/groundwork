@@ -867,41 +867,46 @@ export const jsSources: TopicSources = {
   ],
   "async-properly": [
     {
-      label: "MDN: Promise, Promise concurrency",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise#promise_concurrency",
-      kind: "docs",
-      backs: "Summarises the four combinators: all, allSettled, any and race, and how each settles.",
-    },
-    {
-      label: "MDN: Promise.all()",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
-      kind: "docs",
-      backs:
-        "States that Promise.all rejects on the first rejection without waiting for or stopping the other promises.",
-    },
-    {
       label: "MDN: AbortController",
       url: "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
       kind: "docs",
-      backs: "Documents aborting a fetch through a controller's signal, which rejects the fetch with an AbortError.",
+      backs:
+        "A controller's abort() aborts its signal, and APIs such as fetch that were given the signal stop and reject with the signal's reason.",
     },
     {
-      label: "MDN: AbortSignal.any()",
-      url: "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/any_static",
+      label: "MDN: AbortSignal",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal",
       kind: "docs",
-      backs: "Documents combining several signals into one that aborts when any of them does.",
+      backs:
+        "Documents aborted, reason, throwIfAborted(), the abort event, and the static timeout() and any() methods for self-aborting and combined signals.",
     },
     {
-      label: "MDN: Promise.withResolvers()",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/withResolvers",
+      label: "MDN: Promise concurrency",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise#promise_concurrency",
       kind: "docs",
-      backs: "Documents getting a promise together with its resolve and reject functions in one call.",
+      backs:
+        "Compares Promise.all, allSettled, any and race, including that any rejects with an AggregateError when every input rejects.",
     },
     {
-      label: "Node.js docs: process event 'unhandledRejection'",
-      url: "https://nodejs.org/api/process.html#event-unhandledrejection",
+      label: "MDN: for await...of",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of",
       kind: "docs",
-      backs: "Documents the event emitted when a promise rejects with no handler attached.",
+      backs:
+        "Loops over async iterables and sync iterables of promises, and exiting the loop early calls the iterator's return() so a generator's finally runs.",
+    },
+    {
+      label: "MDN: Error cause",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause",
+      kind: "docs",
+      backs:
+        "The cause option of the Error constructor records the underlying error, so a wrapping error can add context without losing the original.",
+    },
+    {
+      label: "Node.js docs: util.promisify",
+      url: "https://nodejs.org/api/util.html#utilpromisifyoriginal",
+      kind: "docs",
+      backs:
+        "Turns an error-first callback function into one that returns a promise, and supports a custom promisified version through util.promisify.custom.",
     },
   ],
   "modules-tooling": [
