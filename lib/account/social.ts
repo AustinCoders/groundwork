@@ -23,6 +23,7 @@ const MESSAGES: Record<string, string> = {
   second_step: "Finish two-step sign-in first.",
   unconfirmed: "Confirm your email address first. The link is in your inbox.",
   not_member: "Join connections on the People page first.",
+  no_username: "Pick a username on your account page first, so people know who is asking.",
 };
 
 function problem(error: { code?: string; message?: string }): { error: string; code?: string } {
@@ -76,6 +77,8 @@ export const NOTE_KINDS = [
   "class_recording",
   "class_soon",
   "plan_set",
+  "qa_answer",
+  "qa_accepted",
 ] as const;
 
 export type NoteKind = (typeof NOTE_KINDS)[number];
@@ -120,7 +123,10 @@ export function readNotes(value: unknown): NoteList {
       const kind = NOTE_KINDS.find((k) => k === n.kind);
       const at = when(n.at);
       if (!kind || !at || typeof n.id !== "number") return null;
-      const ref = typeof n.ref === "string" && UUID.test(n.ref) ? n.ref : null;
+      const ref =
+        typeof n.ref === "string" && (UUID.test(n.ref) || (kind.startsWith("qa_") && /^\d{1,15}$/.test(n.ref)))
+          ? n.ref
+          : null;
       return { id: n.id, kind, ref, at, read: n.read === true, open: n.open === true, actor: readActor(n.actor) };
     })
     .filter((n): n is Note => n !== null)
@@ -154,6 +160,8 @@ const NOTE_TEXT: Record<NoteKind, string> = {
   class_recording: "added a class recording",
   class_soon: "is starting a live class soon",
   plan_set: "set this week's chapter plan",
+  qa_answer: "answered your question",
+  qa_accepted: "accepted your answer",
 };
 
 export function noteText(note: Note): string {
@@ -162,6 +170,7 @@ export function noteText(note: Note): string {
 
 export function noteHref(note: Note): string {
   if (note.kind === "message" && note.ref) return `/messages?c=${note.ref}`;
+  if (note.kind.startsWith("qa_") && note.ref && /^\d{1,15}$/.test(note.ref)) return `/questions/${note.ref}`;
   if (note.kind.startsWith("mock_") && note.ref) return `/mock/peer/${note.ref}`;
   if (
     note.kind.startsWith("group_") ||

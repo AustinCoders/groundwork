@@ -21,7 +21,9 @@ import {
 } from "@/lib/account/network";
 import { isAvatarArt } from "@/lib/account/profileExtras";
 import { useAccount } from "@/lib/account/session";
+import { loadQaUser, type QaUserSummary } from "@/lib/account/qa";
 import { askBuddy, loadMemberProfile, type MemberProfile } from "@/lib/account/social";
+import { questionHref } from "@/lib/qa/model";
 import { useClientValue } from "@/lib/hooks";
 import { ROLE_TITLE } from "@/lib/profile/roles";
 import type { RoleId } from "@/lib/profile/roleTracks";
@@ -130,6 +132,18 @@ function Profile({ username }: { username: string }) {
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const [confirm, setConfirm] = useState<"remove" | "block" | "cancel" | null>(null);
   const [reporting, setReporting] = useState(false);
+  const [qa, setQa] = useState<QaUserSummary | null>(null);
+
+  useEffect(() => {
+    if (!signedIn) return;
+    let live = true;
+    void loadQaUser(username).then((r) => {
+      if (live && r.ok) setQa(r.value);
+    });
+    return () => {
+      live = false;
+    };
+  }, [signedIn, username]);
 
   const apply = useCallback((result: Awaited<ReturnType<typeof loadMemberProfile>>) => {
     if (!result.ok) {
@@ -457,6 +471,40 @@ function Profile({ username }: { username: string }) {
                 <ul className={styles.tiles}>
                   {view.mutual.map((c) => (
                     <PersonTile key={c.username} face={c} />
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
+
+          {qa && (qa.rep > 0 || qa.answers > 0 || qa.questions > 0) && (
+            <section className={people.card} aria-labelledby="profile-qa">
+              <h2 id="profile-qa" className={people.title}>
+                Q&amp;A
+              </h2>
+              <dl className={styles.stats}>
+                <div className={styles.stat}>
+                  <dt>Reputation</dt>
+                  <dd>{qa.rep.toLocaleString("en-IN")}</dd>
+                </div>
+                <div className={styles.stat}>
+                  <dt>Answers</dt>
+                  <dd>{qa.answers}</dd>
+                </div>
+                <div className={styles.stat}>
+                  <dt>Accepted</dt>
+                  <dd>{qa.accepted}</dd>
+                </div>
+              </dl>
+              {qa.top.length > 0 && (
+                <ul className={styles.groups}>
+                  {qa.top.map((t) => (
+                    <li key={t.id}>
+                      <Link href={questionHref(t.id, t.title)} prefetch={false}>
+                        {t.accepted ? "✓ " : ""}
+                        {t.title} <span className={styles.count}>{t.score}</span>
+                      </Link>
+                    </li>
                   ))}
                 </ul>
               )}

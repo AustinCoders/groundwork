@@ -183,11 +183,13 @@ export function SiteFooter() {
             {link("/mock", "Mock interview")}
             {link("/resume", "Resume lab")}
             {link("/whiteboard", "Whiteboard")}
+            {link("/questions", "Q&A")}
           </nav>
           <nav aria-label="You and the site" className={styles.footNav}>
             <p className={styles.footHead}>You and the site</p>
             {link("/progress", "Progress")}
             {link("/review", "Review")}
+            {link("/people", "People")}
             {link("/about", "About")}
             {link("/changelog", "Changelog")}
             {link("/contact", "Contact")}

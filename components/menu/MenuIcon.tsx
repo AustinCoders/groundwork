@@ -25,6 +25,9 @@ const PATHS = {
   tour: "M12 21a9 9 0 100-18 9 9 0 000 18zM15.5 8.5l-2 5-5 2 2-5z",
   print: "M7 9V3h10v6M7 17H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v7H7z",
   resume: "M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 15h7M9 18h4",
+  qa: "M4 5h16v11H10l-4 3.5V16H4zM10 9a2 2 0 113 1.7c-.6.4-1 .8-1 1.5M12 14h.01",
+  people:
+    "M9 11a3 3 0 100-6 3 3 0 000 6zM3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5M16.5 11a2.5 2.5 0 100-5M15.5 14c2.4 0 4.3 1.8 4.9 5",
 } as const;
 
 export type MenuIconName = keyof typeof PATHS;

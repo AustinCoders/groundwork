@@ -23,6 +23,8 @@ export const QUICK_ACTIONS: QuickAction[] = [
   { href: "/company-questions", label: "Company questions", icon: "companies", mark: "▦" },
   { href: "/resume", label: "Resume lab", icon: "resume", mark: "✦" },
   { href: "/whiteboard", label: "Whiteboard", icon: "whiteboard", mark: "▱" },
+  { href: "/questions", label: "Q&A", icon: "qa", mark: "?" },
+  { href: "/people", label: "People", icon: "people", mark: "⚇" },
   { href: "/roadmap", label: "Roadmaps", icon: "roadmap", mark: "⌖" },
   { href: "/review", label: "Review", icon: "review", mark: "↻" },
   { href: "/progress", label: "Progress", icon: "progress", mark: "▤" },
