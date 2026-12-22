@@ -338,6 +338,8 @@
 }
 
 .bubble {
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
   padding: 9px 14px;
   font-size: 0.95rem;
@@ -359,6 +361,232 @@
 
 .msgRow[data-mine] .bubble a {
   color: inherit;
+}
+
+.bubble[data-photo] {
+  padding: 4px;
+}
+
+.bubble[data-photo] .textBlock {
+  padding: 4px 10px 6px;
+}
+
+.textBlock {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.textBlock + .textBlock,
+.codeBlock + .textBlock,
+.textBlock + .codeBlock,
+.codeBlock + .codeBlock {
+  margin-top: 8px;
+}
+
+.inlineCode {
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+}
+
+.mention {
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 4px;
+  box-shadow: inset 0 -2px 0 currentColor;
+}
+
+.mention[data-me] {
+  padding: 0 3px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: none;
+}
+
+.mention:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.codeBlock {
+  width: min(100%, 520px);
+  margin: 2px 0;
+  overflow: hidden;
+  color: var(--code-fg);
+  white-space: normal;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.codeHead {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 4px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--code-fg);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--line);
+}
+
+.codeCopy {
+  padding: 3px 8px;
+  font: inherit;
+  color: var(--code-fg);
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.codeCopy:hover {
+  background: var(--paper);
+}
+
+.codeCopy:focus-visible,
+.codePre:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.codePre {
+  max-height: 360px;
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--code-fg);
+  white-space: pre;
+  tab-size: 2;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.codePre::before,
+.codePre::after {
+  display: none;
+}
+
+.codePre code {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+
+.tokKeyword {
+  font-weight: 700;
+  color: var(--ide-keyword);
+}
+
+.tokString {
+  color: var(--ide-string);
+}
+
+.tokNumber {
+  color: var(--ide-number);
+}
+
+.tokFn {
+  color: var(--primary);
+}
+
+.tokComment {
+  font-style: italic;
+  color: var(--ide-comment);
+}
+
+.quote {
+  display: grid;
+  width: 100%;
+  margin: 0 0 6px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  background: var(--paper);
+  border: 0;
+  border-left: 3px solid var(--primary);
+  border-radius: 8px;
+}
+
+.bubble[data-photo] .quote {
+  margin: 0 0 4px;
+}
+
+.quote:hover {
+  background: var(--sheet);
+}
+
+.quote:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.quoteWho {
+  font-weight: 700;
+}
+
+.quoteText {
+  overflow: hidden;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.photo {
+  display: block;
+  line-height: 0;
+}
+
+.photo img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 320px);
+  height: auto;
+  max-height: 340px;
+  border-radius: 14px;
+}
+
+.photo:focus-visible {
+  outline: 2.5px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 14px;
+}
+
+.photoWait {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: 160px;
+  background: var(--paper);
+  border-radius: 14px;
+}
+
+.item[data-flash] .bubble {
+  box-shadow: 0 0 0 3px var(--primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .item .bubble {
+    transition: box-shadow 0.3s ease;
+  }
 }
 
 .deleted,
@@ -422,8 +650,12 @@
 }
 
 .msgAction:hover {
-  color: var(--danger);
+  color: var(--ink);
   text-decoration: underline;
+}
+
+.msgAction[data-danger]:hover {
+  color: var(--danger);
 }
 
 .msgAction:focus-visible {
@@ -436,12 +668,123 @@
   }
 }
 
+.composeArea {
+  position: relative;
+  border-top: 1.5px solid var(--line);
+}
+
 .composer {
   display: flex;
   gap: 10px;
   align-items: flex-end;
   padding: 12px 16px;
-  border-top: 1.5px solid var(--line);
+}
+
+.tools {
+  display: flex;
+  gap: 4px;
+  padding-bottom: 6px;
+}
+
+.tool {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 6px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+}
+
+.tool:hover {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+.tool:focus-visible {
+  outline: 2.5px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.tool:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.replyBar,
+.pendingImage {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 16px 0;
+  padding: 8px 10px 8px 12px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+}
+
+.replyBarText {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
+}
+
+.pendingImage span {
+  flex: 1;
+}
+
+.pendingImage img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.mentionList {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 16px;
+  z-index: 5;
+  width: min(320px, calc(100% - 32px));
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--sheet);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+}
+
+.mentionOption {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.mentionOption span {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.mentionOption[aria-selected="true"],
+.mentionOption:hover {
+  background: var(--paper);
+  box-shadow: inset 3px 0 0 var(--primary);
 }
 
 .draft {

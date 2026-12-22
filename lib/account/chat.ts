@@ -7,6 +7,9 @@ const NAME = /^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 export const MESSAGE_MAX = 2000;
+export const CHAT_IMAGE_BUCKET = "chat-images";
+const IMAGE_NAME = /^[a-z0-9]{16}\.(webp|jpg|png)$/;
+const IMAGE_SECONDS = 60 * 60;
 
 const text = (value: unknown, max: number): string =>
   typeof value === "string" ? value.replace(/\u0000/g, "").slice(0, max) : "";
@@ -98,7 +101,16 @@ export function readChatList(value: unknown): ChatSummary[] {
     .slice(0, 200);
 }
 
-export type MessageKind = "text" | "board";
+export type MessageKind = "text" | "board" | "image";
+
+export interface ReplyPreview {
+  id: number;
+  kind: MessageKind;
+  body: string;
+  deleted: boolean;
+  mine: boolean;
+  who: string;
+}
 
 export interface ChatMessage {
   id: number;
@@ -109,6 +121,7 @@ export interface ChatMessage {
   mine: boolean;
   deleted: boolean;
   who: ChatFace | null;
+  reply: ReplyPreview | null;
 }
 
 export interface ChatInfo {
@@ -118,6 +131,7 @@ export interface ChatInfo {
   group: { id: string; name: string; count: number } | null;
   read: number;
   otherRead: number;
+  muted: boolean;
 }
 
 export interface ChatPage {
@@ -125,22 +139,49 @@ export interface ChatPage {
   items: ChatMessage[];
 }
 
-export function readMessage(value: unknown): ChatMessage | null {
+function readKind(value: unknown): MessageKind | null {
+  return value === "text" || value === "board" || value === "image" ? value : null;
+}
+
+function readRef(kind: MessageKind, value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  if (kind === "board") return UUID.test(value) ? value : null;
+  if (kind === "image") return IMAGE_NAME.test(value) ? value : null;
+  return null;
+}
+
+export function readReply(value: unknown): ReplyPreview | null {
   if (!isPlainObject(value) || typeof value.id !== "number" || !Number.isSafeInteger(value.id)) return null;
-  const at = when(value.at);
-  const kind = value.kind === "board" ? "board" : value.kind === "text" ? "text" : null;
-  if (!at || !kind) return null;
-  const ref = typeof value.ref === "string" && UUID.test(value.ref) ? value.ref : null;
-  if (kind === "board" && !ref && value.deleted !== true) return null;
+  const kind = readKind(value.kind);
+  if (!kind) return null;
   return {
     id: value.id,
     kind,
-    body: text(value.body, MESSAGE_MAX),
+    body: text(value.body, 160),
+    deleted: value.deleted === true,
+    mine: value.mine === true,
+    who: line(value.who, 60) || "Someone",
+  };
+}
+
+export function readMessage(value: unknown): ChatMessage | null {
+  if (!isPlainObject(value) || typeof value.id !== "number" || !Number.isSafeInteger(value.id)) return null;
+  const at = when(value.at);
+  const kind = readKind(value.kind);
+  if (!at || !kind) return null;
+  const deleted = value.deleted === true;
+  const ref = deleted ? null : readRef(kind, value.ref);
+  if (kind !== "text" && !ref && !deleted) return null;
+  return {
+    id: value.id,
+    kind,
+    body: deleted ? "" : text(value.body, MESSAGE_MAX),
     ref,
     at,
     mine: value.mine === true,
-    deleted: value.deleted === true,
+    deleted,
     who: readChatFace(value.who),
+    reply: deleted ? null : readReply(value.reply),
   };
 }
 
@@ -159,6 +200,7 @@ export function readChatPage(value: unknown): ChatPage | null {
     group,
     read: count(c.read, Number.MAX_SAFE_INTEGER),
     otherRead: count(c.other_read, Number.MAX_SAFE_INTEGER),
+    muted: c.muted === true,
   };
   const items = (Array.isArray(value.items) ? value.items : [])
     .map(readMessage)
@@ -193,11 +235,83 @@ export const openGroupChat = (groupId: string) =>
 export const loadMessages = (chatId: string, before: number | null) =>
   call("chat_messages", { chat_id: chatId, before }, (d) => ({ status: status(d), page: readChatPage(d) }));
 export const markChatRead = (chatId: string, upto: number) => call("chat_read", { chat_id: chatId, upto }, status);
-export const sendMessage = (chatId: string, body: string) =>
-  call("chat_send", { chat_id: chatId, body }, (d) => ({
+const sent = (d: unknown) => ({
+  status: status(d),
+  id: isPlainObject(d) && typeof d.id === "number" ? d.id : null,
+});
+
+export const sendMessage = (chatId: string, body: string, replyTo: number | null = null) =>
+  call("chat_send", replyTo === null ? { chat_id: chatId, body } : { chat_id: chatId, body, reply_to: replyTo }, sent);
+export const sendImage = (chatId: string, name: string, caption: string, replyTo: number | null = null) =>
+  call("chat_send_image", { chat_id: chatId, name, caption, reply_to: replyTo }, sent);
+export const muteChat = (chatId: string, muted: boolean) =>
+  call("chat_mute", { chat_id: chatId, muted }, (d) => ({
     status: status(d),
-    id: isPlainObject(d) && typeof d.id === "number" ? d.id : null,
+    muted: isPlainObject(d) && d.muted === true,
   }));
+
+export function imageName(type: string, random: Uint8Array): string {
+  const letters = "abcdefghijklmnopqrstuvwxyz0123456789";
+  const stem = Array.from(random.slice(0, 16), (b) => letters[b % letters.length]).join("");
+  const ext = type === "image/webp" ? "webp" : type === "image/png" ? "png" : "jpg";
+  return `${stem.padEnd(16, "a")}.${ext}`;
+}
+
+export function isImageName(value: string): boolean {
+  return IMAGE_NAME.test(value);
+}
+
+export async function uploadChatImage(
+  chatId: string,
+  image: Blob
+): Promise<{ ok: true; name: string } | { ok: false; error: string }> {
+  if (!UUID.test(chatId)) return { ok: false, error: "Open a conversation first." };
+  if (image.size > 1024 * 1024) return { ok: false, error: "That picture is still too large. Try a smaller one." };
+  const db = await connectAccount();
+  if (!db) return { ok: false, error: "Accounts are not available right now." };
+  const name = imageName(image.type, crypto.getRandomValues(new Uint8Array(16)));
+  const { error } = await db.storage.from(CHAT_IMAGE_BUCKET).upload(`${chatId}/${name}`, image, {
+    contentType: image.type || "image/jpeg",
+    cacheControl: "3600",
+    upsert: false,
+  });
+  if (error)
+    return { ok: false, error: "Could not upload the picture. You may be sending a lot of pictures; try again later." };
+  return { ok: true, name };
+}
+
+export async function removeChatImage(chatId: string, name: string): Promise<void> {
+  if (!UUID.test(chatId) || !IMAGE_NAME.test(name)) return;
+  const db = await connectAccount();
+  if (!db) return;
+  await db.storage.from(CHAT_IMAGE_BUCKET).remove([`${chatId}/${name}`]);
+  imageLinks.delete(`${chatId}/${name}`);
+}
+
+const imageLinks = new Map<string, { url: string; until: number }>();
+
+export async function chatImageLinks(chatId: string, names: string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  if (!UUID.test(chatId)) return out;
+  const now = Date.now();
+  const missing: string[] = [];
+  for (const name of new Set(names)) {
+    if (!IMAGE_NAME.test(name)) continue;
+    const cached = imageLinks.get(`${chatId}/${name}`);
+    if (cached && cached.until > now) out.set(name, cached.url);
+    else missing.push(`${chatId}/${name}`);
+  }
+  if (missing.length === 0) return out;
+  const db = await connectAccount();
+  if (!db) return out;
+  const { data } = await db.storage.from(CHAT_IMAGE_BUCKET).createSignedUrls(missing, IMAGE_SECONDS);
+  for (const item of data ?? []) {
+    if (!item.path || !item.signedUrl || item.error) continue;
+    imageLinks.set(item.path, { url: item.signedUrl, until: now + (IMAGE_SECONDS - 300) * 1000 });
+    out.set(item.path.slice(chatId.length + 1), item.signedUrl);
+  }
+  return out;
+}
 export const deleteMessage = (id: number) => call("chat_delete", { message_id: id }, status);
 export const reportMessage = (id: number, reason: string, note: string) =>
   call("chat_report", { message_id: id, reason, note }, status);

@@ -1,23 +1,25 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { AvatarArt } from "@/components/account/AvatarArt";
 import { SignInGate } from "@/components/account/SignInGate";
 import { ConfirmDialog, ReportDialog } from "@/components/Modal";
 import { avatarStyle } from "@/lib/account/avatar";
 import {
+  chatImageLinks,
   deleteMessage,
   loadChats,
   loadMessages,
   markChatRead,
-  MESSAGE_MAX,
   mergeMessages,
+  muteChat,
   openDirectChat,
   openGroupChat,
+  removeChatImage,
   reportMessage,
   sameDay,
-  sendMessage,
   watchMessages,
   type ChatFace,
   type ChatInfo,
@@ -26,15 +28,18 @@ import {
 } from "@/lib/account/chat";
 import { socialChanged, useSocialRefresh } from "@/lib/account/live";
 import { loadOverview, type NetworkFace } from "@/lib/account/network";
+import { loadGroups } from "@/lib/account/social";
 import { isAvatarArt } from "@/lib/account/profileExtras";
 import { useAccount } from "@/lib/account/session";
 import { useClientValue } from "@/lib/hooks";
 import people from "@/app/people/people.module.css";
+import type { MentionCandidate } from "@/lib/chatText";
+import { Composer } from "./Composer";
+import { MessageBody, ReplyQuote } from "./MessageBody";
 import styles from "./messages.module.css";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const NAME = /^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])$/;
-const LINK = /\bhttps?:\/\/[^\s<>"]{2,300}/g;
 
 const REASONS = [
   { id: "spam", label: "Spam or advertising" },
@@ -42,14 +47,6 @@ const REASONS = [
   { id: "inappropriate", label: "Rude or inappropriate" },
   { id: "other", label: "Something else" },
 ] as const;
-
-const SEND_PROBLEM: Record<string, string> = {
-  slow: "You are sending quickly. Wait a minute and try again.",
-  limit: "That is a lot of messages for one day. Try again tomorrow.",
-  empty: "Write something first.",
-  too_long: `Keep it under ${MESSAGE_MAX} characters.`,
-  not_found: "You can't message here any more. You may no longer be connected or in the group.",
-};
 
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -95,24 +92,6 @@ function dayLabel(iso: string, now: number): string {
   if (now && sameDay(iso, new Date(now).toISOString())) return "Today";
   if (now && sameDay(iso, new Date(now - 86_400_000).toISOString())) return "Yesterday";
   return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
-}
-
-function withLinks(body: string): ReactNode[] {
-  const out: ReactNode[] = [];
-  let last = 0;
-  for (const match of body.matchAll(LINK)) {
-    const start = match.index ?? 0;
-    if (start > last) out.push(body.slice(last, start));
-    const url = match[0].replace(/[.,!?)]+$/, "");
-    out.push(
-      <a key={start} href={url} target="_blank" rel="nofollow noopener noreferrer ugc">
-        {url}
-      </a>
-    );
-    last = start + url.length;
-  }
-  if (last < body.length) out.push(body.slice(last));
-  return out;
 }
 
 function chatTitle(c: ChatSummary): string {
@@ -321,6 +300,7 @@ function Messages() {
               key={active}
               chatId={active}
               now={now}
+              me={account.profile?.username ?? null}
               onBack={() => {
                 setActive(null);
                 writeChat(null);
@@ -429,11 +409,13 @@ function PickPerson({ onPick, onClose }: { onPick: (name: string) => void; onClo
 function Conversation({
   chatId,
   now,
+  me,
   onBack,
   onActivity,
 }: {
   chatId: string;
   now: number;
+  me: string | null;
   onBack: () => void;
   onActivity: () => void;
 }) {
@@ -442,8 +424,11 @@ function Conversation({
   const [state, setState] = useState<"loading" | "ok" | "gone">("loading");
   const [more, setMore] = useState(false);
   const [loadingOlder, setLoadingOlder] = useState(false);
-  const [draft, setDraft] = useState("");
-  const [sending, setSending] = useState(false);
+  const [replyTo, setReplyTo] = useState<ChatMessage | null>(null);
+  const [links, setLinks] = useState<Map<string, string>>(() => new Map());
+  const [members, setMembers] = useState<MentionCandidate[]>([]);
+  const [flash, setFlash] = useState<number | null>(null);
+  const [muting, setMuting] = useState(false);
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<ChatMessage | null>(null);
   const [reporting, setReporting] = useState<ChatMessage | null>(null);
@@ -530,25 +515,76 @@ function Conversation({
     });
   }
 
-  async function send() {
-    const body = draft.trim();
-    if (!body || sending) return;
-    setSending(true);
-    setNote(null);
-    const result = await sendMessage(chatId, body);
-    setSending(false);
-    if (!result.ok) {
-      setNote({ ok: false, text: result.error });
+  const groupId = info?.kind === "group" ? (info.group?.id ?? null) : null;
+
+  useEffect(() => {
+    if (!groupId) return;
+    let live = true;
+    void loadGroups().then((result) => {
+      if (!live || !result.ok) return;
+      const group = result.value.find((g) => g.id === groupId);
+      setMembers((group?.members ?? []).map((m) => ({ username: m.username, name: m.name })));
+    });
+    return () => {
+      live = false;
+    };
+  }, [groupId]);
+
+  const imageRefs = useMemo(
+    () => items.filter((m) => m.kind === "image" && m.ref && !m.deleted).map((m) => m.ref as string),
+    [items]
+  );
+
+  useEffect(() => {
+    const missing = imageRefs.filter((ref) => !links.has(ref));
+    if (missing.length === 0) return;
+    let live = true;
+    void chatImageLinks(chatId, missing).then((found) => {
+      if (!live || found.size === 0) return;
+      setLinks((cur) => {
+        const next = new Map(cur);
+        for (const [ref, url] of found) next.set(ref, url);
+        return next;
+      });
+    });
+    return () => {
+      live = false;
+    };
+  }, [chatId, imageRefs, links]);
+
+  function jumpTo(id: number) {
+    const el = document.getElementById(`message-${id}`);
+    if (!el) {
+      setNote({ ok: false, text: "That message is further up. Load older messages to see it." });
       return;
     }
-    if (result.value.status !== "sent") {
-      setNote({ ok: false, text: SEND_PROBLEM[result.value.status] ?? "That did not send. Try again." });
-      return;
-    }
-    setDraft("");
-    stick.current = true;
+    stick.current = false;
+    el.scrollIntoView({ block: "center", behavior: "smooth" });
+    setFlash(id);
+    window.setTimeout(() => setFlash((cur) => (cur === id ? null : cur)), 1600);
+  }
+
+  async function toggleMute() {
+    if (!info || muting) return;
+    setMuting(true);
+    const result = await muteChat(chatId, !info.muted);
+    setMuting(false);
+    if (result.ok && result.value.status === "ok") {
+      setInfo({ ...info, muted: result.value.muted });
+      setNote({
+        ok: true,
+        text: result.value.muted
+          ? "Muted. You won't get alerts for this chat, except when someone mentions or replies to you."
+          : "Alerts are on again for this chat.",
+      });
+    } else setNote({ ok: false, text: result.ok ? "That did not change. Try again." : result.error });
+  }
+
+  async function removeMessage(m: ChatMessage) {
+    if (m.kind === "image" && m.ref) await removeChatImage(chatId, m.ref);
+    await deleteMessage(m.id);
+    if (replyTo?.id === m.id) setReplyTo(null);
     await latest();
-    onActivity();
   }
 
   if (state === "loading") {
@@ -596,6 +632,16 @@ function Conversation({
           </span>
         </div>
         <div className={styles.chatActions}>
+          <button
+            type="button"
+            className={people.btnQuiet}
+            aria-pressed={info.muted}
+            disabled={muting}
+            onClick={() => void toggleMute()}
+            title={info.muted ? "Turn alerts back on" : "Mute alerts for this chat"}
+          >
+            <span aria-hidden="true">{info.muted ? "🔕" : "🔔"}</span> {info.muted ? "Muted" : "Mute"}
+          </button>
           {info.kind === "direct" && info.other && (
             <Link href={`/mock/peer?with=${info.other.username}`} className={people.btn} prefetch={false}>
               <span aria-hidden="true">🎙</span> Mock
@@ -633,7 +679,7 @@ function Conversation({
             const sameSender = prev && !newDay && prev.mine === m.mine && prev.who?.username === m.who?.username;
             const seen = info.kind === "direct" && lastMine?.id === m.id && info.otherRead >= m.id;
             return (
-              <li key={m.id} className={styles.item}>
+              <li key={m.id} id={`message-${m.id}`} className={styles.item} data-flash={flash === m.id || undefined}>
                 {newDay && <p className={styles.day}>{dayLabel(m.at, now)}</p>}
                 <div className={styles.msgRow} data-mine={m.mine || undefined} data-cont={sameSender || undefined}>
                   {!m.mine && info.kind === "group" && !sameSender && m.who && (
@@ -648,7 +694,20 @@ function Conversation({
                     {m.deleted ? (
                       <p className={`${styles.bubble} ${styles.deleted}`}>Message deleted</p>
                     ) : (
-                      <p className={styles.bubble}>{withLinks(m.body)}</p>
+                      <div className={styles.bubble} data-photo={m.kind === "image" || undefined}>
+                        {m.reply && <ReplyQuote reply={m.reply} onJump={jumpTo} />}
+                        {m.kind === "image" && m.ref && (
+                          <MessagePhoto
+                            url={links.get(m.ref) ?? null}
+                            who={m.mine ? "you" : (m.who?.name ?? "someone")}
+                            onLoad={() => {
+                              const el = scroller.current;
+                              if (el && stick.current) el.scrollTop = el.scrollHeight;
+                            }}
+                          />
+                        )}
+                        {m.body && <MessageBody body={m.body} me={me} />}
+                      </div>
                     )}
                     <span className={styles.meta}>
                       <time dateTime={m.at}>
@@ -656,9 +715,15 @@ function Conversation({
                       </time>
                       {seen && <span> · Seen</span>}
                       {!m.deleted && (
+                        <button type="button" className={styles.msgAction} onClick={() => setReplyTo(m)}>
+                          Reply
+                        </button>
+                      )}
+                      {!m.deleted && (
                         <button
                           type="button"
                           className={styles.msgAction}
+                          data-danger
                           onClick={() => (m.mine ? setConfirmDelete(m) : setReporting(m))}
                         >
                           {m.mine ? "Delete" : "Report"}
@@ -673,43 +738,23 @@ function Conversation({
         </ol>
       </div>
 
-      <form
-        className={styles.composer}
-        onSubmit={(e) => {
-          e.preventDefault();
-          void send();
+      <Composer
+        chatId={chatId}
+        title={title}
+        me={me}
+        members={members}
+        replyTo={replyTo}
+        onCancelReply={() => setReplyTo(null)}
+        onSent={async () => {
+          stick.current = true;
+          await latest();
+          onActivity();
         }}
-      >
-        <label className={people.srOnly} htmlFor="chat-draft">
-          Message
-        </label>
-        <textarea
-          id="chat-draft"
-          className={styles.draft}
-          value={draft}
-          rows={1}
-          maxLength={MESSAGE_MAX}
-          placeholder={`Message ${title}`}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-              e.preventDefault();
-              void send();
-            }
-          }}
-        />
-        <button type="submit" className={people.btnPrimary} disabled={sending || !draft.trim()}>
-          {sending ? "Sending…" : "Send"}
-        </button>
-      </form>
+        onNote={setNote}
+      />
       {note && (
         <p className={note.ok ? people.ok : people.error} role={note.ok ? "status" : "alert"}>
           {note.text}
-        </p>
-      )}
-      {draft.length > MESSAGE_MAX - 200 && (
-        <p className={styles.counter}>
-          {draft.length} / {MESSAGE_MAX}
         </p>
       )}
 
@@ -722,7 +767,7 @@ function Conversation({
           onConfirm={() => {
             const m = confirmDelete;
             setConfirmDelete(null);
-            void deleteMessage(m.id).then(() => latest());
+            void removeMessage(m);
           }}
           onClose={() => setConfirmDelete(null)}
         />
@@ -747,5 +792,14 @@ function Conversation({
         />
       )}
     </div>
+  );
+}
+
+function MessagePhoto({ url, who, onLoad }: { url: string | null; who: string; onLoad: () => void }) {
+  if (!url) return <span className={styles.photoWait} aria-busy="true" aria-label="Loading picture" />;
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className={styles.photo}>
+      <Image src={url} alt={`Picture from ${who}`} width={640} height={480} unoptimized onLoad={onLoad} />
+    </a>
   );
 }

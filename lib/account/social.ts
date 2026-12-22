@@ -79,6 +79,9 @@ export const NOTE_KINDS = [
   "plan_set",
   "qa_answer",
   "qa_accepted",
+  "chat_group",
+  "chat_mention",
+  "chat_reply",
 ] as const;
 
 export type NoteKind = (typeof NOTE_KINDS)[number];
@@ -162,6 +165,9 @@ const NOTE_TEXT: Record<NoteKind, string> = {
   plan_set: "set this week's chapter plan",
   qa_answer: "answered your question",
   qa_accepted: "accepted your answer",
+  chat_group: "wrote in your study group chat",
+  chat_mention: "mentioned you in a chat",
+  chat_reply: "replied to your message",
 };
 
 export function noteText(note: Note): string {
@@ -169,7 +175,7 @@ export function noteText(note: Note): string {
 }
 
 export function noteHref(note: Note): string {
-  if (note.kind === "message" && note.ref) return `/messages?c=${note.ref}`;
+  if ((note.kind === "message" || note.kind.startsWith("chat_")) && note.ref) return `/messages?c=${note.ref}`;
   if (note.kind.startsWith("qa_") && note.ref && /^\d{1,15}$/.test(note.ref)) return `/questions/${note.ref}`;
   if (note.kind.startsWith("mock_") && note.ref) return `/mock/peer/${note.ref}`;
   if (
