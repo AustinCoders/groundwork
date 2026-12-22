@@ -104,4 +104,11 @@ Who the learner is, languages beyond JavaScript, one release or level by level, 
 - Release needs, before merging into `main`: migrations `20261222100000_chat_upgrade` and `20261222200000_certificates`, then deploy the edge function `chat-image-cleanup` (verify_jwt off, it checks `x-push-secret` like `site-check`). The cron job `chat-image-cleanup` runs at 03:41 UTC.
 - Both migrations were applied, with all earlier ones, to a local Postgres 16 with stub `auth`, `storage`, `vault`, `cron` and `net` schemas, and exercised: mentions, replies, mute, photo permissions, cleanup, and issuing and checking certificates.
 - When a certificate track gains chapters, update its `chapters` array in `public.cert_tracks` with a new migration; `tests/certificates.test.ts` fails only if a seeded chapter disappears.
-- Next: the AI helper, once the owner picks a provider, a key and a daily budget.
+- The AI helper is parked in the roadmap's bucket list (owner's call, 2026-12-22).
+
+## Written topics to the standard (started 2026-12-22)
+
+- Goal (owner): every written topic ahead of its best competitor before new topics are written. The analysis is the Docs report "Groundwork content analysis"; order: JavaScript, React, Git, DSA splits, System Design, Interview book.
+- Branch `feature/chapter-interactivity`: predict-the-output blocks, editable try blocks, live React previews (`data-run="react"`), self-checks for any topic (`lib/topicPool.ts`, pools in `content/<topic>/quiz/`), and the pilot chapter `this-keyword` reworked. Branch `feature/git-sandbox` (worktree `/home/claude/gw-git`): the Git command sandbox, by an agent.
+- Method: `docs/chapter-rework.md`. Agents write a chapter package to `/tmp/rework/<id>/`, `npx tsx scripts/check-rework.mts <folder>` checks it, `python3 scripts/merge-rework.py <topic> <ids...>` merges a batch from `/tmp/rework/`.
+- Next: merge JS batch 1 (B1 to B5), then batches of five through A12.

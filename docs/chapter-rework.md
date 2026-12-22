@@ -46,4 +46,4 @@ Each chapter is prepared in its own folder outside the repository, with:
 - `exercises.json`: new or replacement exercises (the `Exercise` shape), or `[]`.
 - `sources.json`: the chapter's full source list.
 
-Check a folder with `npx tsx scripts/check-rework.mts <folder>`. It prints every predict and try block's real output, so each stated answer can be compared, and lists any problem. A batch is merged into the repository by one script with an explicit list of chapters, then `npm run claims:sync`, `npm run check` and `npm run build`.
+Check a folder with `npx tsx scripts/check-rework.mts <folder>`. It prints every predict and try block's real output, so each stated answer can be compared, and lists any problem. A batch is merged into the repository by `python3 scripts/merge-rework.py <topic> <ids...>`, one script with an explicit list of chapters, then `npm run claims:sync`, `npm run check` and `npm run build`.
