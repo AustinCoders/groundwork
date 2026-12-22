@@ -26,7 +26,7 @@ export default function PrivacyPage() {
   return (
     <PageFrame title="Privacy" mark="§" accent="blue" skipLabel="Skip to the privacy notes" layout="reader">
       <TopicPage accent="blue">
-        <PrivacyHero entries={ENTRIES} updated="Last updated 22 November 2026" contact="help@austincoders.com" />
+        <PrivacyHero entries={ENTRIES} updated="Last updated 22 December 2026" contact="help@austincoders.com" />
 
         <PrivacySection no="01" id="account" label="Account" title="Your account, if you make one">
           <p>
@@ -42,6 +42,12 @@ export default function PrivacyPage() {
             When you sign in, sign up or ask for an email code, Cloudflare Turnstile checks that a person is asking and
             not a bot. Your browser loads its script from Cloudflare, which sees your IP address and some browser
             signals for that check. It sets no cookie for this site.
+          </p>
+          <p>
+            If you turn on the weekly review email, it goes out on Monday mornings through Resend, an email delivery
+            service. Resend receives your email address, your first name and that week&rsquo;s numbers: days you
+            studied, chapters read, flashcards due, and the next few interview rounds and group classes on your list.
+            Every email has a one-click link to stop it, and we keep only the date each one was sent, for 120 days.
           </p>
           <p>
             When you type an email on the sign-in or sign-up form, the site asks whether an account already uses it, so
@@ -64,9 +70,10 @@ export default function PrivacyPage() {
           <p>
             While you are signed in, the browser copies your learning data to your account so it follows you: chapter
             progress and review marks, quiz and check results, interview confidence marks, mock interview history,
-            boards, saved whiteboard parts, code drafts, and your interview plan (the date, daily goal, target companies
-            and how you rated your skills). Settings that belong to one device, such as the theme, font, text size and
-            narrator, stay in the browser. Database rules let each account read and change only its own rows.
+            boards, saved whiteboard parts, code drafts, your interview plan (the date, daily goal, target companies and
+            how you rated your skills), quiz scores, flashcards and their review schedule, and the job applications you
+            track. Settings that belong to one device, such as the theme, font, text size and narrator, stay in the
+            browser. Database rules let each account read and change only its own rows.
           </p>
           <p>
             A public profile is off unless you turn it on. When you do, your browser publishes a card to your account
