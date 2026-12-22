@@ -158,7 +158,7 @@ export function enhanceTryBlocks(container: HTMLElement) {
       edit.focus();
     });
 
-    const terminal = consoleRunner(out);
+    const terminal = consoleRunner(out, block.dataset.lang);
     const react = block.dataset.run === "react";
     const preview = el("div", "try__preview");
     preview.hidden = true;
@@ -219,13 +219,29 @@ function runReactPreview(code: string, preview: HTMLElement, out: HTMLElement, d
   }, done);
 }
 
-function consoleRunner(out: HTMLElement) {
+function consoleRunner(out: HTMLElement, lang?: string) {
   let running: { stop: () => void } | null = null;
   return {
-    run(code: string, done: () => void) {
+    run(source: string, done: () => void) {
       if (running) running.stop();
       out.hidden = false;
       out.innerHTML = "";
+      if (lang === "ts") {
+        import("@/lib/runner")
+          .then(({ transpileTS }) => transpileTS(source))
+          .then(
+            (code) => this.start(code, done),
+            (err: unknown) => {
+              out.appendChild(el("div", "err", `Compile error: ${err instanceof Error ? err.message : String(err)}`));
+              done();
+            }
+          );
+        return;
+      }
+      this.start(source, done);
+    },
+    start(code: string, done: () => void) {
+      if (running) running.stop();
       running = run({
         code,
         timeout: 3000,
@@ -280,7 +296,7 @@ export function enhancePredictBlocks(container: HTMLElement) {
     out.hidden = true;
     why.after(tools);
     tools.after(out);
-    const terminal = consoleRunner(out);
+    const terminal = consoleRunner(out, block.dataset.lang);
 
     const buttons = items.map((item, index) => {
       const button = el("button", "predict__choice");

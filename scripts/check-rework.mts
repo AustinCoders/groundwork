@@ -155,9 +155,20 @@ for (const source of sources) {
     problems.push(`source ${source.label}: backs must be 30 to 220 characters`);
 }
 
-const blocks = [...body.matchAll(/<div class="(predict|try)"[\s\S]*?<pre><code>([\s\S]*?)<\/code><\/pre>/g)];
+const ts = await import("typescript");
+const blocks = [...body.matchAll(/<div class="(predict|try)"([^>]*)>[\s\S]*?<pre><code>([\s\S]*?)<\/code><\/pre>/g)];
 for (const [index, match] of blocks.entries()) {
-  const output = await runCode(decode(match[2]));
+  const attrs = match[2];
+  if (/data-run="(html|react)"/.test(attrs)) {
+    notes.push(`--- ${match[1]} block ${index + 1}: ${attrs.trim()} is previewed in the page, not run here`);
+    continue;
+  }
+  const source = decode(match[3]);
+  const isTs = /data-lang="ts"/.test(attrs);
+  const code = isTs
+    ? ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText
+    : source;
+  const output = await runCode(code);
   notes.push(`--- ${match[1]} block ${index + 1} printed:\n${output.join("\n") || "(nothing)"}`);
 }
 
