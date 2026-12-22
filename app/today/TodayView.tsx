@@ -83,7 +83,7 @@ const UPCOMING_LABEL: Record<UpcomingItem["kind"], string> = {
 
 const TOOLS = [
   { href: "/problems", mark: "✓", label: "Problems", note: "Graded by real tests" },
-  { href: "/quiz", mark: "?", label: "Quizzes", note: "Ten questions at a time" },
+  { href: "/quiz", mark: "?", label: "Quizzes", note: "JS, React, System Design, Git" },
   { href: "/flashcards", mark: "▦", label: "Flashcards", note: "Spaced repetition" },
   { href: "/mock", mark: "⏱", label: "Mock interview", note: "Timed rounds and a debrief" },
   { href: "/questions", mark: "❝", label: "Q&A", note: "Ask and answer" },
@@ -92,6 +92,7 @@ const TOOLS = [
   { href: "/tracker", mark: "◧", label: "Job tracker", note: "Applications and rounds" },
   { href: "/resume", mark: "✦", label: "Resume lab", note: "The questions it invites" },
   { href: "/practice?id=free", mark: "▶", label: "Playground", note: "Eleven languages" },
+  { href: "/certificates", mark: "✪", label: "Certificates", note: "One per finished track" },
 ] as const;
 
 interface Remote {

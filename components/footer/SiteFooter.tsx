@@ -192,6 +192,7 @@ export function SiteFooter() {
             <p className={styles.footHead}>You and the site</p>
             {link("/today", "Today", undefined, false)}
             {link("/progress", "Progress")}
+            {link("/certificates", "Certificates", undefined, false)}
             {link("/review", "Review")}
             {link("/people", "People")}
             {link("/messages", "Messages", undefined, false)}
