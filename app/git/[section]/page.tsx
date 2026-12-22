@@ -2,8 +2,10 @@ import { chapterSources } from "@/content/sources";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ChapterView } from "@/components/series/ChapterView";
+import { PlayIsland } from "@/components/play/PlayIsland";
 import { GIT_CHAPTERS, GIT_PARTS } from "@/content/git-body";
 import { GIT_BASE, GIT_PROGRESS_PREFIX, gitCards } from "@/lib/gitSeries";
+import { splitIslands } from "@/lib/chapterIslands";
 import { withHeadingIds } from "@/lib/headingToc";
 import { pageMetadata } from "@/lib/metadata";
 import { frameTopic } from "@/lib/topics";
@@ -33,6 +35,7 @@ export default async function Page({ params }: { params: Promise<{ section: stri
   const s = GIT_CHAPTERS[index];
   const { html, toc } = withHeadingIds(s.body);
   const cards = gitCards();
+  const segments = splitIslands(html) ?? undefined;
   return (
     <ChapterView
       topic={frameTopic("git", GIT_BASE)}
@@ -42,7 +45,11 @@ export default async function Page({ params }: { params: Promise<{ section: stri
       progressPrefix={GIT_PROGRESS_PREFIX}
       basePath={GIT_BASE}
       chapter={cards[index]}
-      html={html}
+      html={segments ? "" : html}
+      segments={segments}
+      islands={segments?.map((segment, i) =>
+        segment.kind === "island" ? <PlayIsland key={i} id={segment.id} /> : null
+      )}
       toc={toc}
       chapters={cards}
       byline={{ author: "Akshat", updated: "October 2026" }}

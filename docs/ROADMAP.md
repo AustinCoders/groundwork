@@ -243,6 +243,7 @@ Built on `develop`, not yet released. Release steps are in `docs/handoff.md`.
 | System Design and Git quizzes and cards | Done: 44 questions each, also flashcard decks                                                                                                                              |
 | Faster phone home page                  | Done: welcome card after the first scroll on phones, menu drawer split into its own chunk                                                                                  |
 | Certificates                            | Done: `/certificates` and `/certificate/<code>`; needs migration `20261222200000_certificates`. Track chapter lists live in `cert_tracks`; re-seed them when a track grows |
+| Git sandbox                             | Done: a terminal and commit graph on a simulated repository (`lib/play/git/`), 10 scenarios, embedded as `data-play="git-…"` in the Rebase and Undoing anything chapters   |
 | React quiz answer lengths               | Open: in 37 of 42 React questions the right answer is the longest choice; rebalance like the new banks                                                                     |
 
 ---

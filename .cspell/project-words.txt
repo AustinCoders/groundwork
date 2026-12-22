@@ -1152,3 +1152,6 @@ viewsets
 wsgi
 oneline
 ABCDEFGHJKLMNPQRSTUVWXYZ
+pathspec
+NEWBASE
+comit

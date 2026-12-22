@@ -161,6 +161,7 @@ $ git restore --source=main~5 --staged --worktree -- src/</code></pre>
     commit's diff and records it as a <em>new</em> commit. History only
     grows, so nobody else's clone is contradicted.
   </p>
+  <div data-play="git-revert"></div>
 
   <figure>
     <svg viewBox="0 0 900 350" class="dg" role="img" aria-label="Three commit rows. Before: A, B, C, D with main at D. After reset --hard HEAD~2: main points at B, and C and D are drawn dashed because only the reflog still refers to them. After revert of D: A, B, C, D, then a new commit D prime that undoes D, with main at D prime.">
