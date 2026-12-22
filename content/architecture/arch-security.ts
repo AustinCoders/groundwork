@@ -216,15 +216,14 @@ export const archSecurity: Chapter = {
 
 <h3>Dependencies</h3>
 <p>
-  <code>.github/dependabot.yml</code> checks npm every week, with at most five open pull requests.
-  It groups Next, React, CodeMirror and the dev tooling so that packages that move together arrive
-  together. It ignores major versions of <code>@types/node</code>, which follows the Node in
-  <code>.nvmrc</code> rather than the newest release. GitHub Actions are checked monthly.
-  <code>vercel.json</code> stops those branches from building preview deployments, and nothing
-  checks them automatically.
+  Dependabot no longer opens pull requests: its branches piled up faster than anyone reviewed them.
+  Dependencies are updated by hand about once a month, on a branch cut from <code>develop</code>,
+  and go through the same checks, build and browser tests as any other change.
+  <code>@types/node</code> follows the Node in <code>.nvmrc</code> rather than the newest release,
+  and TypeScript stays below 7 because the playground imports its compiler API in the browser.
 </p>
 <p>
-  The honest part: of 13 Dependabot pull requests so far, 13 were closed and none was merged.
+  The honest part: of the Dependabot pull requests it did open, every one was closed and none was merged.
   <code>npm audit</code> today reports a critical advisory against the installed Next 16.3.0 and a
   high one against <code>sharp</code>. Why they are stuck, and what it takes to move, is in the
   health chapter.
