@@ -544,4 +544,48 @@ export const typescriptSources: TopicSources = {
         "Explains that freezing is shallow, that writes to a frozen object throw a TypeError in strict mode, and shows a deep freeze written by recursion.",
     },
   ],
+  "ts-mapped-conditional": [
+    {
+      label: "TypeScript Handbook: Mapped Types",
+      url: "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+      kind: "docs",
+      backs:
+        "Mapped types over keyof, the readonly and ? modifiers removed or added with - and +, key remapping with an as clause, and filtering keys by producing never.",
+    },
+    {
+      label: "TypeScript Handbook: Conditional Types",
+      url: "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html",
+      kind: "docs",
+      backs:
+        "The T extends U ? X : Y syntax, inferring parts of a type with infer, and distribution over unions, switched off by wrapping each side of extends in square brackets.",
+    },
+    {
+      label: "TypeScript Handbook: Utility Types",
+      url: "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+      kind: "docs",
+      backs:
+        "What the built-in Partial, Required, Readonly, Pick, Record, Exclude, Extract, Omit, Parameters, ReturnType and Awaited produce, with examples of each.",
+    },
+    {
+      label: "TypeScript 2.8 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html",
+      kind: "docs",
+      backs:
+        "Introduced conditional types, distributive conditional types, type inference with infer, the predefined Exclude, Extract and ReturnType, and the + and - mapped type modifiers.",
+    },
+    {
+      label: "TypeScript 4.1 release notes",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html",
+      kind: "docs",
+      backs:
+        "Key remapping in mapped types with as, combined with template literal types and Capitalize to rename keys, and never to filter keys out.",
+    },
+    {
+      label: "MDN: await operator",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await",
+      kind: "docs",
+      backs:
+        "await waits for a promise or a thenable object by calling its then method, and gives back a value that is not a thenable as it is.",
+    },
+  ],
 };

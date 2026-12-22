@@ -1216,3 +1216,4 @@ tsgen
 nonnullable
 passwrod
 tsutil
+tsmap

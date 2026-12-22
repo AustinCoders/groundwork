@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsMappedConditional } from "./typescript/ts-mapped-conditional";
 import { tsUtilityTypes } from "./typescript/ts-utility-types";
 import { tsGenerics } from "./typescript/ts-generics";
 import { tsRuntimeValidation } from "./typescript/ts-runtime-validation";
@@ -39,17 +40,7 @@ export const typescriptNotes: NotesFile = {
     tsRuntimeValidation,
     tsGenerics,
     tsUtilityTypes,
-    {
-      id: "ts-mapped-conditional",
-      num: "I6",
-      title: "Mapped & conditional types",
-      short: "Mapped & conditional",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsMappedConditional,
     {
       id: "ts-modules-declarations",
       num: "I7",

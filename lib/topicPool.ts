@@ -35,6 +35,7 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["ts-runtime-validation", () => import("@/content/typescript/quiz/ts-runtime-validation")],
   ["ts-generics", () => import("@/content/typescript/quiz/ts-generics")],
   ["ts-utility-types", () => import("@/content/typescript/quiz/ts-utility-types")],
+  ["ts-mapped-conditional", () => import("@/content/typescript/quiz/ts-mapped-conditional")],
 ]);
 
 export function topicPoolChapterIds(): string[] {
