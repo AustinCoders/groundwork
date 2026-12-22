@@ -202,7 +202,7 @@ console.log(fits({ "name?": "string", address: "string" }, Contact));</code></pr
   copied with spread, or returned by <code>JSON.parse</code>. There is no
   name attached to them that a nominal check could test.</li>
   <li><b>Types are erased.</b> As the
-  <a href="/notes/ts-setup-compiler">setup chapter</a> showed, an
+  <a href="/typescript/ts-setup-compiler">setup chapter</a> showed, an
   interface does not exist when the program runs. A nominal rule like
   "this object was declared as a <code>User</code>" would be a promise
   the runtime has no way to keep, while a structural rule describes
@@ -226,11 +226,11 @@ console.log(fits({ "name?": "string", address: "string" }, Contact));</code></pr
   <code>{ celsius: number }</code> cannot stop a different type with a
   member of the same name. When that matters, TypeScript has a trick for
   making a type behave nominally: the
-  <a href="/notes/ts-structural-vs-nominal">Structural vs nominal</a>
+  <a href="/typescript/ts-structural-vs-nominal">Structural vs nominal</a>
   chapter covers it. Classes are the one built-in exception: a class
   with a <code>private</code>, <code>protected</code> or <code>#</code>
   member only accepts instances of itself, as
-  <a href="/notes/ts-classes">Classes</a> showed.
+  <a href="/typescript/ts-classes">Classes</a> showed.
 </p>
 
 <h3>Extra members travel with the value</h3>
@@ -310,7 +310,7 @@ const o: Options = { retries: 3, timeout: 500 };
 
 error TS2561: Object literal may only specify known properties, but 'timeout' does not exist in type 'Options'. Did you mean to write 'timeoutMs'?</code></pre>
 <p>
-  <a href="/notes/ts-basic-types">Basic types</a> introduced the answer:
+  <a href="/typescript/ts-basic-types">Basic types</a> introduced the answer:
   this is the <b>excess property check</b>, a separate rule layered on
   top of assignability. It is not part of structural typing at all; it is
   closer to a lint that the compiler runs in one situation where an extra
@@ -368,7 +368,7 @@ error TS2353: Object literal may only specify known properties, and 'c' does not
 <p>
   That looseness is why <code>u1</code> passes, even though it is neither
   "an A" nor "a B" in spirit. A discriminated union, from
-  <a href="/notes/ts-union-intersection">Unions &amp; intersections</a>,
+  <a href="/typescript/ts-union-intersection">Unions &amp; intersections</a>,
   is checked more tightly: the compiler reads the tag, picks the one
   member it selects, and checks the literal against that member alone.
 </p>
@@ -435,7 +435,7 @@ error TS2559: Type '{ timeout: number; }' has no properties in common with type 
 <p>
   So far the rule has compared objects to objects. To finish the picture,
   you need the three special types from
-  <a href="/notes/ts-basic-types">Basic types</a> and the two "object"
+  <a href="/typescript/ts-basic-types">Basic types</a> and the two "object"
   types. The cleanest way to hold all of them in your head is the set
   view from the unions chapter: a type is a set of values, and
   "assignable" means "every value of the source is also a value of the
@@ -556,7 +556,7 @@ error TS2559: Type '{ timeout: number; }' has no properties in common with type 
   assignability ignores it in both directions.
   <code>{ readonly x: number }</code> fits <code>{ x: number }</code> and
   the other way round. The
-  <a href="/notes/ts-interfaces-aliases">Interfaces &amp; type aliases</a>
+  <a href="/typescript/ts-interfaces-aliases">Interfaces &amp; type aliases</a>
   chapter showed the result: write through the mutable alias, and the
   "read-only" object changes. TypeScript made this choice so that
   adding <code>readonly</code> to a library's types would not break
@@ -586,7 +586,7 @@ const ro2: readonly string[] = mu2;    <span class="c">// compiles</span></code>
 </p>
 <p>
   This also closes a hole you met in
-  <a href="/notes/ts-functions">Functions</a>. There,
+  <a href="/typescript/ts-functions">Functions</a>. There,
   <code>string[]</code> could be assigned to
   <code>(string | number)[]</code> and a number pushed in through the
   wider name, breaking the original array. With read-only arrays the
@@ -600,7 +600,7 @@ const ro2: readonly string[] = mu2;    <span class="c">// compiles</span></code>
 
 <h3>Functions: the same rule, turned around</h3>
 <p>
-  <a href="/notes/ts-functions">Functions</a> derived the rules for
+  <a href="/typescript/ts-functions">Functions</a> derived the rules for
   when one function type can stand in for another. Here they are again in
   the language of this chapter, because they are the member rule seen
   from the other side. A function slot is a promise to the slot's
@@ -658,11 +658,11 @@ console.log(sum(1, 2, 3));</code></pre>
 <p>
   The second half of this chapter's title is about the types you do not
   write. You know the basics: a variable takes the type of its initial
-  value (<a href="/notes/ts-basic-types">Basic types</a>, including how
+  value (<a href="/typescript/ts-basic-types">Basic types</a>, including how
   <code>let</code> widens literals and <code>const</code> keeps them), a
   function's return type is worked out from its <code>return</code>
   statements, and an inline callback takes its parameter types from
-  where it is passed (<a href="/notes/ts-functions">Functions</a>). Three
+  where it is passed (<a href="/typescript/ts-functions">Functions</a>). Three
   more pieces explain nearly every inferred type you will meet.
 </p>
 
@@ -748,7 +748,7 @@ error TS2345: Argument of type 'number' is not assignable to parameter of type '
   accept type arguments are <b>generic</b>: their declaration has a type
   parameter, a placeholder such as <code>T</code>, which is filled in
   fresh at each call. Writing generic functions is the subject of
-  <a href="/notes/ts-generics">Generics</a>; what matters here is how the
+  <a href="/typescript/ts-generics">Generics</a>; what matters here is how the
   compiler fills <code>T</code> in when you do not, because you call
   generic functions (<code>map</code>, <code>reduce</code>,
   <code>Promise.all</code>, <code>useState</code>) all day.
@@ -819,7 +819,7 @@ const b = identity(s);        <span class="c">// T = string: s is already string
   strings, or metres and seconds that are both numbers. The compiler
   happily swaps them. The usual fix is a branded type, which makes one
   type behave nominally; the
-  <a href="/notes/ts-structural-vs-nominal">Structural vs nominal</a>
+  <a href="/typescript/ts-structural-vs-nominal">Structural vs nominal</a>
   chapter builds it. Classes with a private or <code>#</code> member
   are already compared nominally."
 </p>

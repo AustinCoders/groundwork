@@ -55,7 +55,7 @@ const Maker = Point;            <span class="c">// Point used as a value</span><
   makes only the first; a class makes both at once, under one name. (The
   type of the value itself, constructor and statics included, is written
   <code>typeof Point</code>, as
-  <a href="/notes/ts-interfaces-aliases">Interfaces &amp; type aliases</a>
+  <a href="/typescript/ts-interfaces-aliases">Interfaces &amp; type aliases</a>
   showed.)
 </p>
 <p>
@@ -127,7 +127,7 @@ const Maker = Point;            <span class="c">// Point used as a value</span><
   the field, and under <code>strict</code> the compiler checks that the
   constructor does. That check is the
   <code>strictPropertyInitialization</code> flag, part of the strict
-  family from <a href="/notes/ts-setup-compiler">Setup &amp; the compiler</a>.
+  family from <a href="/typescript/ts-setup-compiler">Setup &amp; the compiler</a>.
   Here is a class that fails it twice:
 </p>
 <pre><code>class Account {
@@ -270,7 +270,7 @@ class User {
   enough to compile them; the compiler has to generate code. That is
   why runtimes that only strip types refuse them, and why the
   <code>erasableSyntaxOnly</code> option reports them as errors, as
-  <a href="/notes/ts-setup-compiler">Setup &amp; the compiler</a>
+  <a href="/typescript/ts-setup-compiler">Setup &amp; the compiler</a>
   described. A team that runs <code>.ts</code> files directly in Node
   writes its fields out longhand. Everyone else gets to choose:
   parameter properties are shorter, longhand fields are easier to scan
@@ -509,7 +509,7 @@ console.log((a as any)["balance"], (a as any)["#pin"]);</code></pre>
 <h3>readonly members</h3>
 <p>
   <code>readonly</code> on a class member works as it does on an object
-  type (see <a href="/notes/ts-interfaces-aliases">Interfaces &amp;
+  type (see <a href="/typescript/ts-interfaces-aliases">Interfaces &amp;
   type aliases</a>), with one class-specific rule: the field may be
   assigned in its declaration or in the constructor, and nowhere else,
   not even in the class's own methods.
@@ -587,7 +587,7 @@ property in base type 'Greeter'.
   object types). It changes nothing that runs and adds nothing to the
   class. It is a promise, checked at the class: "instances of this class
   fit these shapes". As
-  <a href="/notes/ts-interfaces-aliases">Interfaces &amp; type aliases</a>
+  <a href="/typescript/ts-interfaces-aliases">Interfaces &amp; type aliases</a>
   showed, it does not even give the methods their parameter types.
   A class can do both at once, extending one class and implementing
   several interfaces: <code>class Circle extends Shape implements
@@ -957,7 +957,7 @@ console.log(adults === indians);</code></pre>
 </div>
 <p>
   Fluent methods are still methods, so the lost-<code>this</code> bug
-  from <a href="/notes/ts-functions">Functions</a> applies: pulling
+  from <a href="/typescript/ts-functions">Functions</a> applies: pulling
   <code>where</code> off the object and calling it bare compiles and
   then fails. Chains avoid that naturally, because every call has its
   receiver to the left of the dot.

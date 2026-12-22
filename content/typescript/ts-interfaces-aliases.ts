@@ -80,7 +80,7 @@ function greet(user: User): string {
   interchangeable: a <code>User</code> can be passed where an
   <code>Account</code> is expected. The compiler compares types by their
   members, not by their names. That rule, called structural typing, has
-  a whole chapter of its own, <a href="/notes/ts-structural-typing">Structural
+  a whole chapter of its own, <a href="/typescript/ts-structural-typing">Structural
   typing &amp; inference in depth</a>. For now it is enough to know that
   naming a shape is about reuse and readability. It does not create a
   new, separate kind of value.
@@ -118,7 +118,7 @@ but required in type 'User'.</span></code></pre>
   missing, reading it may give <code>undefined</code>, so with
   <code>strict</code> on, the type of <code>options.retries</code> is
   <code>number | undefined</code>, not <code>number</code>. The vertical
-  bar reads "or"; <a href="/notes/ts-union-intersection">Union &amp;
+  bar reads "or"; <a href="/typescript/ts-union-intersection">Union &amp;
   intersection types</a> covers it properly. You cannot use that value as
   a plain number until you have dealt with the missing case:
 </p>
@@ -269,7 +269,7 @@ console.log(p.x);</code></pre>
   <code>readonly</code> parameter tells every caller, in a way the
   compiler checks inside the function, that it will not modify what it
   was given. When you need more, the
-  <a href="/notes/ts-utility-types">Utility types</a> chapter shows
+  <a href="/typescript/ts-utility-types">Utility types</a> chapter shows
   <code>Readonly&lt;T&gt;</code>, which marks every member of a type at
   once, and the "readonly view" exercise below builds a runtime version.
 </p>
@@ -328,7 +328,7 @@ counts.world = 2;           <span class="c">// dot access works too</span></code
   key type and the value type. You have already seen angle brackets in
   <code>Array&lt;string&gt;</code>; they hand types to a type, the way
   parentheses hand values to a function. The
-  <a href="/notes/ts-generics">Generics</a> chapter shows how to write
+  <a href="/typescript/ts-generics">Generics</a> chapter shows how to write
   such types yourself.
 </p>
 <pre><code>type WordCounts = Record&lt;string, number&gt;;     <span class="c">// same as { [key: string]: number }</span>
@@ -486,7 +486,7 @@ type Post = HasId &amp; { title: string };     <span class="c">// id and title</
   <code>string</code> and a <code>number</code> cannot exist, and the
   type TypeScript uses for "no value can ever be here" is
   <code>never</code>, which you met in
-  <a href="/notes/ts-basic-types">Basic types</a>. So the combined
+  <a href="/typescript/ts-basic-types">Basic types</a>. So the combined
   shape is accepted silently, with <code>id: never</code>, and the error
   shows up later, somewhere else, when someone tries to make a value:
 </p>
@@ -540,7 +540,7 @@ const ab: AB = { id: "x" };              <span class="c">// the error appears he
   at each use. In a small project you will not notice. In a large one,
   with deep chains of combined types, it can show up in editor
   responsiveness. Intersections have uses that <code>extends</code>
-  cannot match, which the <a href="/notes/ts-union-intersection">next
+  cannot match, which the <a href="/typescript/ts-union-intersection">next
   chapter</a> covers; for "this shape plus a few more members",
   <code>extends</code> gives the earlier error and the cheaper check.
 </p>
@@ -594,7 +594,7 @@ const v: number = window.appVersion;
 <span class="c">error TS2322: Type 'string' is not assignable to type 'number'.</span></code></pre>
 <p>
   Libraries use the same mechanism to let plugins add members to their
-  types, and the <a href="/notes/ts-modules-declarations">Modules &amp;
+  types, and the <a href="/typescript/ts-modules-declarations">Modules &amp;
   declaration files</a> chapter goes further. The rules of the merge
   itself are short:
 </p>
@@ -689,7 +689,7 @@ properties from type 'Comment': data, length, ownerDocument, appendData, and 59 
 
 <h3>Describing functions and constructables</h3>
 <p>
-  <a href="/notes/ts-functions">Functions</a> showed the usual way to
+  <a href="/typescript/ts-functions">Functions</a> showed the usual way to
   name a function type, an alias with arrow syntax:
 </p>
 <pre><code>type Formatter = (n: number) =&gt; string;
@@ -766,7 +766,7 @@ const p: WithProp   = { handle: onlyStrings };   <span class="c">// rejected</sp
   <code>strict</code>, function-typed <em>properties</em> get this full
   check, while <em>methods</em> are checked more loosely, for
   compatibility with a great deal of existing code. The
-  <a href="/notes/ts-structural-typing">Structural typing</a> chapter
+  <a href="/typescript/ts-structural-typing">Structural typing</a> chapter
   explains why. The practical upshot: if a member is a callback that
   other code will call with arguments, property syntax gives the
   stricter check.
@@ -868,7 +868,7 @@ class S implements Shape { kind: "a" = "a"; }
 <span class="c">error TS2422: A class can only implement an object type or intersection of
 object types with statically known members.</span></code></pre>
 <p>
-  <a href="/notes/ts-classes">Classes in TypeScript</a> picks this up
+  <a href="/typescript/ts-classes">Classes in TypeScript</a> picks this up
   with access modifiers and abstract classes.
 </p>
 
@@ -900,7 +900,7 @@ interface Status = "open" | "closed";
   expected. That is still worth doing for readability, but it does not
   stop someone passing an email where an id was wanted. Making two
   string types incompatible takes a trick covered in
-  <a href="/notes/ts-structural-vs-nominal">Structural vs nominal</a>.
+  <a href="/typescript/ts-structural-vs-nominal">Structural vs nominal</a>.
 </p>
 
 <h4>The implicit index signature</h4>

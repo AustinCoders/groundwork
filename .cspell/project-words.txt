@@ -1221,3 +1221,6 @@ esmoduleinterop
 extensionless
 tsmod
 verbatimmodulesyntax
+rootdir
+skiplibcheck
+tsconf

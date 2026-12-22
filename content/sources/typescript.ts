@@ -632,4 +632,41 @@ export const typescriptSources: TopicSources = {
         "Generating .d.ts files for every TypeScript or JavaScript file, alongside the related emitDeclarationOnly, declarationMap and isolatedDeclarations options on the same reference page.",
     },
   ],
+  "ts-tsconfig-real-projects": [
+    {
+      label: "TSConfig Reference",
+      url: "https://www.typescriptlang.org/tsconfig/",
+      kind: "docs",
+      backs:
+        "Documents every option discussed: files, include, exclude and their defaults, types, target, lib, rootDir, outDir, paths, baseUrl, skipLibCheck, isolatedModules and the extra checks.",
+    },
+    {
+      label: "TypeScript Handbook: Project References",
+      url: "https://www.typescriptlang.org/docs/handbook/project-references.html",
+      kind: "docs",
+      backs:
+        "Explains references, what composite requires (declarations, every file listed by include or files), build mode with tsc -b, and up-to-date checks.",
+    },
+    {
+      label: "TypeScript Modules Reference: module resolution and paths",
+      url: "https://www.typescriptlang.org/docs/handbook/modules/reference.html",
+      kind: "docs",
+      backs:
+        "Describes how paths and baseUrl take part in module resolution, that paths does not change emitted import specifiers, and support for package.json imports.",
+    },
+    {
+      label: "Node.js documentation: Packages, subpath imports",
+      url: "https://nodejs.org/api/packages.html#subpath-imports",
+      kind: "docs",
+      backs:
+        'Defines the package.json "imports" field: private mappings whose keys start with #, resolved by Node at runtime for imports inside the package.',
+    },
+    {
+      label: "Vite guide: Features, TypeScript",
+      url: "https://vite.dev/guide/features.html#typescript",
+      kind: "docs",
+      backs:
+        "States that Vite only transpiles TypeScript without type-checking, recommends isolatedModules, discusses useDefineForClassFields, and documents the vite/client types.",
+    },
+  ],
 };

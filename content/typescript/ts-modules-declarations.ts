@@ -118,7 +118,7 @@ b.ts(1,7): error TS2451: Cannot redeclare block-scoped variable 'count'.</span><
   An imported name can be a value (a function or a constant), a type (an
   interface or a type alias), or both at once (a class, or an enum,
   which is a type and an object). Types are erased when the file is
-  compiled, as <a href="/notes/ts-setup-compiler">Setup &amp; the
+  compiled, as <a href="/typescript/ts-setup-compiler">Setup &amp; the
   compiler</a> showed. So what should happen to an import whose names
   turn out to be types only?
 </p>
@@ -246,7 +246,7 @@ error TS5110: Option 'module' must be set to 'NodeNext' when option 'moduleResol
   <code>node16</code> is frozen at the behaviour of that Node line, while
   <code>nodenext</code> follows newer Node features as TypeScript adds
   them. Choosing a whole configuration is the job of
-  <a href="/notes/ts-tsconfig-real-projects">Configuring tsconfig for
+  <a href="/typescript/ts-tsconfig-real-projects">Configuring tsconfig for
   real projects</a>; this chapter only needs the difference in how files
   are found.
 </p>
@@ -595,7 +595,7 @@ export = greet;</code></pre>
   function; the namespaces section explains why that works. Types for
   packages that ship none, through <code>@types</code> and
   DefinitelyTyped, are covered in
-  <a href="/notes/ts-third-party-types">Working with third-party
+  <a href="/typescript/ts-third-party-types">Working with third-party
   types</a>.
 </p>
 
@@ -655,10 +655,10 @@ declare module "legacy-lib";     <span class="c">// shorthand: everything import
 
 <h3>Augmenting globals and other people's modules</h3>
 <p>
-  <a href="/notes/ts-interfaces-aliases">Interfaces &amp; type
+  <a href="/typescript/ts-interfaces-aliases">Interfaces &amp; type
   aliases</a> introduced declaration merging and added
   <code>appVersion</code> to <code>Window</code> inside
-  <code>declare global</code>, and <a href="/notes/ts-dom-json">Working
+  <code>declare global</code>, and <a href="/typescript/ts-dom-json">Working
   with the DOM &amp; JSON</a> used it for custom events. The rule behind
   both: <code>declare global</code> reaches out of a module into the
   global scope, so it is only allowed in a module. In a script you are
@@ -776,7 +776,7 @@ console.log(Units.toCm(2));</code></pre>
   part of JavaScript rather than TypeScript. A value namespace, on the
   other hand, is code that TypeScript generates, so it is refused by
   <code>erasableSyntaxOnly</code> (TS1294) and by Node's type stripping,
-  just like the enums in <a href="/notes/ts-enums-literals">Enums &amp;
+  just like the enums in <a href="/typescript/ts-enums-literals">Enums &amp;
   literal types</a>. A namespace that holds only types emits nothing and
   passes both.
 </p>
@@ -877,7 +877,7 @@ cart.ts(10,3): error TS9008: Method must have an explicit return type annotation
   typing for you, and in return any fast per-file tool can do the work.
   Pointing <code>package.json</code> at the generated files is part of
   publishing a package, covered in
-  <a href="/notes/ts-third-party-types">Working with third-party
+  <a href="/typescript/ts-third-party-types">Working with third-party
   types</a>.
 </p>
 

@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { tsTsconfigRealProjects } from "./typescript/ts-tsconfig-real-projects";
 import { tsModulesDeclarations } from "./typescript/ts-modules-declarations";
 import { tsMappedConditional } from "./typescript/ts-mapped-conditional";
 import { tsUtilityTypes } from "./typescript/ts-utility-types";
@@ -43,17 +44,7 @@ export const typescriptNotes: NotesFile = {
     tsUtilityTypes,
     tsMappedConditional,
     tsModulesDeclarations,
-    {
-      id: "ts-tsconfig-real-projects",
-      num: "I8",
-      title: "Configuring tsconfig for real projects",
-      short: "tsconfig in depth",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsTsconfigRealProjects,
     {
       id: "ts-third-party-types",
       num: "I9",
