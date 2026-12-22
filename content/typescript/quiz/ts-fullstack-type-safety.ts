@@ -62,7 +62,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "The client's tsconfig lib setting lacks the Date methods, so they are missing at run time.",
+          text: "The client's tsconfig lib setting lacks the newer Date methods, so those methods are missing from the object at run time.",
           why: "lib changes only what the checker believes exists. It never removes methods from real objects, and every Date has toLocaleDateString.",
         },
         {
@@ -100,7 +100,7 @@ export const pool: DesignPool = {
         },
         {
           id: "d",
-          text: "Use JSON.stringify on the bigint directly, which writes it with full precision.",
+          text: "Pass the bigint to JSON.stringify directly, which writes it as a plain number with every one of its digits kept.",
           why: "JSON.stringify throws a TypeError on a bigint rather than choose a format. That throw is what the Number() call was added to avoid.",
         },
       ],
@@ -128,7 +128,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "The bundler tree-shakes the router because the client never calls its functions directly.",
+          text: "The bundler tree-shakes the whole router away because the client code never calls any of its functions directly.",
           why: "Tree shaking is unreliable for modules with side effects, such as one that opens a database pool. The guarantee comes from erasure: there is no import left to shake.",
         },
         {
@@ -151,7 +151,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "Keep tRPC for everything; the Swift and Python clients can import AppRouter too.",
+          text: "Keep tRPC for every endpoint; the Swift and Python clients can import AppRouter from a published package and infer the same types.",
           why: "AppRouter is a TypeScript type computed from TypeScript source. Swift and Python cannot read it, so those clients would get no types and no contract to review.",
         },
         {
@@ -184,7 +184,7 @@ export const pool: DesignPool = {
       choices: [
         {
           id: "a",
-          text: "The teammate: the framework only lets the imported function be called from the team's code.",
+          text: "The teammate: the framework only lets the imported function be called from the team's own pages, so the typed parameter is enough.",
           why: "The framework turns the call into an HTTP request to an endpoint. Anyone who can send a request can call it, with any arguments, without your button.",
         },
         {
@@ -227,7 +227,7 @@ export const pool: DesignPool = {
         },
         {
           id: "c",
-          text: "The shared type package was out of date, and regenerating it fixes the old bundles.",
+          text: "The shared type package was out of date on the server, and regenerating it and redeploying fixes the bundles users already have.",
           why: "Regenerating types changes the next build. The browsers that failed are running an already-shipped bundle that no compile step can reach.",
         },
         {

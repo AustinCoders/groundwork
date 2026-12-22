@@ -116,6 +116,15 @@ const poolModule = await load<DesignPool>("quiz.ts");
 const pool = poolModule.pool;
 const facts = { id: chapter.id, levels: chapter.levels, sections: toc.map((item) => item.id) };
 problems.push(...designPoolProblems(pool, facts, chapter.id));
+const singles = pool.questions.filter((question) => question.kind === "single");
+const longestRight = singles.filter((question) => {
+  const right = question.choices.find((choice) => choice.id === question.answer);
+  return right && question.choices.every((choice) => choice.text.length <= right.text.length);
+}).length;
+if (singles.length > 0 && longestRight > Math.floor(singles.length / 3))
+  problems.push(
+    `the right answer is the longest choice in ${longestRight} of ${singles.length} questions; keep it to at most a third`
+  );
 
 const existing = new Map(exercises().map((ex) => [ex.id, ex]));
 const added: Exercise[] = existsSync(join(dir, "exercises.json"))
