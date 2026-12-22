@@ -5,7 +5,7 @@ import { useAccount } from "@/lib/account/session";
 import { GateHero } from "./GateHero";
 import styles from "./account.module.css";
 
-export type GatedFeature = "progress" | "review" | "mock-history" | "boards" | "account" | "people";
+export type GatedFeature = "progress" | "review" | "mock-history" | "boards" | "account" | "people" | "today";
 
 const COPY: Record<GatedFeature, { mark: string; title: string; body: string }> = {
   progress: {
@@ -32,6 +32,11 @@ const COPY: Record<GatedFeature, { mark: string; title: string; body: string }> 
     mark: "⚇",
     title: "Sign in to study with friends",
     body: "Connect with other developers, see each other's streaks and cheer each other on. Connections live in your account.",
+  },
+  today: {
+    mark: "☀",
+    title: "Sign in to see your day",
+    body: "Today brings together what is due, what to read next, and the classes, mocks and rounds coming up. It needs your account to know them.",
   },
   account: {
     mark: "◉",

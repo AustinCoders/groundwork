@@ -114,6 +114,7 @@ const PAGES = [
     heading: /due today|nothing to review|Sign in to open your review queue|Remember it next month too/i,
   },
   { path: "/progress", heading: /Level \d+|Your progress/ },
+  { path: "/today", heading: /Good (morning|afternoon|evening)|Still up|Hello|Sign in to see your day/ },
   { path: "/privacy", heading: /Privacy/ },
   { path: "/architecture", heading: /How this site is built/i },
   { path: "/git", heading: /Git/i },
