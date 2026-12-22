@@ -259,7 +259,12 @@ export function BadgesBand({
       sectionId="badges"
       label="Badges"
       title="The badge wall"
-      sub="Earned ones are stuck on. The rest show what it takes."
+      sub={
+        <>
+          Earned ones are stuck on. The rest show what it takes. Finished a whole track?{" "}
+          <Link href="/certificates">Claim its certificate →</Link>
+        </>
+      }
       count={loaded ? `${earned.size} of ${BADGES.length}` : undefined}
     >
       <ul className={bodyClass(loaded, styles.wall)}>

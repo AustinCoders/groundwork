@@ -107,6 +107,7 @@ const QUESTIONS = new Map<string, Question>(
 
 const PAGES = [
   { path: "/problems", heading: /problem/i },
+  { path: "/certificates", heading: /Finish a track, get a certificate/ },
   { path: "/interview", heading: /From the first call to the offer/i },
   { path: "/mock", heading: /mock interview/i },
   {

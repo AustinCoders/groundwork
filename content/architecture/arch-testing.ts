@@ -8,7 +8,7 @@ export const archTesting: Chapter = {
   levels: ["advanced"],
   practice: [],
   ready: true,
-  subtitle: "1630 unit tests, 29 browser tests, and one test that checks what these pages say about the site.",
+  subtitle: "1630 unit tests, 30 browser tests, and one test that checks what these pages say about the site.",
   body: `<h3>The shape of it</h3>
 <p>
   There are three layers of checking, each slower than the one before:
@@ -80,7 +80,7 @@ export const archTesting: Chapter = {
   and then drifted.
 </p>
 
-<h3>Browser tests: one smoke spec, 29 tests</h3>
+<h3>Browser tests: one smoke spec, 30 tests</h3>
 <p>
   <code>playwright.config.ts</code> starts <code>npm run start</code> on port 3100. That is the
   production build, not the dev server, because dev mode double-invokes effects and serves
@@ -91,11 +91,11 @@ export const archTesting: Chapter = {
 <div class="table-scroll"><table>
 <thead><tr><th>Spec</th><th>Tests</th><th>Covers</th></tr></thead>
 <tbody>
-<tr><td><code>smoke.spec.ts</code></td><td>29</td><td>8 pages load with their heading and no console error; 21 flows (the home page with its heading and the Menu pill, the Menu opening and closing on Escape, a topic cover and its level picker link, a chapter with its rail and no sideways scroll at 390 pixels wide, the path trail with every exercise list open and no stop covering another, the playground running a JavaScript snippet, an exercise page running code and grading a submission, unknown URLs returning a real 404, a DSA chapter switching its code to Python and back, the binary search player stepping forward and back, marking a DSA chapter read opening its check that a keyboard user answers and finishes, the DSA home page telling a passed chapter's check state in words, and the end-of-chapter popup opening once, Yes opening the check and a dismissal never coming back, a first-time reader arriving from the old /dsa address, finding their level and landing on a plan that Continue follows past the chapters they tested out with the shared storage keys untouched, and a placed reader opening and marking a Revise earlier chapter while a reader with marks sees Re-check my level, the DSA home leading a first-time reader to Check my level with a three-stop preview and a journey of three stages that fold open and shut by keyboard and open from a link, and a placed reader seeing their level, progress ring, up-next card and one Continue button with the plan inside its closed details, and a placement run that survives a reload and steps back while only ?retake=1 starts a retake)</td></tr>
+<tr><td><code>smoke.spec.ts</code></td><td>30</td><td>9 pages load with their heading and no console error; 21 flows (the home page with its heading and the Menu pill, the Menu opening and closing on Escape, a topic cover and its level picker link, a chapter with its rail and no sideways scroll at 390 pixels wide, the path trail with every exercise list open and no stop covering another, the playground running a JavaScript snippet, an exercise page running code and grading a submission, unknown URLs returning a real 404, a DSA chapter switching its code to Python and back, the binary search player stepping forward and back, marking a DSA chapter read opening its check that a keyboard user answers and finishes, the DSA home page telling a passed chapter's check state in words, and the end-of-chapter popup opening once, Yes opening the check and a dismissal never coming back, a first-time reader arriving from the old /dsa address, finding their level and landing on a plan that Continue follows past the chapters they tested out with the shared storage keys untouched, and a placed reader opening and marking a Revise earlier chapter while a reader with marks sees Re-check my level, the DSA home leading a first-time reader to Check my level with a three-stop preview and a journey of three stages that fold open and shut by keyboard and open from a link, and a placed reader seeing their level, progress ring, up-next card and one Continue button with the plan inside its closed details, and a placement run that survives a reload and steps back while only ?retake=1 starts a retake)</td></tr>
 </tbody>
 </table></div>
 <p>
-  The eight pages are the problems list, the interview book, the mock interview, review, progress, privacy, this section and
+  The nine pages are the problems list, certificates, the interview book, the mock interview, review, progress, privacy, this section and
   the Git guide. A test that clicks first waits for the element to be hydrated, by looking for the property React puts on a
   DOM node once it owns it, so it cannot click before the handler exists and nothing in the spec sleeps. It ignores requests
   to <code>/_vercel/</code>. Those scripts exist only on Vercel's edge, so they return 404 locally every time.
