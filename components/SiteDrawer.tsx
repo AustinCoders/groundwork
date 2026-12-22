@@ -13,6 +13,8 @@ import { useMenuStats } from "@/components/menu/menuStats";
 import { HOME_ACTION, QUICK_ACTIONS, QuickActions, isUnder } from "@/components/menu/QuickActions";
 import { useShortcutLabel } from "@/components/menu/Shortcuts";
 import { HitLink, TopicsSection, topicHit, type Hit } from "@/components/menu/Topics";
+import { useGlobalSearch } from "@/components/menu/useGlobalSearch";
+import type { SearchGroup } from "@/lib/globalSearch";
 import { TOUR_OPEN_EVENT } from "@/components/tour/tourRules";
 import { ClearButton, CloseButton, KeyHint, SearchPill, kit } from "@/components/ui/MenuKit";
 import { continueCard } from "@/lib/continueCard";
@@ -28,6 +30,16 @@ const MENU_BUTTON = "button[data-menu-button]";
 function topicBases(t: TopicNav): string[] {
   return [`/${(t.notes || "notes.html").replace(/\.html$/, "")}`, `/level/${t.id}`];
 }
+
+const PAGE_HITS = 8;
+
+const GROUP_MARK: Record<SearchGroup["kind"], string> = {
+  chapter: "§",
+  problem: "⌘",
+  company: "▦",
+  question: "❝",
+  qa: "?",
+};
 
 function DrawerBody({
   onClose,
@@ -87,13 +99,27 @@ function DrawerBody({
             grp.chapters.map((c) => ({ href: c.href, label: c.title, mark: c.num, meta: g.name }))
           ),
         ]),
-      ].filter((h) => h.label.toLowerCase().includes(q))
+      ]
+        .filter((h) => h.label.toLowerCase().includes(q))
+        .slice(0, PAGE_HITS)
     : [];
+  const found = useGlobalSearch(query);
+  const groupHits = found.groups.map((group) => ({
+    group,
+    hits: group.entries.map((entry) => ({
+      href: entry.h,
+      label: entry.t,
+      mark: GROUP_MARK[group.kind],
+      meta: entry.m,
+    })),
+  }));
+  const firstHit = hits[0] ?? groupHits[0]?.hits[0];
+  const nothing = hits.length === 0 && groupHits.length === 0;
 
   function onSearchKey(e: React.KeyboardEvent<HTMLInputElement>) {
-    if (e.key === "Enter" && hits[0]) {
+    if (e.key === "Enter" && firstHit) {
       e.preventDefault();
-      router.push(hits[0].href);
+      router.push(firstHit.href);
       onClose();
     }
     if (e.key === "ArrowDown") {
@@ -122,14 +148,14 @@ function DrawerBody({
           }
         >
           <label htmlFor="menu-search" className="visually-hidden">
-            Jump to a page or topic
+            Search chapters, problems and questions
           </label>
           <input
             id="menu-search"
             ref={searchRef}
             type="search"
             value={query}
-            placeholder="Jump to a page or topic"
+            placeholder="Search chapters, problems, questions"
             aria-keyshortcuts="Control+K Meta+K"
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onSearchKey}
@@ -138,16 +164,47 @@ function DrawerBody({
       </div>
       {q ? (
         <section className={styles.results} aria-label="Results" ref={results}>
-          {hits.length ? (
-            <ul className={kit.rows}>
-              {hits.map((h) => (
-                <li key={h.href + h.label}>
-                  <HitLink hit={h} here={false} onClose={onClose} />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className={styles.empty}>Nothing matches “{query.trim()}”.</p>
+          {hits.length > 0 && (
+            <div className={styles.hitGroup}>
+              <p className={styles.goHead}>Pages and topics</p>
+              <ul className={kit.rows}>
+                {hits.map((h) => (
+                  <li key={h.href + h.label}>
+                    <HitLink hit={h} here={false} onClose={onClose} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {groupHits.map(({ group, hits: list }) => (
+            <div key={group.kind} className={styles.hitGroup}>
+              <p className={styles.goHead}>{group.label}</p>
+              <ul className={kit.rows}>
+                {list.map((h) => (
+                  <li key={h.href}>
+                    <HitLink hit={h} here={false} stacked onClose={onClose} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {nothing &&
+            (found.ready ? (
+              <p className={styles.empty}>Nothing matches “{query.trim()}”.</p>
+            ) : (
+              <p className={styles.empty} aria-live="polite">
+                Searching…
+              </p>
+            ))}
+          {q.length >= 3 && (
+            <Link
+              href={`/questions?q=${encodeURIComponent(query.trim())}`}
+              className={styles.askLink}
+              onClick={onClose}
+              prefetch={false}
+            >
+              Search Q&amp;A for “{query.trim()}” <span aria-hidden="true">→</span>
+            </Link>
           )}
         </section>
       ) : (

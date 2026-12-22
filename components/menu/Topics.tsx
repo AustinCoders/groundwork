@@ -25,7 +25,17 @@ export function topicHit(t: TopicNav): Hit {
   };
 }
 
-export function HitLink({ hit, here, onClose }: { hit: Hit; here: boolean; onClose: () => void }) {
+export function HitLink({
+  hit,
+  here,
+  stacked,
+  onClose,
+}: {
+  hit: Hit;
+  here: boolean;
+  stacked?: boolean;
+  onClose: () => void;
+}) {
   return (
     <Link
       href={hit.href}
@@ -37,8 +47,17 @@ export function HitLink({ hit, here, onClose }: { hit: Hit; here: boolean; onClo
       <span className={kit.code} aria-hidden="true">
         {hit.mark}
       </span>
-      <span className={kit.title}>{hit.label}</span>
-      <span className={kit.meta}>{hit.meta}</span>
+      {stacked ? (
+        <span className={kit.stack}>
+          <span className={kit.title}>{hit.label}</span>
+          <span className={kit.stackMeta}>{hit.meta}</span>
+        </span>
+      ) : (
+        <>
+          <span className={kit.title}>{hit.label}</span>
+          <span className={kit.meta}>{hit.meta}</span>
+        </>
+      )}
     </Link>
   );
 }

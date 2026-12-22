@@ -260,6 +260,31 @@
   background: var(--sheet-2);
 }
 
+.hitGroup + .hitGroup {
+  margin-top: 16px;
+}
+
+.askLink {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 18px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.goGroup + .goGroup {
+  margin-top: 14px;
+}
+
+.goHead {
+  margin: 0 0 2px;
+  font-size: var(--t-kicker);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pencil);
+}
+
 .goRows {
   display: grid;
   grid-template-columns: 1fr 1fr;

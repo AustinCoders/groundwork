@@ -246,14 +246,18 @@ export const archDesignSystem: Chapter = {
   chrome and board menu. Every other page opens <code>components/SiteDrawer.tsx</code> from the same Menu pill. It is a portal with
   <code>role="dialog"</code> and <code>aria-modal</code>, laid out as four numbered sections in the
   home page's vocabulary: a Continue card from the one saved place in <code>groundwork:resume</code>
-  with the level and streak as one quiet line, six Go to rows with <code>aria-current</code> on the
-  current one, the topics and the two guides as a single-open accordion, and a closed Appearance fold
+  with the level and streak as one quiet line, Go to rows in five groups (Learn, Practice, Interview,
+  Community and You) with <code>aria-current</code> on the current one, the topics and the two guides as a single-open accordion, and a closed Appearance fold
   holding the theme swatches and handwriting tiles (and, on reading pages, text size, narrator and
   shortcuts), plus a disabled Sign in placeholder and, in its foot, a Take the tour row. That row opens the first-visit tour: a lazy-loaded
   prompt and five-slide dialog built from the same stage kit, shown once on the home page and topic pages after the page has loaded, never on a chapter. The chapter sidebar is built from the same kit,
   <code>components/ui/MenuKit.tsx</code>, so both surfaces share the numbered kicker, search pill,
   dashed rows and highlighter. The seven type sizes are tokens on <code>:root</code>, with two more, a hero and a lead size, for the topic pages. Ctrl or Cmd plus K opens it
-  with search focused from any page, except while typing in a field or the editor. It focuses its
+  with search focused from any page. The search matches pages and topics at once, and from the second
+  letter it fetches <code>/global-index.json</code>, a static list of every written chapter, problem,
+  company question and interview book question, ranks them in <code>lib/globalSearch.ts</code> and shows
+  them in groups, with matching Q&amp;A threads added a moment later. It opens
+  from any page, except while typing in a field or the editor. It focuses its
   first control, holds Tab inside, closes on Escape, locks scroll, and returns focus to whatever opened it. The whiteboard renders through
   <code>BareShell</code> with <code>header={false}</code> and has its own board menu drawer, which
   embeds the same <code>AppearancePicker</code>.

@@ -256,6 +256,19 @@ button[aria-expanded="true"] .chevron {
   color: var(--ink-soft);
 }
 
+.stack {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stackMeta {
+  font-size: var(--t-meta);
+  line-height: 1.35;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
 .row[aria-current="page"] .title,
 .row[aria-current="location"] .title {
   font-weight: 700;
