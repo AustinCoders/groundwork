@@ -217,74 +217,89 @@ export const jsSources: TopicSources = {
   "in-the-browser": [
     {
       label: "HTML Standard: The script element",
-      url: "https://html.spec.whatwg.org/multipage/scripting.html#attr-script-defer",
+      url: "https://html.spec.whatwg.org/multipage/scripting.html",
       kind: "spec",
-      backs: "Specifies how classic, async, defer and module scripts block or do not block the HTML parser.",
-    },
-    {
-      label: "MDN: Populating the page, how browsers work",
-      url: "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work",
-      kind: "docs",
-      backs: "Walks the same journey as the chapter: parsing, script handling, style, layout, paint and compositing.",
-    },
-    {
-      label: "web.dev: Rendering performance",
-      url: "https://web.dev/articles/rendering-performance",
-      kind: "docs",
       backs:
-        "Gives the 60 frames per second target and the roughly 16 ms per-frame budget shared by script, style, layout and paint.",
+        "Async, defer and module modes; defer has no effect on modules or inline classic scripts; scripts inserted by script are async unless async is set to false.",
     },
     {
-      label: "V8 blog: Launching Ignition and TurboFan",
-      url: "https://v8.dev/blog/launching-ignition-and-turbofan",
-      kind: "article",
+      label: "HTML Standard: Parsing HTML documents",
+      url: "https://html.spec.whatwg.org/multipage/parsing.html",
+      kind: "spec",
       backs:
-        "The V8 team's description of its interpreter plus optimizing compiler pipeline that the engine step summarises.",
+        "A blocking script spins the event loop until no stylesheet blocks scripts; deferred scripts wait the same way; then DOMContentLoaded and load; speculative fetching is optional.",
     },
     {
       label: "MDN: DOMContentLoaded event",
       url: "https://developer.mozilla.org/en-US/docs/Web/API/Document/DOMContentLoaded_event",
       kind: "docs",
-      backs: "States when DOMContentLoaded fires relative to deferred scripts and how it differs from the load event.",
+      backs:
+        "DOMContentLoaded waits for deferred and module scripts but not async scripts or images; deferred scripts and plain scripts wait for stylesheets.",
+    },
+    {
+      label: "web.dev: Rendering performance",
+      url: "https://web.dev/articles/rendering-performance",
+      kind: "article",
+      backs:
+        "The pixel pipeline of JavaScript, style, layout, paint and composite, and the three paths a change can take through it.",
+    },
+    {
+      label: "web.dev: Avoid large, complex layouts and layout thrashing",
+      url: "https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing",
+      kind: "article",
+      backs:
+        "Forced synchronous layout when geometry is read after a style change, layout thrashing in a read-write loop and the read-then-write fix, and layout being scoped to the whole document.",
+    },
+    {
+      label: "Chrome for Developers: Inside look at modern web browser (part 3)",
+      url: "https://developer.chrome.com/blog/inside-browser-part3",
+      kind: "article",
+      backs:
+        "Error-tolerant HTML parsing, the preload scanner, why document.write makes the parser stop for scripts, the layout tree versus the DOM, and raster and compositing on threads other than the main thread.",
     },
   ],
   "types-values": [
     {
-      label: "ECMAScript Language Specification: ECMAScript Language Types",
-      url: "https://tc39.es/ecma262/#sec-ecmascript-language-types",
+      label: "ECMAScript Language Specification: ECMAScript Data Types and Values",
+      url: "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types",
       kind: "spec",
-      backs: "Lists the language types: Undefined, Null, Boolean, String, Symbol, Number, BigInt and Object.",
+      backs:
+        "The eight language types, with every non-object value a primitive; Undefined and Null with one value each; Number as binary64 with one NaN; unique Symbols; functions as objects with [[Call]].",
     },
     {
-      label: "MDN: typeof operator",
+      label: "MDN: typeof",
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof",
       kind: "docs",
-      backs: 'Documents the typeof result table, including "object" for null and "function" for callable objects.',
+      backs:
+        'The typeof result table, the type-tag history of typeof null and its rejected fix, classes answering "function", TDZ names throwing, and document.all reporting "undefined".',
     },
     {
-      label: "ECMAScript Language Specification: IsLooselyEqual",
-      url: "https://tc39.es/ecma262/#sec-islooselyequal",
-      kind: "spec",
-      backs: "The exact coercion steps that == performs, which === skips.",
-    },
-    {
-      label: "MDN Glossary: Falsy",
-      url: "https://developer.mozilla.org/en-US/docs/Glossary/Falsy",
-      kind: "docs",
-      backs: "Lists every falsy value, so everything else is truthy.",
-    },
-    {
-      label: "MDN: Number",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number",
+      label: "MDN: JavaScript data types and data structures",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures",
       kind: "docs",
       backs:
-        "States that numbers are IEEE 754 double-precision values and explains the safe integer range and parsing functions.",
+        "Primitives are immutable and wrapped on property access; the safe integer range, -0 and NaN; BigInt refusing to mix with Number; the ToPrimitive order of methods.",
     },
     {
-      label: "MDN: Template literals, Tagged templates",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#tagged_templates",
+      label: "MDN: Equality comparisons and sameness",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness",
       kind: "docs",
-      backs: "Shows how a tag function receives the string pieces and the substituted values.",
+      backs:
+        "=== compares objects by identity and treats NaN as unequal and +0 and -0 as equal; Object.is implements SameValue; includes, Map and Set use SameValueZero while indexOf uses ===.",
+    },
+    {
+      label: "MDN: The structured clone algorithm",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm",
+      kind: "docs",
+      backs:
+        "Which types structuredClone copies, that functions throw a DataCloneError, that the prototype chain, getters and setters are not duplicated, and that it keeps track of visited objects so cycles survive.",
+    },
+    {
+      label: "MDN: BigInt",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt",
+      kind: "docs",
+      backs:
+        "Division truncating toward zero, no unary plus or Math, JSON.stringify throwing, comparisons with numbers, 0n as the falsy bigint, and the warning that operations are not constant-time.",
     },
   ],
   "strings-numbers-math": [

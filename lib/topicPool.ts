@@ -7,6 +7,8 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["var-let-const", () => import("@/content/js/quiz/var-let-const")],
   ["scope", () => import("@/content/js/quiz/scope")],
   ["single-thread", () => import("@/content/js/quiz/single-thread")],
+  ["in-the-browser", () => import("@/content/js/quiz/in-the-browser")],
+  ["types-values", () => import("@/content/js/quiz/types-values")],
 ]);
 
 export function topicPoolChapterIds(): string[] {
