@@ -1224,3 +1224,8 @@ verbatimmodulesyntax
 rootdir
 skiplibcheck
 tsconf
+checkjs
+misordered
+tsasync
+tstypes
+typeroots

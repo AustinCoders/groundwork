@@ -38,6 +38,8 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["ts-mapped-conditional", () => import("@/content/typescript/quiz/ts-mapped-conditional")],
   ["ts-modules-declarations", () => import("@/content/typescript/quiz/ts-modules-declarations")],
   ["ts-tsconfig-real-projects", () => import("@/content/typescript/quiz/ts-tsconfig-real-projects")],
+  ["ts-third-party-types", () => import("@/content/typescript/quiz/ts-third-party-types")],
+  ["ts-async-typing", () => import("@/content/typescript/quiz/ts-async-typing")],
 ]);
 
 export function topicPoolChapterIds(): string[] {

@@ -669,4 +669,92 @@ export const typescriptSources: TopicSources = {
         "States that Vite only transpiles TypeScript without type-checking, recommends isolatedModules, discusses useDefineForClassFields, and documents the vite/client types.",
     },
   ],
+  "ts-third-party-types": [
+    {
+      label: "TypeScript Handbook: Modules reference",
+      url: "https://www.typescriptlang.org/docs/handbook/modules/reference.html",
+      kind: "docs",
+      backs:
+        "How each moduleResolution mode reads package.json: exports conditions and their order, the types condition, declaration files beside JavaScript targets, and node_modules/@types lookup.",
+    },
+    {
+      label: "TSConfig Reference",
+      url: "https://www.typescriptlang.org/tsconfig/",
+      kind: "docs",
+      backs:
+        "The options used here: types, typeRoots, allowJs, checkJs, declaration, emitDeclarationOnly, customConditions, skipLibCheck and moduleResolution.",
+    },
+    {
+      label: "TypeScript Handbook: Publishing declaration files",
+      url: "https://www.typescriptlang.org/docs/handbook/declaration-files/publishing.html",
+      kind: "docs",
+      backs:
+        "Bundling declarations with a package through the types (or typings) field, publishing to @types via DefinitelyTyped, and listing @types packages your declarations need as dependencies.",
+    },
+    {
+      label: "TypeScript Handbook: JSDoc Reference",
+      url: "https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html",
+      kind: "docs",
+      backs:
+        "The JSDoc tags TypeScript understands in JavaScript files, including @param, @returns, @type, @typedef with @property, and @import.",
+    },
+    {
+      label: "Node.js documentation: Packages",
+      url: "https://nodejs.org/api/packages.html",
+      kind: "docs",
+      backs:
+        "The exports field, subpath patterns, and conditional exports matched in object order, with guidance that the types condition should come first.",
+    },
+    {
+      label: "DefinitelyTyped repository README",
+      url: "https://github.com/DefinitelyTyped/DefinitelyTyped",
+      kind: "docs",
+      backs:
+        "How @types packages are written, tested and published from the repository, and that their major.minor version tracks the library version they describe.",
+    },
+  ],
+  "ts-async-typing": [
+    {
+      label: "TypeScript 4.5 release notes: the Awaited type",
+      url: "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html",
+      kind: "docs",
+      backs:
+        "Introduces Awaited, which models what await does to nested promises and thenables, and its use in the typings of Promise.all and related methods.",
+    },
+    {
+      label: "TSConfig reference: useUnknownInCatchVariables",
+      url: "https://www.typescriptlang.org/tsconfig/#useUnknownInCatchVariables",
+      kind: "docs",
+      backs:
+        "Explains that this flag, part of strict, types catch clause variables as unknown instead of any, so they must be narrowed before use.",
+    },
+    {
+      label: "typescript-eslint: no-floating-promises",
+      url: "https://typescript-eslint.io/rules/no-floating-promises/",
+      kind: "docs",
+      backs:
+        "Defines floating promises, the type information the rule needs, and the accepted ways to handle one: await, return, catch, or the void operator.",
+    },
+    {
+      label: "typescript-eslint: no-misused-promises",
+      url: "https://typescript-eslint.io/rules/no-misused-promises/",
+      kind: "docs",
+      backs:
+        "Reports promises used in conditions and async functions passed where a callback returning void is expected, such as forEach and event handlers.",
+    },
+    {
+      label: "MDN: AbortSignal",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal",
+      kind: "docs",
+      backs:
+        "Documents aborted, reason and throwIfAborted, and the static AbortSignal.timeout() and AbortSignal.any() methods, including the AbortError and TimeoutError names.",
+    },
+    {
+      label: "MDN: Promise.allSettled()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled",
+      kind: "docs",
+      backs:
+        "Describes the result objects, each with a status of fulfilled or rejected and a value or reason, returned in input order once every promise settles.",
+    },
+  ],
 };

@@ -1,4 +1,6 @@
 import type { NotesFile } from "./types";
+import { tsAsyncTyping } from "./typescript/ts-async-typing";
+import { tsThirdPartyTypes } from "./typescript/ts-third-party-types";
 import { tsTsconfigRealProjects } from "./typescript/ts-tsconfig-real-projects";
 import { tsModulesDeclarations } from "./typescript/ts-modules-declarations";
 import { tsMappedConditional } from "./typescript/ts-mapped-conditional";
@@ -45,28 +47,8 @@ export const typescriptNotes: NotesFile = {
     tsMappedConditional,
     tsModulesDeclarations,
     tsTsconfigRealProjects,
-    {
-      id: "ts-third-party-types",
-      num: "I9",
-      title: "Working with third-party types",
-      short: "Third-party types",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
-    {
-      id: "ts-async-typing",
-      num: "I10",
-      title: "Typing async code",
-      short: "Typing async code",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    tsThirdPartyTypes,
+    tsAsyncTyping,
     {
       id: "ts-testing-typed-code",
       num: "I11",
