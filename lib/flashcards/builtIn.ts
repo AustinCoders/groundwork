@@ -1,5 +1,7 @@
+import { gitQuiz } from "@/content/quizzes/git";
 import { javascriptQuiz } from "@/content/quizzes/javascript";
 import { reactQuiz } from "@/content/quizzes/react";
+import { systemDesignQuiz } from "@/content/quizzes/system-design";
 import type { QuizBank } from "@/content/quizzes/types";
 import { bankQuestions, PARTS } from "@/lib/interviewBook";
 import type { Card, Deck } from "./model";
@@ -56,7 +58,13 @@ function interviewDecks(): Deck[] {
 }
 
 export function builtInDecks(): Deck[] {
-  return [quizDeck(javascriptQuiz), quizDeck(reactQuiz), ...interviewDecks()];
+  return [
+    quizDeck(javascriptQuiz),
+    quizDeck(reactQuiz),
+    quizDeck(systemDesignQuiz),
+    quizDeck(gitQuiz),
+    ...interviewDecks(),
+  ];
 }
 
 export interface DeckMeta {

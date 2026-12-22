@@ -1,9 +1,13 @@
 import { execFileSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
+import { gitQuiz } from "@/content/quizzes/git";
 import { javascriptQuiz } from "@/content/quizzes/javascript";
 import { reactQuiz } from "@/content/quizzes/react";
+import { systemDesignQuiz } from "@/content/quizzes/system-design";
+import { builtInDeckMeta } from "@/lib/flashcards/builtIn";
+import { bankLabel, bankOfItem, QUIZ_BANKS, QUIZ_ITEM_ID } from "@/lib/quizBanks";
 
-const banks = [javascriptQuiz, reactQuiz];
+const banks = [javascriptQuiz, reactQuiz, systemDesignQuiz, gitQuiz];
 
 describe.each(banks)("$name quiz bank", (bank) => {
   it("has unique ids, four distinct choices and a valid answer", () => {
@@ -11,7 +15,8 @@ describe.each(banks)("$name quiz bank", (bank) => {
     for (const item of bank.items) {
       expect(ids.has(item.id), item.id).toBe(false);
       ids.add(item.id);
-      expect(item.id.startsWith(bank.id === "javascript" ? "js-" : "react-"), item.id).toBe(true);
+      expect(QUIZ_ITEM_ID.test(item.id), item.id).toBe(true);
+      expect(bankOfItem(item.id), item.id).toBe(bank.id);
       expect(item.choices, item.id).toHaveLength(4);
       expect(new Set(item.choices).size, item.id).toBe(4);
       expect(item.answer, item.id).toBeGreaterThanOrEqual(0);
@@ -25,6 +30,45 @@ describe.each(banks)("$name quiz bank", (bank) => {
   it("covers every level", () => {
     const levels = new Set(bank.items.map((i) => i.level));
     expect([...levels].sort()).toEqual(["advanced", "beginner", "intermediate"]);
+  });
+});
+
+describe("the list of quiz banks", () => {
+  it("names every bank once with its own id prefix", () => {
+    expect(QUIZ_BANKS.map((b) => b.id).sort()).toEqual(banks.map((b) => b.id).sort());
+    expect(new Set(QUIZ_BANKS.map((b) => b.prefix)).size).toBe(QUIZ_BANKS.length);
+    expect(bankLabel("system-design")).toBe("System Design");
+    expect(bankLabel("mixed")).toBe("Mixed");
+    expect(bankOfItem("nope-001")).toBeNull();
+  });
+
+  it("turns every bank into a flashcard deck", () => {
+    const decks = builtInDeckMeta();
+    for (const bank of banks) {
+      expect(decks.find((d) => d.id === bank.id)?.ids, bank.id).toHaveLength(bank.items.length);
+    }
+  });
+
+  it("keeps answers short enough to read on a card", () => {
+    for (const bank of banks) {
+      for (const item of bank.items) expect(item.choices[item.answer].length, item.id).toBeLessThanOrEqual(160);
+    }
+  });
+});
+
+describe.each([systemDesignQuiz, gitQuiz])("$name answer lengths", (bank) => {
+  const longest = (choices: string[], answer: number) =>
+    Math.max(...choices.filter((_, i) => i !== answer).map((c) => c.length));
+
+  it("does not give the answer away by being the longest choice", () => {
+    const giveaways = bank.items.filter((i) => i.choices[i.answer].length > longest(i.choices, i.answer));
+    expect(giveaways.length / bank.items.length).toBeLessThanOrEqual(0.4);
+  });
+
+  it("never makes the right answer far longer than every wrong one", () => {
+    for (const item of bank.items) {
+      expect(item.choices[item.answer].length, item.id).toBeLessThanOrEqual(1.3 * longest(item.choices, item.answer));
+    }
   });
 });
 

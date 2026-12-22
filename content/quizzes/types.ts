@@ -1,5 +1,7 @@
 export type QuizLevel = "beginner" | "intermediate" | "advanced";
 
+export type QuizBankId = "javascript" | "react" | "system-design" | "git";
+
 export interface QuizItem {
   id: string;
   topic: string;
@@ -13,7 +15,7 @@ export interface QuizItem {
 }
 
 export interface QuizBank {
-  id: "javascript" | "react";
+  id: QuizBankId;
   name: string;
   blurb: string;
   items: QuizItem[];
