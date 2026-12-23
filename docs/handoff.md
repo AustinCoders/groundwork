@@ -114,3 +114,12 @@ Who the learner is, languages beyond JavaScript, one release or level by level, 
 - Done (2026-12-22): B1 to B17 and I1 to I4 reworked, reviewed and merged. B1 to B5 and the Git sandbox are on develop; B6 to I4 are on `feature/js-batch-2`, tests green, build and e2e still to run before merging it into develop.
 - Stopped by the owner at the usage limit. Unmerged packages (I5 to I7 written, reviews unfinished; I8 and I9 half written) are in `gw-rework-wip.tar.gz` in the session outputs; rerun their reviewer, or rewrite them, then merge.
 - Next: I5 to I11, then A1 to A12; then update the JS syllabus lists in `content/topics.ts` to match the new outlines (I7 dropped its immutability part: check another chapter covers it). Reviewers and writers work without web access; check their `verify.md` entries in the main session.
+
+## Wave 1: new topics written, not reviewed (2026-12-23)
+
+- Branch `feature/wave-1` (from `feature/js-batch-2`): TypeScript 29/29 and HTML 20/22 chapters written and merged with `scripts/merge-new-topic.py <topic> <ids...>`; tests green (5,137), build passed after HTML B2. Owner's rule: write first, review later, 3 agents at a time.
+- Still writing: HTML A6 `html-parsing-algorithm`, A7 `html-seo-sharing-scale`, CSS B1 `css-cascade-specificity` (packages in `/tmp/rework/`). Then CSS B2 onward (25 chapters), then Node.js (41). Chapter numbers come from each topic's `-notes.ts` stub, not from the brief.
+- Unreviewed: every wave-1 chapter. Each package's `verify.md` (in `/tmp/rework/<id>/`) lists claims the writer could not check offline: about 156 for TypeScript, about 250 for HTML. Biggest: html-performance, html-structured-data, html-meta-head, ts-runtime-validation, ts-monorepo-setups.
+- Review must also decide: TypeScript 6.0 and 7.1 (native compiler) are published; most TS chapters were checked on the repo's tsc 5.9.3.
+- Added on the way: HTML previews (`data-run="html"`, `lib/htmlPreview.ts`, sandboxed frame with console, stopped form submits and in-frame fragment links), `tests/chapter-links.test.ts` (chapter links and subtitles), a per-chapter quiz answer-length rule in `check-rework.mts`, 160 KB search budgets for TypeScript and HTML.
+- Brief for writers: `/tmp/rework/brief-new.md` (lost if the container resets; it is short to rewrite from `docs/chapter-rework.md`).
