@@ -71,6 +71,7 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["html-web-components-depth", () => import("@/content/html/quiz/html-web-components-depth")],
   ["html-responsive-images", () => import("@/content/html/quiz/html-responsive-images")],
   ["html-security", () => import("@/content/html/quiz/html-security")],
+  ["html-seo-sharing-scale", () => import("@/content/html/quiz/html-seo-sharing-scale")],
 ]);
 
 export function topicPoolChapterIds(): string[] {

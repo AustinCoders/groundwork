@@ -845,4 +845,48 @@ export const htmlSources: TopicSources = {
         "Nonce- and hash-based strict policies with 'strict-dynamic', object-src 'none', base-uri 'none', and the 'unsafe-inline' https: fallback for old browsers.",
     },
   ],
+  "html-seo-sharing-scale": [
+    {
+      label: "Google Search Central: Understand JavaScript SEO basics",
+      url: "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics",
+      kind: "docs",
+      backs:
+        "Crawling, rendering and indexing as separate phases, the render queue for 200 pages, noindex skipping rendering, crawlable a href links, and soft 404 fixes for single-page apps.",
+    },
+    {
+      label: "Google Search Central: Consolidate duplicate URLs",
+      url: "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+      kind: "docs",
+      backs:
+        "Redirects, rel=canonical and sitemap inclusion as canonicalization signals of differing strength, absolute canonical URLs, and not using robots.txt or noindex to choose a canonical.",
+    },
+    {
+      label: "RFC 9309: Robots Exclusion Protocol",
+      url: "https://www.rfc-editor.org/rfc/rfc9309",
+      kind: "spec",
+      backs:
+        "Groups of user-agent lines, allow and disallow rules, the * and $ special characters, the longest match winning with allow on ties, and caching and error handling of robots.txt.",
+    },
+    {
+      label: "sitemaps.org: Sitemaps XML format",
+      url: "https://www.sitemaps.org/protocol.html",
+      kind: "spec",
+      backs:
+        "The urlset and sitemapindex formats, the 50,000 URL and 50 MB uncompressed limits, entity escaping of loc values, the W3C datetime lastmod, and which URLs a sitemap may list.",
+    },
+    {
+      label: "Google Search Central: Tell Google about localized versions of your page",
+      url: "https://developers.google.com/search/docs/specialty/international/localized-versions",
+      kind: "docs",
+      backs:
+        "hreflang in HTML, HTTP headers or sitemaps, ISO 639-1 language and ISO 3166-1 alpha-2 region codes, x-default, self links and the requirement for return links.",
+    },
+    {
+      label: "Google Search Central: Large site owner's guide to managing your crawl budget",
+      url: "https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget",
+      kind: "docs",
+      backs:
+        "Crawl capacity limit and crawl demand, which sites need to think about crawl budget, and the URL patterns, soft errors and duplicates that waste crawling.",
+    },
+  ],
 };

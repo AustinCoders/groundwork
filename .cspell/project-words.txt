@@ -1333,3 +1333,12 @@ setvalidity
 htmlrimg
 htmlsec
 nonced
+Bingbot
+Crawlable
+bingbot
+crawlable
+gclid
+htmlseo
+noindexed
+refetched
+sitemapindex

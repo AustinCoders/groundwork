@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { htmlSeoSharingScale } from "./html/html-seo-sharing-scale";
 import { htmlSecurity } from "./html/html-security";
 import { htmlResponsiveImages } from "./html/html-responsive-images";
 import { htmlWebComponentsDepth } from "./html/html-web-components-depth";
@@ -65,16 +66,6 @@ export const htmlNotes: NotesFile = {
       subtitle: "",
       body: "",
     },
-    {
-      id: "html-seo-sharing-scale",
-      num: "A7",
-      title: "HTML for SEO & sharing at scale",
-      short: "SEO & sharing at scale",
-      levels: ["advanced"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlSeoSharingScale,
   ],
 };
