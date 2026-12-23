@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { htmlEmbeddedContent } from "./html/html-embedded-content";
 import { htmlAccessibilityFundamentals } from "./html/html-accessibility-fundamentals";
 import { htmlFormsDepth } from "./html/html-forms-depth";
 import { htmlLandmarks } from "./html/html-landmarks";
@@ -33,17 +34,7 @@ export const htmlNotes: NotesFile = {
     htmlLandmarks,
     htmlFormsDepth,
     htmlAccessibilityFundamentals,
-    {
-      id: "html-embedded-content",
-      num: "I4",
-      title: "Embedded content",
-      short: "Embedded content",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlEmbeddedContent,
     {
       id: "html-web-components-intro",
       num: "I5",

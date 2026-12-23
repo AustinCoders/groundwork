@@ -413,4 +413,48 @@ export const htmlSources: TopicSources = {
         "tabindex values: negative means focusable but not sequentially, zero follows source order, positive values come first in ascending order, and the integer parsing of the value.",
     },
   ],
+  "html-embedded-content": [
+    {
+      label: "HTML Standard: The iframe, embed and object elements",
+      url: "https://html.spec.whatwg.org/multipage/iframe-embed-object.html",
+      kind: "spec",
+      backs:
+        "iframe src, srcdoc (and srcdoc winning over src), name, sandbox tokens, allow, allowfullscreen, width, height, referrerpolicy and loading; embed as a void element; object with fallback content.",
+    },
+    {
+      label: "HTML Standard: Sandboxing",
+      url: "https://html.spec.whatwg.org/multipage/browsers.html#sandboxing",
+      kind: "spec",
+      backs:
+        "The sandboxing flags an empty sandbox sets, the sandboxed origin flag that gives a document an opaque origin, and flags inherited by nested frames.",
+    },
+    {
+      label: "HTML Standard: Cross-document messaging",
+      url: "https://html.spec.whatwg.org/multipage/web-messaging.html",
+      kind: "spec",
+      backs:
+        'postMessage with a target origin, "*" and "/", structured cloning of the message, and MessageEvent origin, source and data, with the advice to check the origin.',
+    },
+    {
+      label: "W3C Permissions Policy",
+      url: "https://www.w3.org/TR/permissions-policy/",
+      kind: "spec",
+      backs:
+        "The allow attribute's syntax, allowlists with *, 'self', 'src' and 'none', 'src' as the default, default allowlists, and frames limited by their parent's policy.",
+    },
+    {
+      label: "HTML Standard: The canvas element",
+      url: "https://html.spec.whatwg.org/multipage/canvas.html",
+      kind: "spec",
+      backs:
+        "canvas width and height defaulting to 300 by 150, fallback content, and the origin-clean flag that makes getImageData, toDataURL and toBlob throw after a cross-origin draw.",
+    },
+    {
+      label: "Chrome for Developers: Lazy load third-party resources with facades",
+      url: "https://developer.chrome.com/docs/lighthouse/performance/third-party-facades",
+      kind: "docs",
+      backs:
+        "Lighthouse's facade audit: a static stand-in for a third-party embed that loads the real embed on interaction, with lite-youtube-embed as an example.",
+    },
+  ],
 };

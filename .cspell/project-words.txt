@@ -1294,3 +1294,8 @@ requestsubmit
 webauthn
 focusability
 htmla
+Temml
+hqdefault
+htmlembed
+styleable
+unsandboxed
