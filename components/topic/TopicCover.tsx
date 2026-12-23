@@ -60,7 +60,7 @@ export function TopicCover({
   aside?: ReactNode;
   extraLink?: { href: string; label: string };
 }) {
-  const progress = useCoverProgress({ topicId, basePath, cards, completion, checkChapterIds });
+  const progress = useCoverProgress({ basePath, cards, completion, checkChapterIds });
   const { plan, written, firstReadyId, totalExercises, continueHref, continueLabel } = progress;
   const nextBand = parts.length + 1;
 

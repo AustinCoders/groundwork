@@ -16,12 +16,17 @@ it did before accounts existed: no sign-in button, and the login-only views stay
 | Login-only views | `/progress`, `/review`, the mock interview's readiness board, the whiteboard's saved-boards list                                                                                    |
 | Tests            | `tests/account-sync.test.ts` (merge rules, redirects, form checks); RLS was checked against the migration in PGlite with an emulated `auth` schema                                  |
 
-The Supabase security advisor reports one warning, on purpose: `delete_my_account()` is a `SECURITY DEFINER`
-function that signed-in users can call. It deletes only the caller (`auth.uid()`), and anonymous callers are refused.
+The Supabase security advisor currently reports three kinds of finding:
+
+- **RLS enabled, no policy** on the tables that only functions reach. This is by design: nobody reads or writes them
+  directly, and every access goes through a function.
+- **`SECURITY DEFINER` functions executable by `anon` or `authenticated`.** Also by design: every such function checks
+  the caller (`auth.uid()`) before it reads or writes, and refuses anonymous callers where it must.
+- **Leaked password protection disabled.** The owner still has to turn it on in the Supabase Auth settings.
 
 ## Fields
 
-- **Create account:** name (2 to 60 characters), email, password (8 to 72 characters with a letter and a number, shown
+- **Create account:** name (2 to 60 characters), email, password (10 to 72 characters with a small letter, a capital letter and a number, as `lib/account/errors.ts` checks; shown
   as a live checklist, with a Show button instead of a second password field). Google and GitHub skip all three.
 - **Sign in:** email and password, with "Forgot password?", or an email link and 6-digit code, or Google or GitHub.
 - **Profile, optional, on `/account`:** name, goal (learn, interview, switch jobs, level up), level (beginner,

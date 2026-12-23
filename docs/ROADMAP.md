@@ -1,11 +1,14 @@
 # Roadmap
 
-What is left to build, in the order it is worth building, and why. Site figures were measured against
-the build; market figures are cited, with the weaker ones marked. Last measured 15 September 2026.
+What is left to build, in the order it is worth building, and why. Market figures are cited, with the
+weaker ones marked. The exercise and word columns in section 0 were measured on 15 September 2026; the
+topic and chapter counts were recounted from `lib/content` on 23 December 2026.
 
-The site is production-ready as it stands: 602 prerendered pages on a CDN, security headers, and CI
-that typechecks, lints, spell-checks, runs unit tests, a Playwright smoke and accessibility suite,
-and Lighthouse budgets. Nothing below is broken. It is what the site needs in order to grow.
+The site is production-ready as it stands: static pages on a CDN, security headers, and CI
+(`.github/workflows/check.yml`) that typechecks, lints, checks comments, formatting and spelling, runs the
+unit tests, builds the site and runs one Playwright smoke spec. The old browser accessibility suite was
+removed, and Lighthouse budgets run only on request (`npm run build && npm run test:perf`). Nothing below
+is broken. It is what the site needs in order to grow.
 
 A visual version of this file, with progress bars, is [`roadmap.html`](roadmap.html).
 
@@ -13,20 +16,20 @@ A visual version of this file, with progress bars, is [`roadmap.html`](roadmap.h
 
 ## 0. Content — the half the engineering serves
 
-Measured today: **7 of 32 topics are written** — 227 chapters written in all, Git's 18 standalone
-sections among them, and 358 still outlines.
+Counted on 23 December 2026: **6 of the 55 topics in `content/topics.ts` have written chapters, plus
+Git's 18 standalone sections** — 253 chapters written in all, Git's sections among them, and 783 still
+outlines.
 
 | Topic             | Written   | Exercises | Words | Cheat page |
 | ----------------- | --------- | --------- | ----- | ---------- |
 | JavaScript        | 41        | 99        | 54k   | yes        |
 | React             | 57        | 135       | 42k   | yes        |
-| DSA               | 34        | 277       | 48k   | **no**     |
-| System Design     | 33        | **0**     | 95k   | **no**     |
+| DSA               | 48        | 277       | 48k   | **no**     |
+| System Design     | 36        | **0**     | 95k   | **no**     |
 | Interview book    | 27 rounds | **0**     | 61k   | —          |
 | How this is built | 26        | —         | 7k    | —          |
 | Git               | 18        | **0**     | —     | yes        |
-| The other 14      | outline   | —         | —     | —          |
-| The new 11        | not begun | —         | —     | —          |
+| The other 48      | outline   | —         | —     | —          |
 
 **One correction.** The last version of this file said the interview book held 405 questions.
 Counted one question object at a time, it holds **230** across 27 rounds.
@@ -265,10 +268,10 @@ Ideas kept for later, not planned yet. Each one needs an owner decision before w
 | Optional login and cross-device sync         | Built on `feature/p0-accounts-sync`; owner setup in `docs/accounts.md`                                                                                                                                                                                                                                                               |
 | README "Handwritten" claim                   | Fixed                                                                                                                                                                                                                                                                                                                                |
 | `feature/chapter-sources`                    | Merged to `main`                                                                                                                                                                                                                                                                                                                     |
-| CI running `npm run check`                   | `.github/workflows/check.yml`: check, build and the e2e smoke spec on pull requests and pushes to `main`                                                                                                                                                                                                                             |
+| CI running `npm run check`                   | `.github/workflows/check.yml`: check, `npm audit`, build and the e2e smoke spec on pull requests and on pushes to `main`, `develop` and every working branch                                                                                                                                                                         |
 | React: 15 interview chapters to the standard | Done on `feature/p0-accounts-sync`: all 15 at 3,500 to 4,100 words by the chapter-standards count, each with a traced table, pitfalls, an interview block and a before-you-move-on list, and every behaviour quoted run against React 19.3.1 in jsdom first. Every exercise on these chapters has three hints and at least six tests |
 | JS and React 5-question self-checks          | Not started. Reuse the System Design practice-card path (`lib/designPool.ts`, no saved state) rather than the DSA check, which routes through placement                                                                                                                                                                              |
-| Dependabot dev-tooling PR                    | Held: it moves `typescript` to 7, which ships without the JavaScript compiler API the playground imports in the browser. `.github/dependabot.yml` now ignores TypeScript majors; close that PR and let the next run open one without it                                                                                              |
+| Dependabot dev-tooling PR                    | Closed: Dependabot version updates were turned off on 2026-12-22 and its config removed. Dependencies are updated by hand on a `chore/` branch; keep `typescript` below 7, which ships without the JavaScript compiler API the playground imports in the browser                                                                     |
 
 ---
 
@@ -440,7 +443,7 @@ those before starting.
 - No test for the cover's interview-book footer link (TP-2).
 - The Chapters-sheet accessibility state across the nine themes is unverified (TP-3).
 - No layout-shift check for the loading skeleton (TP-4).
-- The Chapters-sheet and keyboard test (`e2e/keyboard.spec.ts`) runs only on a Git chapter, not on a How-this-is-built chapter (TP-8).
+- The Chapters sheet has no keyboard test since the old browser suite was cut; it was only ever checked on a Git chapter, not on a How-this-is-built chapter (TP-8).
 
 ## Open work carried over from the retired planning tickets
 

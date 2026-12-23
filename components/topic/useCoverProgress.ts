@@ -16,13 +16,11 @@ export interface CoverCard extends SeriesCard<LevelId> {
 }
 
 export function useCoverProgress({
-  topicId,
   basePath,
   cards,
   completion,
   checkChapterIds,
 }: {
-  topicId: string;
   basePath: string;
   cards: CoverCard[];
   completion?: Completion;
@@ -43,7 +41,7 @@ export function useCoverProgress({
     [cards]
   );
 
-  const plan = useReadingPlan(stations, topicId, completion);
+  const plan = useReadingPlan(stations, completion);
   const states = useChapterStates(completion, plan.readable, checkChapterIds, plan.done);
   const stateTotals = countStates(
     plan.readable.map((s) => s.id),

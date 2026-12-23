@@ -54,10 +54,9 @@ function useLevelUp(level: number): boolean {
     } catch {
       return;
     }
-    if (level > last) {
-      const t = setTimeout(() => setCelebrate(true), 0);
-      return () => clearTimeout(t);
-    }
+    if (level <= last) return;
+    const t = setTimeout(() => setCelebrate(true), 0);
+    return () => clearTimeout(t);
   }, [level]);
   return celebrate;
 }

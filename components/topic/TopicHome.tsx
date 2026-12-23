@@ -54,7 +54,6 @@ export function TopicHome({
 }: TopicHomeProps) {
   const basePath = notesHref(topic.id);
   const progress = useCoverProgress({
-    topicId: topic.id,
     basePath,
     cards,
     completion: topic.completion,

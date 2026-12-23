@@ -2,6 +2,19 @@
 
 The rules every change to Groundwork follows, from the first commit to production. They apply to people and to AI agents alike. When a rule and a habit disagree, the rule wins; when a rule is wrong, change this file in a pull request.
 
+## How we work today
+
+The numbered sections below are the target. Until the GitHub plan allows branch protection, the day-to-day practice is
+simpler, and this is it:
+
+- Two developers work on short-lived `feature/`, `fix/`, `chore/`, `refactor/` and `test/` branches cut from `develop`.
+- Finished branches are merged into `develop` locally, not through pull requests; the owner pushes `develop` and `main`
+  from the owner's Mac, and only the AustinCoders account merges into `main`.
+- CI (`.github/workflows/check.yml`) runs on every push to a working branch, to `develop` and to `main`, so every
+  change is checked on GitHub even without a pull request. Push the branch and wait for green before merging it.
+- Pull requests, required reviews and branch protection (sections 4 and 16) are turned on as soon as the GitHub plan
+  allows. Until then, review means reading the branch's diff before the local merge.
+
 ## 1. Branches
 
 Two branches live forever. Everything else is short-lived and starts from `develop`.
@@ -36,6 +49,7 @@ Two branches live forever. Everything else is short-lived and starts from `devel
 - Commits are authored as akshataustin. No co-author trailers.
 - Never commit secrets, `.env.local`, build output, `public/wasm/` copies or editor files.
 - The pre-commit hook runs eslint, prettier and the spell checker on staged files; the pre-push hook runs the comments check. Do not skip hooks.
+- The pre-push hook prunes old Vercel deployments only when asked: `GW_VERCEL_CLEANUP=1 git push` dispatches the `vercel-cleanup` workflow first. Without the variable it skips at once, because the cleanup can delete the `develop` preview and older production deployments.
 
 ## 4. Pull requests and review
 
@@ -66,7 +80,7 @@ Two branches live forever. Everything else is short-lived and starts from `devel
 ## 7. Tests and CI
 
 - `npm run check` runs typecheck, lint, the comments check, formatting, spelling and the unit tests. `npm run build` and `npm run test:e2e` run the production build and the browser smoke spec.
-- GitHub Actions runs all of it on every pull request and every push to `main` or `develop`. A red check blocks the merge; fix the cause, never skip or delete the test.
+- GitHub Actions runs all of it, plus `npm audit --omit=dev --audit-level=moderate`, on every pull request and on every push to `main`, `develop` or a `feature/`, `fix/`, `chore/`, `refactor/` or `test/` branch. A red check blocks the merge; fix the cause, never skip or delete the test.
 - A bug fix comes with a test that fails without the fix.
 - Numbers written into `content/architecture/` are asserted by `tests/claims.test.ts`.
 

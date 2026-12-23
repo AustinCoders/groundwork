@@ -20,6 +20,9 @@ const topicChapters = all.flatMap((t) => chapters(t.id));
 const written = topicChapters.filter((c) => c.ready).length;
 const outlines = topicChapters.length - written;
 const exerciseCount = exercises().length;
+const unitTestFiles = readdirSync(join(process.cwd(), "tests"), { recursive: true, encoding: "utf8" }).filter((file) =>
+  file.endsWith(".test.ts")
+).length;
 
 const writtenIncludingGit = stats.writtenChapters;
 const totalIncludingGit = topicChapters.length + (writtenIncludingGit - written);
@@ -115,6 +118,11 @@ const cases: { file: string; claim: string; about: string }[] = [
     file: "README.md",
     claim: `| **Interview book** | ${INTERVIEW_TOTAL_ROUNDS} rounds`,
     about: "the interview book row",
+  },
+  {
+    file: "content/architecture/arch-testing.ts",
+    claim: `<h3>Unit tests: ${unitTestFiles} files</h3>`,
+    about: "the unit test file count",
   },
 ];
 

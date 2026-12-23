@@ -13,7 +13,7 @@ class ResultWidget extends WidgetType {
     super();
   }
 
-  eq(other: ResultWidget) {
+  override eq(other: ResultWidget) {
     const a = this.result;
     const b = other.result;
     return a.text === b.text && a.kind === b.kind && a.count === b.count;
@@ -28,7 +28,7 @@ class ResultWidget extends WidgetType {
     return span;
   }
 
-  ignoreEvent() {
+  override ignoreEvent() {
     return true;
   }
 }

@@ -2,7 +2,14 @@
 
 Read this and the memory index first in a new session. Update it at the end of every big task, in five lines or fewer per section, then clear the chat.
 
-## State (2026-10-16)
+## State (2026-12-23)
+
+- `develop` and `main` are merged locally on the owner's Mac and wait for the owner's push.
+- Production database has all 24 migrations; the `chat-image-cleanup` function is deployed.
+- `feature/wave-1` holds 50 unreviewed TS and HTML chapters; do not merge it into `develop` until they are reviewed. `feature/js-batch-2` is open.
+- Standards work in progress on `chore/standards-quick`, `refactor/lib-boundaries` and `test/sync-and-functions`.
+
+## State (2026-10-16, old)
 
 - `main` = `origin/main` = `8d7cd7b`: the DSA course is live (48 written chapters, a question pool for each, 934 exercises). Branches `feature/dsa-rebuild` and `feature/platform-topics` are kept.
 - Planned work: the BMad planning folder and skills were removed; the open entries (28 DSA, 1 groundwork) now live in `docs/ROADMAP.md`, and the old text is in git history up to commit `2da0b19`.
