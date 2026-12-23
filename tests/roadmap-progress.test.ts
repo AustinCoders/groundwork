@@ -14,7 +14,9 @@ import {
 const frontend = roadmap("frontend")!;
 const stepsOf = (id: string) => roadmap(id)!.stages.flatMap((stage) => stage.steps);
 const js = stepsOf("frontend").find((step) => step.key === "topic:js")!;
-const html = stepsOf("frontend").find((step) => step.key === "topic:html")!;
+const unwritten = ["frontend", "backend"]
+  .flatMap(stepsOf)
+  .find((step) => step.key.startsWith("topic:") && step.written === 0)!;
 const round = stepsOf("interview").find((step) => step.key === "round:r2")!;
 
 describe("reading the saved progress", () => {
@@ -40,8 +42,8 @@ describe("the state of one step", () => {
   });
 
   it("marks a topic with nothing written as an outline that can never be started or finished", () => {
-    expect(html.written).toBe(0);
-    expect(stepProgress(html, new Set(js.progressIds))).toEqual({ done: 0, total: 0, status: "outline" });
+    expect(unwritten, "expected a roadmap topic with nothing written").toBeDefined();
+    expect(stepProgress(unwritten, new Set(js.progressIds))).toEqual({ done: 0, total: 0, status: "outline" });
   });
 
   it("treats a round as one unit", () => {

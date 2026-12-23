@@ -1,4 +1,6 @@
 import type { NotesFile } from "./types";
+import { htmlSemanticElements } from "./html/html-semantic-elements";
+import { htmlDocumentStructure } from "./html/html-document-structure";
 
 export const htmlNotes: NotesFile = {
   meta: {
@@ -12,28 +14,8 @@ export const htmlNotes: NotesFile = {
   hero: { figure: "" },
 
   chapters: [
-    {
-      id: "html-document-structure",
-      num: "B1",
-      title: "Document structure & the parser",
-      short: "Document structure",
-      levels: ["beginner"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
-    {
-      id: "html-semantic-elements",
-      num: "B2",
-      title: "Text & semantic elements",
-      short: "Semantic elements",
-      levels: ["beginner"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlDocumentStructure,
+    htmlSemanticElements,
     {
       id: "html-links-images-media",
       num: "B3",

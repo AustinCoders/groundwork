@@ -160,9 +160,10 @@ export function enhanceTryBlocks(container: HTMLElement) {
 
     const terminal = consoleRunner(out, block.dataset.lang);
     const react = block.dataset.run === "react";
+    const html = block.dataset.run === "html";
     const preview = el("div", "try__preview");
     preview.hidden = true;
-    if (react) block.insertBefore(preview, out);
+    if (react || html) block.insertBefore(preview, out);
 
     btn.addEventListener("click", () => {
       btn.disabled = true;
@@ -172,9 +173,44 @@ export function enhanceTryBlocks(container: HTMLElement) {
         btn.textContent = "Run again";
       };
       if (react) runReactPreview(pre.innerText, preview, out, done);
+      else if (html) runHtmlPreview(pre.innerText, preview, out, done);
       else terminal.run(pre.innerText, done);
     });
   });
+}
+
+const htmlListeners = new WeakMap<HTMLElement, (event: MessageEvent) => void>();
+
+function runHtmlPreview(markup: string, preview: HTMLElement, out: HTMLElement, done: () => void) {
+  const previous = htmlListeners.get(preview);
+  if (previous) window.removeEventListener("message", previous);
+  preview.hidden = false;
+  out.hidden = true;
+  out.innerHTML = "";
+  preview.innerHTML = "";
+  const frame = document.createElement("iframe");
+  frame.title = "Preview of the HTML above";
+  frame.setAttribute("sandbox", "allow-scripts allow-forms");
+  frame.className = "preview-frame";
+  const listener = (event: MessageEvent) => {
+    if (event.source !== frame.contentWindow || event.data?.type !== "console") return;
+    const entry = event.data.payload as RunnerOutputEntry;
+    if (entry.kind === "table") return;
+    out.hidden = false;
+    const line = el(
+      "div",
+      entry.kind === "error" ? "err" : entry.kind === "warn" || entry.kind === "system" ? "dim" : "ok"
+    );
+    line.textContent = entry.text;
+    out.appendChild(line);
+  };
+  htmlListeners.set(preview, listener);
+  window.addEventListener("message", listener);
+  import("@/lib/htmlPreview").then(({ htmlPreviewDocument }) => {
+    frame.srcdoc = htmlPreviewDocument(markup);
+    preview.appendChild(frame);
+    done();
+  }, done);
 }
 
 let reactRun: { stop: () => void } | null = null;
@@ -287,15 +323,19 @@ export function enhancePredictBlocks(container: HTMLElement) {
     const tools = el("div", "predict__tools");
     const again = el("button", "try__tool", "Try again");
     again.type = "button";
-    const runIt = el("button", "try__tool", "Run it to check");
+    const html = block.dataset.run === "html";
+    const runIt = el("button", "try__tool", html ? "Show it to check" : "Run it to check");
     runIt.type = "button";
     tools.appendChild(again);
     if (pre) tools.appendChild(runIt);
     tools.hidden = true;
     const out = el("div", "demo__term");
     out.hidden = true;
+    const preview = el("div", "try__preview");
+    preview.hidden = true;
     why.after(tools);
     tools.after(out);
+    if (html) out.before(preview);
     const terminal = consoleRunner(out, block.dataset.lang);
 
     const buttons = items.map((item, index) => {
@@ -343,15 +383,18 @@ export function enhancePredictBlocks(container: HTMLElement) {
       tools.hidden = true;
       out.hidden = true;
       out.innerHTML = "";
+      preview.hidden = true;
       buttons[0].focus();
     });
 
     runIt.addEventListener("click", () => {
       if (!pre) return;
       runIt.disabled = true;
-      terminal.run(pre.innerText, () => {
+      const enable = () => {
         runIt.disabled = false;
-      });
+      };
+      if (html) runHtmlPreview(pre.innerText, preview, out, enable);
+      else terminal.run(pre.innerText, enable);
     });
   });
 }

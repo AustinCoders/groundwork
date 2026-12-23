@@ -9,10 +9,9 @@ export const PATH_LEVEL_IDS = ["beginner", "intermediate", "advanced"];
 
 export { PINNED_LEVEL_HOME_TOPIC_IDS };
 
-export const PINNED_PATH_TOPIC_IDS = ["js", "react", "dsa", "system-design", "typescript"];
+export const PINNED_PATH_TOPIC_IDS = ["js", "react", "dsa", "system-design", "typescript", "html"];
 
 export const PINNED_OUTLINE_TOPIC_IDS = [
-  "html",
   "css",
   "nextjs",
   "nestjs",

@@ -7,6 +7,7 @@ import { reactComponents } from "./practice/react-components";
 import { company } from "./practice/company";
 import { company2 } from "./practice/company2";
 import { company3 } from "./practice/company3";
+import { htmlPractice } from "./practice/html";
 import { typescriptPractice } from "./practice/typescript";
 
 export const practice: Exercise[] = [
@@ -19,4 +20,5 @@ export const practice: Exercise[] = [
   ...company2,
   ...company3,
   ...typescriptPractice,
+  ...htmlPractice,
 ];

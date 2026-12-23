@@ -4,6 +4,7 @@ import { jsSources } from "./js";
 import { reactSources } from "./react";
 import { systemDesignSources } from "./system-design";
 import { typescriptSources } from "./typescript";
+import { htmlSources } from "./html";
 import type { ChapterSource, TopicSources } from "./types";
 
 export const SOURCES_BY_TOPIC: Record<string, TopicSources> = {
@@ -12,6 +13,7 @@ export const SOURCES_BY_TOPIC: Record<string, TopicSources> = {
   dsa: dsaSources,
   "system-design": systemDesignSources,
   git: gitSources,
+  html: htmlSources,
   typescript: typescriptSources,
 };
 

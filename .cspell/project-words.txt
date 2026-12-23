@@ -1260,3 +1260,11 @@ cand
 extendeddiagnostics
 generatetrace
 tsperf
+Poha
+doctypes
+hashless
+htmldoc
+htmlsem
+misnested
+mojibake
+prescan

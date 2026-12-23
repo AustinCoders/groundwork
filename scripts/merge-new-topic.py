@@ -48,7 +48,10 @@ def ensure_practice():
         'import { company3 } from "./practice/company3";\n',
         f'import {{ company3 }} from "./practice/company3";\nimport {{ {TOPIC_CAMEL}Practice }} from "./practice/{TOPIC}";\n',
     )
-    text = text.replace("  ...company3,\n];", f"  ...company3,\n  ...{TOPIC_CAMEL}Practice,\n];")
+    closing = text.index("\n];", text.index("export const practice"))
+    text = text[:closing] + f"\n  ...{TOPIC_CAMEL}Practice," + text[closing:]
+    if f"...{TOPIC_CAMEL}Practice," not in text:
+        raise SystemExit(f"could not add {TOPIC_CAMEL}Practice to content/practice.ts")
     registry.write_text(text)
 
 

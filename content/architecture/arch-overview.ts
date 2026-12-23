@@ -46,9 +46,9 @@ export const archOverview: Chapter = {
 <tr><td>Prerendered routes</td><td>1,803 in a local production build of this branch, counted from <code>.next/prerender-manifest.json</code></td></tr>
 <tr><td>Server functions</td><td>3, all under <code>/api/</code></td></tr>
 <tr><td>Databases</td><td>1 hosted Postgres (Supabase), used only by optional accounts</td></tr>
-<tr><td>Topics</td><td>55 — 6 written, 47 outlined, 2 standalone</td></tr>
-<tr><td>Written chapters</td><td>282, plus 754 outlines</td></tr>
-<tr><td>Exercises with tests</td><td>1131</td></tr>
+<tr><td>Topics</td><td>55 — 7 written, 46 outlined, 2 standalone</td></tr>
+<tr><td>Written chapters</td><td>284, plus 752 outlines</td></tr>
+<tr><td>Exercises with tests</td><td>1141</td></tr>
 <tr><td>Interview questions</td><td>420 across 27 rounds</td></tr>
 <tr><td>Editor languages</td><td>17, of which 11 run in the browser</td></tr>
 <tr><td>Application code</td><td>274 TypeScript files in <code>app/</code>, <code>components/</code> and <code>lib/</code>, 26,684 lines</td></tr>
