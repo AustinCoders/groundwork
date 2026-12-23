@@ -33,6 +33,7 @@ let client: SupabaseClient | null = null;
 let userId: string | null = null;
 let timer: ReturnType<typeof setInterval> | null = null;
 let queue: Promise<void> = Promise.resolve();
+let primed = false;
 const lastSeen = new Map<string, string>();
 const dirty = new Set<string>();
 const rejected = new Set<string>();
@@ -221,6 +222,7 @@ async function pull(db: SupabaseClient, user: string): Promise<void> {
     lastSeen.set(key, readRaw(key) ?? mergedRaw);
     dirty.delete(key);
   }
+  primed = true;
   meta.pulledAt = Date.now();
   writeMeta(meta);
   if (toPush.length) await pushKeys(db, user, toPush, meta);
@@ -235,7 +237,9 @@ function scan(): string[] {
   for (const key of localKeys()) {
     const raw = readRaw(key);
     if (raw === null) continue;
-    if (lastSeen.get(key) !== raw) {
+    const seen = lastSeen.get(key);
+    if (seen === undefined && !primed) continue;
+    if (seen !== raw) {
       lastSeen.set(key, raw);
       meta.at[key] = now;
       dirty.add(key);
@@ -312,6 +316,7 @@ export function startSync(db: SupabaseClient, user: string): Promise<void> {
   stopSync();
   client = db;
   userId = user;
+  primed = false;
   lastSeen.clear();
   dirty.clear();
   rejected.clear();
