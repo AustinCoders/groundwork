@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { htmlStructuredData } from "./html/html-structured-data";
 import { htmlEmbeddedContent } from "./html/html-embedded-content";
 import { htmlAccessibilityFundamentals } from "./html/html-accessibility-fundamentals";
 import { htmlFormsDepth } from "./html/html-forms-depth";
@@ -46,17 +47,7 @@ export const htmlNotes: NotesFile = {
       subtitle: "",
       body: "",
     },
-    {
-      id: "html-structured-data",
-      num: "I6",
-      title: "Microdata & structured data",
-      short: "Structured data",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlStructuredData,
     {
       id: "html-progressive-enhancement",
       num: "I7",

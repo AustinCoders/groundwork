@@ -457,4 +457,48 @@ export const htmlSources: TopicSources = {
         "Lighthouse's facade audit: a static stand-in for a third-party embed that loads the real embed on interaction, with lite-youtube-embed as an example.",
     },
   ],
+  "html-structured-data": [
+    {
+      label: "Google Search Central: Introduction to structured data markup",
+      url: "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data",
+      kind: "docs",
+      backs:
+        "Google supports JSON-LD, microdata and RDFa and recommends JSON-LD; structured data helps Google understand a page; testing with the Rich Results Test.",
+    },
+    {
+      label: "Google Search Central: General structured data guidelines",
+      url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
+      kind: "docs",
+      backs:
+        "Mark up visible, main, up-to-date content; use the most specific type; no guarantee of rich results; manual actions for spammy markup.",
+    },
+    {
+      label: "schema.org: Data model",
+      url: "https://schema.org/docs/datamodel.html",
+      kind: "docs",
+      backs:
+        "Types arranged in a hierarchy from Thing with multiple parents allowed, properties with expected types, and text accepted where a node is expected.",
+    },
+    {
+      label: "W3C: JSON-LD 1.1",
+      url: "https://www.w3.org/TR/json-ld11/",
+      kind: "spec",
+      backs:
+        "The @context, @type, @id and @graph keywords, node references, and embedding JSON-LD in HTML in a script element of type application/ld+json.",
+    },
+    {
+      label: "HTML Standard: Microdata",
+      url: "https://html.spec.whatwg.org/multipage/microdata.html",
+      kind: "spec",
+      backs:
+        "itemscope, itemtype, itemprop, itemid and itemref, nested items, and how a property's value comes from meta content, URLs, data value, time datetime or text.",
+    },
+    {
+      label: "HTML Standard: The script element",
+      url: "https://html.spec.whatwg.org/multipage/scripting.html",
+      kind: "spec",
+      backs:
+        "A script whose type is not a JavaScript MIME type or module is a data block that is not run, and restrictions on script content such as the text </script.",
+    },
+  ],
 };
