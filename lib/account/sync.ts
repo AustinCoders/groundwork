@@ -142,7 +142,7 @@ async function pushKeys(db: SupabaseClient, user: string, keys: string[], meta: 
     const raw = readRaw(key);
     if (raw === null || raw.length > MAX_SYNCED_CHARS) continue;
     const parsed = parse(raw);
-    if (!parsed.ok || parsed.value === undefined) continue;
+    if (!parsed.ok || parsed.value === undefined || parsed.value === null) continue;
     const at = meta.at[key] ?? Date.now();
     meta.at[key] = at;
     rows.push({ user_id: user, key, value: parsed.value, client_at: Math.floor(at) });

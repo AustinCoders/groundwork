@@ -229,6 +229,18 @@ describe("pushing local changes", () => {
     expect(fake.pushedKeys()).toEqual(["groundwork:dsa:lang"]);
   });
 
+  it("does not send a null value the not-null column would refuse on every check", async () => {
+    const notNull = { code: "23502", message: 'null value in column "value" violates not-null constraint' };
+    const fake = fakeDb({ upsert: (rows) => (rows.some((row) => row.value === null) ? notNull : null) });
+    await sync.startSync(fake.db, "user-1");
+
+    storage.setItem("groundwork:boards:last", "null");
+    await vi.advanceTimersByTimeAsync(5000 * 3);
+
+    expect(fake.upserts).toHaveLength(0);
+    expect(sync.syncStatus()).toMatchObject({ state: "idle", error: null });
+  });
+
   it("sends rows in batches of fifty", async () => {
     seed(Object.fromEntries(Array.from({ length: 120 }, (_, i) => [`jsnotes:code:ex-${i}`, `draft ${i}`])));
     const fake = fakeDb();
