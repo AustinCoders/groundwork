@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { htmlConstraintValidation } from "./html/html-constraint-validation";
 import { htmlProgressiveEnhancement } from "./html/html-progressive-enhancement";
 import { htmlWebComponentsIntro } from "./html/html-web-components-intro";
 import { htmlStructuredData } from "./html/html-structured-data";
@@ -41,17 +42,7 @@ export const htmlNotes: NotesFile = {
     htmlWebComponentsIntro,
     htmlStructuredData,
     htmlProgressiveEnhancement,
-    {
-      id: "html-constraint-validation",
-      num: "I8",
-      title: "The Constraint Validation API",
-      short: "Constraint validation",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlConstraintValidation,
 
     {
       id: "html-accessibility-depth",

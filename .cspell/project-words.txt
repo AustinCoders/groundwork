@@ -1312,3 +1312,8 @@ instock
 lookable
 makhani
 prefetchers
+checkvalidity
+htmlcv
+reportvalidity
+setcustomvalidity
+unparseable

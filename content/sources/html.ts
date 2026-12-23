@@ -588,4 +588,48 @@ export const htmlSources: TopicSources = {
         "CSS.supports() taking a property and value or one condition string, including the selector() function, and returning whether the browser supports it.",
     },
   ],
+  "html-constraint-validation": [
+    {
+      label: "HTML Standard: Constraints (form control infrastructure)",
+      url: "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constraints",
+      kind: "spec",
+      backs:
+        "Candidates and barred controls, the ValidityState flags, setCustomValidity, checkValidity, reportValidity, the invalid event, interactive validation on submit, and novalidate.",
+    },
+    {
+      label: "HTML Standard: The input element",
+      url: "https://html.spec.whatwg.org/multipage/input.html",
+      kind: "spec",
+      backs:
+        "The valid email address rule, url, the pattern attribute compiled with the v flag, min, max, step and the step base, minlength and maxlength, readonly, and value sanitisation.",
+    },
+    {
+      label: "MDN: ValidityState",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/ValidityState",
+      kind: "docs",
+      backs:
+        "The eleven ValidityState properties (valueMissing through customError and valid), what sets each one, and that the object is live on every form control.",
+    },
+    {
+      label: "Selectors Level 4: the user-interaction pseudo-classes",
+      url: "https://drafts.csswg.org/selectors-4/#user-pseudos",
+      kind: "spec",
+      backs:
+        "The :user-valid and :user-invalid pseudo-classes, which match only after the user has significantly interacted with a field, unlike :valid and :invalid.",
+    },
+    {
+      label: "W3C WAI: Understanding WCAG 2.2, Error Identification",
+      url: "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+      kind: "spec",
+      backs:
+        "Success criterion 3.3.1: when an input error is detected, the item in error is identified and the error is described to the user in text.",
+    },
+    {
+      label: "OWASP Input Validation Cheat Sheet",
+      url: "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
+      kind: "docs",
+      backs:
+        "Client-side validation can be bypassed by an attacker, so every input must also be validated on the server, with allow-list rules where possible.",
+    },
+  ],
 };
