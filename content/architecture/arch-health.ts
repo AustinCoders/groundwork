@@ -133,12 +133,11 @@ export const archHealth: Chapter = {
 <div class="table-scroll"><table>
 <thead><tr><th>Where</th><th>Says</th><th>Is</th></tr></thead>
 <tbody>
-<tr><td><code>docs/ROADMAP.md</code></td><td>602 prerendered pages</td><td>1,803 prerendered routes in a local build</td></tr>
 <tr><td><code>docs/ROADMAP.md</code>, section 6</td><td>A weekly cleanup keeping 5 and 5, with 24 hours of grace</td><td>Daily, keeping 3 and 2, with 6 hours</td></tr>
 <tr><td><code>docs/ROADMAP.md</code>, section 6</td><td><code>public/wasm/</code> is 18 MB</td><td>1.4 MB; the runtimes come from jsDelivr</td></tr>
 <tr><td><code>docs/ROADMAP.md</code>, section 7</td><td>No error service; <code>/git</code> shows crawlers 42 characters</td><td>Sentry is wired behind a DSN; <code>/git</code> renders its body on the server</td></tr>
 <tr><td><code>scripts/vercel-cleanup.mjs</code></td><td>Defaults of 5, 5 and 24 hours</td><td>The workflow overrides them with 3, 2 and 6</td></tr>
-<tr><td><code>lib/wasmAssets.ts</code></td><td>Six runtime versions typed in by hand</td><td>Only Pyodide and sql.js are checked against <code>package.json</code>. wasmoon, Ruby, php-wasm and Clang are not dependencies, so Dependabot never sees them</td></tr>
+<tr><td><code>lib/wasmAssets.ts</code></td><td>Six runtime versions typed in by hand</td><td>Only Pyodide and sql.js are checked against <code>package.json</code>. wasmoon, Ruby, php-wasm and Clang are not dependencies, so no dependency update ever reaches them</td></tr>
 <tr><td><code>lib/fonts.ts</code></td><td>Kalam at weights 300, 400 and 700</td><td>The roadmap flagged the 300 weight as barely used; it still ships</td></tr>
 </tbody>
 </table></div>
