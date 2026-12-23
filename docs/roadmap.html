@@ -1197,7 +1197,7 @@
       {
         "version": 1,
         "title": "Groundwork roadmap",
-        "updatedAt": "2026-09-30",
+        "updatedAt": "2026-12-23",
         "phases": [
           {
             "id": "p-fix",
@@ -1208,6 +1208,16 @@
             "id": "p-shipped",
             "name": "Shipped outside the plan",
             "note": "24–28 Sep. Built without a task on this page, listed so the roadmap stays a full record."
+          },
+          {
+            "id": "p-shipped-dec",
+            "name": "Shipped Oct–Dec",
+            "note": "Built between October and December 2026; listed so the roadmap stays a full record."
+          },
+          {
+            "id": "p-next",
+            "name": "Next: wave 1 review and release",
+            "note": ""
           },
           {
             "id": "p-audit",
@@ -1556,6 +1566,383 @@
             "doneOn": "2026-09-28"
           },
           {
+            "id": "s13",
+            "phase": "p-shipped-dec",
+            "title": "Company questions: hub, 22 company pages and whiteboards",
+            "why": "Reported interview questions by company, with full answers, so readers can prepare for a named loop.",
+            "effort": "",
+            "area": "Content",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "/company-questions (app/company-questions/, content/system-design/company-questions/): 22 companies with process timelines, design, coding, machine coding and LLD answers, CS and SQL sets, people rounds, answers that run in place, and Open on the whiteboard with walkthrough mode (lib/companyBoards.ts, lib/whiteboard/). Commits 0463531 to 5a885ab. On main.",
+            "doneOn": "2026-10-21"
+          },
+          {
+            "id": "s14",
+            "phase": "p-shipped-dec",
+            "title": "DSA course rebuilt: 48 chapters, checks, placement and 934 exercises",
+            "why": "DSA becomes a full course with a level check and a plan, not a list of chapters.",
+            "effort": "",
+            "area": "Content",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "content/dsa/ and /level/dsa: 48 chapters, a question pool per chapter, placement flow, step-through player, Python/Java/C++ code switch, 396 new exercises (7a93c15, 3ad3a86, ef1d7a1). On main (handoff 2026-10-16).",
+            "doneOn": "2026-10-15"
+          },
+          {
+            "id": "s15",
+            "phase": "p-shipped-dec",
+            "title": "System Design course: 36 chapters, question pools and design drills",
+            "why": "The largest written topic gets the missing chapters and a practice layer.",
+            "effort": "",
+            "area": "Content",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "content/system-design/: 12 new chapters (7be1822, 82c5527, 1a56610), 7–8 questions per chapter (lib/designPool.ts), design drills with starter boards for the six walkthroughs (07345cf). On main.",
+            "doneOn": "2026-10-19"
+          },
+          {
+            "id": "s16",
+            "phase": "p-shipped-dec",
+            "title": "Chapter rework: predict and try blocks, live React previews, JavaScript B1–I4",
+            "why": "Chapters a reader can run and check, and the first 21 JavaScript chapters rewritten to the content standard.",
+            "effort": "",
+            "area": "Content",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "Predict-the-output, editable try blocks, self-checks for any topic (lib/topicPool.ts, acdc6df) and live React previews (e88db91) are on develop, with JS B1–B5 (6a7855e). B6–I4 are only on feature/js-batch-2 (35d05dc to ba24b51), not merged. Method: docs/chapter-rework.md.",
+            "doneOn": "2026-12-22"
+          },
+          {
+            "id": "s17",
+            "phase": "p-shipped-dec",
+            "title": "Git sandbox",
+            "why": "A simulated terminal and commit graph with goal scenarios, so Git can be practised.",
+            "effort": "",
+            "area": "Product",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "lib/play/git/, 10 scenarios, embedded as data-play=\"git-…\" in the Rebase and Undoing anything chapters (090cc76, merged be6f9a0). On develop only.",
+            "doneOn": "2026-12-22"
+          },
+          {
+            "id": "s18",
+            "phase": "p-shipped-dec",
+            "title": "Chat, and the chat upgrade",
+            "why": "Members can talk one to one and in groups, with code, photos, replies and mentions.",
+            "effort": "",
+            "area": "Product",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "/messages: one-to-one and group chat (da6b207), then code blocks, photos, replies, @mentions, mute and alerts (4b0d045). On develop only; needs migrations 20261127200000_chat_boards and 20261222100000_chat_upgrade and the chat-image-cleanup function at release.",
+            "doneOn": "2026-12-22"
+          },
+          {
+            "id": "s19",
+            "phase": "p-shipped-dec",
+            "title": "Certificates",
+            "why": "Free certificates for finished tracks that anyone can check.",
+            "effort": "",
+            "area": "Product",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "/certificates and /certificate/[code], track lists in public.cert_tracks (634146d). On develop only; needs migration 20261222200000_certificates.",
+            "doneOn": "2026-12-22"
+          },
+          {
+            "id": "s20",
+            "phase": "p-shipped-dec",
+            "title": "Today page",
+            "why": "One page that shows a signed-in learner what to do today.",
+            "effort": "",
+            "area": "Product",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "/today: waiting work, today's plan, the next 14 days and the tools (c1a3517). On develop only.",
+            "doneOn": "2026-12-22"
+          },
+          {
+            "id": "s21",
+            "phase": "p-shipped-dec",
+            "title": "Grouped menu and Ctrl+K search",
+            "why": "One search box for the whole site, and a menu that scales to 50+ topics.",
+            "effort": "",
+            "area": "Product",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "Menu groups Learn, Practice, Interview, Community, You; Ctrl+K over chapters, problems, company and interview questions and Q&A (lib/globalSearch.ts, 7d65a2e). On develop only.",
+            "doneOn": "2026-12-22"
+          },
+          {
+            "id": "s22",
+            "phase": "p-shipped-dec",
+            "title": "Study groups, People and developer connections",
+            "why": "Learning with others: buddies, groups, peer mocks and a notification bell.",
+            "effort": "",
+            "area": "Product",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "app/people, app/groups: connections (763ae99), study buddies, groups, peer mock interviews, daily problem and weekly challenges (36a1c8b), realtime bell, web push, feed and mentors (cac9a5e), member profiles (d5225c2). On main, inferred from docs/handoff.md (their migrations are not in the pending list). Live classes and the weekly chapter plan (e91664e) are on develop only.",
+            "doneOn": "2026-11-26"
+          },
+          {
+            "id": "s23",
+            "phase": "p-shipped-dec",
+            "title": "Turnstile bot check and Resend email",
+            "why": "Sign-up is protected from bots, and the site can send its own email.",
+            "effort": "",
+            "area": "Infra",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "Cloudflare Turnstile in the sign-in dialog (lib/account/captcha.ts, 62acf53, on main). Resend sends the Monday weekly review email with one-click unsubscribe (supabase/functions/weekly-email, 8d52a06) and the site-check alert (fae2db5); both on develop only.",
+            "doneOn": "2026-12-22"
+          },
+          {
+            "id": "s24",
+            "phase": "p-shipped-dec",
+            "title": "Branch model and rule book",
+            "why": "main is production and develop is the next release, with written rules for both.",
+            "effort": "",
+            "area": "Infra",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "docs/RULEBOOK.md and the README (f1aeb8f, 0624953); Dependabot version updates turned off (5174af6). On develop; the owner still has to push develop and set it as the default branch.",
+            "doneOn": "2026-12-22"
+          },
+          {
+            "id": "s25",
+            "phase": "p-shipped-dec",
+            "title": "Runnable TypeScript blocks and live HTML previews",
+            "why": "The new topics' try and predict blocks run in the page.",
+            "effort": "",
+            "area": "Content",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "TypeScript try and predict blocks (e3e2bd0); HTML previews in a sandboxed frame with console (data-run=\"html\", lib/htmlPreview.ts, cc814f8); tests/chapter-links.test.ts. On feature/wave-1 only.",
+            "doneOn": "2026-12-23"
+          },
+          {
+            "id": "s26",
+            "phase": "p-shipped-dec",
+            "title": "React: the 15 interview chapters to the standard",
+            "why": "The most-read React chapters rewritten with traced examples, every behaviour run against React 19.3.1.",
+            "effort": "",
+            "area": "Content",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "react-usestate to react-performance (c829f3b to aa0831b); every exercise on them has three hints and six or more tests. On main with feature/p0-accounts-sync.",
+            "doneOn": "2026-11-22"
+          },
+          {
+            "id": "s27",
+            "phase": "p-shipped-dec",
+            "title": "Sign-in extras: two-step sign-in, backup codes, public profiles, readiness score",
+            "why": "Accounts that are safe and worth having.",
+            "effort": "",
+            "area": "Product",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "Email-first sign-in dialog (27a80fc), two-step sign-in and backup codes (62acf53, 29174ad), public profiles with share cards (75efa2e), readiness score, daily plan and streak freezes (3ea2126). On main. 10-character passwords (112a172) are on develop only.",
+            "doneOn": "2026-11-25"
+          },
+          {
+            "id": "s28",
+            "phase": "p-shipped-dec",
+            "title": "Resume lab",
+            "why": "Upload a resume and see the interview questions it invites, and its fixes.",
+            "effort": "",
+            "area": "Product",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "/resume, results built on the server for signed-in users with a daily limit (1ea2147, 7a52bff, 8518c59). On main.",
+            "doneOn": "2026-11-23"
+          },
+          {
+            "id": "s29",
+            "phase": "p-shipped-dec",
+            "title": "Roadmaps",
+            "why": "Each roadmap drawn from what is actually written, with the reader's progress on it.",
+            "effort": "",
+            "area": "Product",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "/roadmap with a hub view and side drawer (19a024d to 4452d7e). On main.",
+            "doneOn": "2026-10-17"
+          },
+          {
+            "id": "s30",
+            "phase": "p-shipped-dec",
+            "title": "Trust pages and sources on every chapter",
+            "why": "Readers can see who runs the site and where each claim comes from.",
+            "effort": "",
+            "area": "Content",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "About, changelog, contact and accessibility pages (b093f8e); sources and further reading on every written chapter, held by tests/chapter-sources.test.ts (1110f2c). On main. Terms page (fae2db5) on develop only.",
+            "doneOn": "2026-11-22"
+          },
+          {
+            "id": "s31",
+            "phase": "p-shipped-dec",
+            "title": "One home-style look across the site, and a first-visit tour",
+            "why": "Every page follows the home page's design, and new readers get a short tour.",
+            "effort": "",
+            "area": "Design",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "Menu pill and drawer on every page, topics, reading, practice, mock, review and progress redesigned (c8cba45 to d3ee5b7), skippable tour (0cebc9d), splash and page transitions (cff3aed). On main.",
+            "doneOn": "2026-10-12"
+          },
+          {
+            "id": "s32",
+            "phase": "p-shipped-dec",
+            "title": "Q&A, quizzes, flashcards and a job tracker",
+            "why": "Practice and community tools beyond chapters.",
+            "effort": "",
+            "area": "Product",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "Public Q&A with votes and reputation (a417e95); JS and React quizzes, spaced-repetition flashcards and a job application tracker (08926b9); System Design and Git quizzes and decks (bb02395). On develop only; needs migration 20261128200000_qa at release.",
+            "doneOn": "2026-12-22"
+          },
+          {
+            "id": "s33",
+            "phase": "p-shipped-dec",
+            "title": "23 new topics as outlines, with Mobile and Placement prep",
+            "why": "The topic map grows to 53 so readers can see what is coming.",
+            "effort": "",
+            "area": "Content",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "425 outline chapters, from C# & .NET to Aptitude & Reasoning (4f5ee29). On develop only.",
+            "doneOn": "2026-12-22"
+          },
+          {
+            "id": "s34",
+            "phase": "p-shipped-dec",
+            "title": "Content standard and session handoff",
+            "why": "One written standard for every chapter, checked by tests, and a handoff so sessions lose nothing.",
+            "effort": "",
+            "area": "Quality",
+            "source": "Built",
+            "status": "done",
+            "link": "",
+            "notes": "docs/content-standard.md, tests/chapter-standards.test.ts, npm run claims:sync, docs/handoff.md (9cc2c4c). On main.",
+            "doneOn": "2026-10-16"
+          },
+          {
+            "id": "n01",
+            "phase": "p-next",
+            "title": "Review the 50 wave-1 chapters (TypeScript 29, HTML 21)",
+            "why": "They were written first and reviewed later by the owner's rule; nothing ships unreviewed.",
+            "effort": "",
+            "area": "Content",
+            "source": "docs/handoff.md",
+            "status": "todo",
+            "link": "",
+            "notes": "Start from each package's verify.md in /tmp/rework/\u003cid>/: about 156 open claims for TypeScript, about 250 for HTML. Biggest: html-performance, html-structured-data, html-meta-head, ts-runtime-validation, ts-monorepo-setups. /tmp is lost if the container resets.",
+            "doneOn": null
+          },
+          {
+            "id": "n02",
+            "phase": "p-next",
+            "title": "Decide how the TypeScript chapters treat TypeScript 7",
+            "why": "TypeScript 6.0 and 7.1 (the native compiler) are published, and most chapters were checked on tsc 5.9.3.",
+            "effort": "",
+            "area": "Content",
+            "source": "docs/handoff.md",
+            "status": "todo",
+            "link": "",
+            "notes": "Linked to t21: the playground cannot move to 7 while it imports the compiler API.",
+            "doneOn": null
+          },
+          {
+            "id": "n03",
+            "phase": "p-next",
+            "title": "Finish HTML A6, then write CSS (25) and Node.js (41)",
+            "why": "The rest of wave 1.",
+            "effort": "",
+            "area": "Content",
+            "source": "docs/handoff.md",
+            "status": "todo",
+            "link": "",
+            "notes": "A6 is html-parsing-algorithm. CSS B1 css-cascade-specificity was in progress. Chapter numbers come from each topic's -notes.ts stub. Merge with scripts/merge-new-topic.py.",
+            "doneOn": null
+          },
+          {
+            "id": "n04",
+            "phase": "p-next",
+            "title": "Rework JavaScript I5–A12 and update the JS syllabus lists",
+            "why": "Finishes the JavaScript topic at the new standard.",
+            "effort": "",
+            "area": "Content",
+            "source": "docs/handoff.md",
+            "status": "todo",
+            "link": "",
+            "notes": "I5–I7 were written with reviews unfinished and I8–I9 half written (gw-rework-wip.tar.gz). Then update the syllabus lists in content/topics.ts; I7 dropped its immutability part, so check another chapter covers it.",
+            "doneOn": null
+          },
+          {
+            "id": "n05",
+            "phase": "p-next",
+            "title": "Balance React quiz answer lengths",
+            "why": "In 37 of 42 React questions the right answer is the longest choice, which gives it away.",
+            "effort": "",
+            "area": "Content",
+            "source": "docs/handoff.md",
+            "status": "todo",
+            "link": "",
+            "notes": "Rebalance like the new banks (docs/ROADMAP.md quick wins).",
+            "doneOn": null
+          },
+          {
+            "id": "n06",
+            "phase": "p-next",
+            "title": "Build and e2e on feature/js-batch-2 and feature/wave-1, then merge into develop",
+            "why": "Both branches have green unit tests but no full build and e2e run.",
+            "effort": "",
+            "area": "Infra",
+            "source": "docs/handoff.md",
+            "status": "todo",
+            "link": "",
+            "notes": "npm run build, then npm run test:e2e on port 3100, for each branch; then merge into develop.",
+            "doneOn": null
+          },
+          {
+            "id": "n07",
+            "phase": "p-next",
+            "title": "Release: migrations, chat-image-cleanup, merge develop into main",
+            "why": "Everything on develop reaches the live site.",
+            "effort": "",
+            "area": "Infra",
+            "source": "docs/handoff.md",
+            "status": "todo",
+            "link": "",
+            "notes": "Apply 20261222100000_chat_upgrade and 20261222200000_certificates (and the five earlier pending ones: chat_boards, group_classes_plan, qa, weekly_email, hardening), deploy the chat-image-cleanup edge function, raise the Supabase password minimum to 10, then the AustinCoders account merges develop into main (docs/RULEBOOK.md).",
+            "doneOn": null
+          },
+          {
             "id": "t45",
             "phase": "p-audit",
             "title": "Remove the rest of the CV from the Interview book",
@@ -1615,10 +2002,10 @@
             "effort": "2 hrs",
             "area": "Data",
             "source": "Audit 28 Sep · C2",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — the question bank's drillable count is tied back to the site's 420-question total (commit 96541de).",
+            "doneOn": "2026-10-01"
           },
           {
             "id": "t50",
@@ -1628,10 +2015,10 @@
             "effort": "2–3 hrs",
             "area": "Data",
             "source": "Audit 28 Sep · C3, C4, C8",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — the JS tagline, README and Playground language counts and the ROADMAP.md figures match the content (commit 5a95689); /soon was replaced by real pages for unwritten topics (39c8880).",
+            "doneOn": "2026-10-01"
           },
           {
             "id": "t51",
@@ -1641,10 +2028,10 @@
             "effort": "2–3 hrs",
             "area": "SEO",
             "source": "Audit 28 Sep · S1",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — a per-section share image on every page (commit 97a1fef).",
+            "doneOn": "2026-10-01"
           },
           {
             "id": "t52",
@@ -1654,10 +2041,10 @@
             "effort": "1 hr",
             "area": "SEO",
             "source": "Audit 28 Sep · S3",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — problem breadcrumbs name their real topic (commit 97a1fef).",
+            "doneOn": "2026-10-01"
           },
           {
             "id": "t53",
@@ -1667,10 +2054,10 @@
             "effort": "1 hr",
             "area": "SEO",
             "source": "Audit 28 Sep · S8",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — app/sitemap.ts lists /mock, /interview/questions and /privacy, drops /practice, and dates entries by content (commit 97a1fef).",
+            "doneOn": "2026-10-01"
           },
           {
             "id": "t54",
@@ -1682,7 +2069,7 @@
             "source": "Audit 28 Sep · code 6",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — the code is ready (lib/errorTracking.ts adds the Sentry origin to the CSP once a DSN is set), but NEXT_PUBLIC_SENTRY_DSN is still not set on Vercel; owner task.",
             "doneOn": null
           },
           {
@@ -1695,7 +2082,7 @@
             "source": "t08",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — needs the owner's Search Console and Bing accounts.",
             "doneOn": null
           },
           {
@@ -1706,10 +2093,10 @@
             "effort": "1 hr",
             "area": "Infra",
             "source": "Audit 28 Sep · code 7",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — fa7d388 added the comments check, permissions and commit-pinned actions; CI was later removed (fc8d742) and rebuilt as .github/workflows/check.yml (d0bc35d), which runs npm run check (comments included) with permissions set and every action pinned by commit.",
+            "doneOn": "2026-10-01"
           },
           {
             "id": "t88",
@@ -1732,10 +2119,10 @@
             "effort": "0.5 day",
             "area": "Data",
             "source": "BMad epic 1 · B1–B4",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — /soon shows the real syllabus, /path scopes its sidebar, unknown chapter slugs 404, unwritten chapters count no minutes (commit fdf19ee).",
+            "doneOn": "2026-10-01"
           },
           {
             "id": "t58",
@@ -1745,10 +2132,10 @@
             "effort": "1–2 days",
             "area": "Quality",
             "source": "BMad epic 1",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — topic props on PageFrame and shared reader parts (commit fc89653).",
+            "doneOn": "2026-10-01"
           },
           {
             "id": "t59",
@@ -1758,10 +2145,10 @@
             "effort": "1–1.5 days",
             "area": "Design",
             "source": "BMad epic 1",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — every written topic's cover opens as a landing page (commit 5b9987d). Leftovers (ChapterCard ignores ready, PartSection totals, no footer-link test) are listed in docs/ROADMAP.md.",
+            "doneOn": "2026-10-01"
           },
           {
             "id": "t60",
@@ -1771,10 +2158,10 @@
             "effort": "2–3 days",
             "area": "Design",
             "source": "BMad epic 1",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — readable column, rail search, contents and review hint (commit ff792ba). The Chapters sheet across the nine themes is unverified (docs/ROADMAP.md).",
+            "doneOn": "2026-10-01"
           },
           {
             "id": "t61",
@@ -1784,10 +2171,10 @@
             "effort": "0.5 day",
             "area": "Design",
             "source": "BMad epic 1",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — roadmap card for outline chapters and a non-jumping skeleton (commit fb13832). No layout-shift test yet (docs/ROADMAP.md).",
+            "doneOn": "2026-10-01"
           },
           {
             "id": "t62",
@@ -1797,10 +2184,10 @@
             "effort": "1 day",
             "area": "Design",
             "source": "BMad epic 1",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — every unwritten topic has a real page instead of /soon (commit 39c8880).",
+            "doneOn": "2026-10-02"
           },
           {
             "id": "t63",
@@ -1810,10 +2197,10 @@
             "effort": "0.5–1 day",
             "area": "Design",
             "source": "BMad epic 1",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — the level page is on the shared frame with written-chapter stats and the saved level marked (commit 7424420).",
+            "doneOn": "2026-10-02"
           },
           {
             "id": "t64",
@@ -1823,10 +2210,10 @@
             "effort": "1 day",
             "area": "Design",
             "source": "BMad epic 1 · P1",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — the reading path is 12 static pages, not one client page fetching every topic (commit 4ca1539).",
+            "doneOn": "2026-10-03"
           },
           {
             "id": "t65",
@@ -1836,10 +2223,10 @@
             "effort": "0.5–1 day",
             "area": "Design",
             "source": "BMad epic 1",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — Git and How this is built are on the topic frame (commit ae58422).",
+            "doneOn": "2026-10-06"
           },
           {
             "id": "t66",
@@ -1849,10 +2236,10 @@
             "effort": "1–1.5 days",
             "area": "Quality",
             "source": "BMad epic 1",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — the old Shell and reader and their CSS are deleted (commit ae58422).",
+            "doneOn": "2026-10-06"
           },
           {
             "id": "t67",
@@ -1862,9 +2249,9 @@
             "effort": "0.5 day",
             "area": "Performance",
             "source": "Audit 28 Sep · P1",
-            "status": "todo",
+            "status": "doing",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Partly — /practice now server-renders the free exercise as its Suspense fallback (app/practice/PracticeClient.tsx, commit 4805b58). Phone LCP was not re-measured, so not confirmed fixed.",
             "doneOn": null
           },
           {
@@ -1877,7 +2264,7 @@
             "source": "Audit 28 Sep · P2",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — app/mock/Room.tsx loads it lazily now, but still imports the whole of content/practice to show one exercise.",
             "doneOn": null
           },
           {
@@ -1890,7 +2277,7 @@
             "source": "Audit 28 Sep · P3",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — could not confirm. The old Shell CSS is gone (ae58422) and globals.css is smaller, but render-blocking CSS was not re-measured.",
             "doneOn": null
           },
           {
@@ -1901,9 +2288,9 @@
             "effort": "2–3 hrs",
             "area": "Performance",
             "source": "Audit 28 Sep · P4",
-            "status": "todo",
+            "status": "doing",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Partly — the site drawer, with the theme and font pickers, is now its own chunk loaded on idle or first open (commit f20a31b), but components/ui/select.tsx (Radix Select) is still used by ThemeFontPicker, NarrationSettings and the playground.",
             "doneOn": null
           },
           {
@@ -1916,7 +2303,7 @@
             "source": "Audit 28 Sep · P6",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — could not confirm any change to the scroll effects' layout reads and writes.",
             "doneOn": null
           },
           {
@@ -1929,7 +2316,7 @@
             "source": "Audit 28 Sep · P7",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — the fifteen font families are self-hosted (fabb587) and JetBrains Mono is one variable font (ef1d7a1), but Caveat and the per-page font weight were not re-measured.",
             "doneOn": null
           },
           {
@@ -1942,7 +2329,7 @@
             "source": "Audit 28 Sep · P5",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — lib/runner.ts still loads the TypeScript compiler and runs getSemanticDiagnostics on the page (only the editor tools run in lib/editor/toolsWorker.ts).",
             "doneOn": null
           },
           {
@@ -1953,9 +2340,9 @@
             "effort": "0.5 day",
             "area": "Performance",
             "source": "Audit 28 Sep · P8",
-            "status": "todo",
+            "status": "doing",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Partly — the footer no longer prefetches Q&A (fe78100), chapter text, exercises and interview data stay out of the browser bundle (a531681), and the Shell that was bundled twice is deleted (ae58422). The /problems editor prefetch was not re-checked.",
             "doneOn": null
           },
           {
@@ -1966,9 +2353,9 @@
             "effort": "2–4 days",
             "area": "Quality",
             "source": "Audit 28 Sep · code 1, N1",
-            "status": "todo",
+            "status": "doing",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Partly — Problems, Mock and the interview book are on PageFrame (46 files use it) and every page has the Menu pill (a280c9c). Home (app/HomeView.tsx) and the Playground still have their own frames, and the whiteboard still uses AppHeader.",
             "doneOn": null
           },
           {
@@ -1979,9 +2366,9 @@
             "effort": "1–2 days",
             "area": "Quality",
             "source": "Audit 28 Sep · code 2",
-            "status": "todo",
+            "status": "doing",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Partly — app/globals.css is down from 9,497 to 7,866 lines (old Shell CSS deleted in ae58422) and theme-bridge.css is split out, but it is still one large file.",
             "doneOn": null
           },
           {
@@ -1994,7 +2381,7 @@
             "source": "Audit 28 Sep · V1, V2",
             "status": "todo",
             "link": "",
-            "notes": "The theme-palette epic delivered the token half: --primary now means the theme's accent everywhere, and success, danger, caution and info each have one meaning, held by tests. The type and spacing scale stays with epic-one-system.",
+            "notes": "The theme-palette epic delivered the token half: --primary now means the theme's accent everywhere, and success, danger, caution and info each have one meaning, held by tests. The type and spacing scale stays with epic-one-system.\n2026-12-23: Still open — could not confirm the type and spacing scale work.",
             "doneOn": null
           },
           {
@@ -2007,7 +2394,7 @@
             "source": "Audit 28 Sep · code 3",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open, and larger: app/whiteboard/Board.tsx is 2,000 lines and components/practice/PracticeWorkspace.tsx 1,847.",
             "doneOn": null
           },
           {
@@ -2020,7 +2407,7 @@
             "source": "Audit 28 Sep · code 4, 5",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — next.config.ts still allows 'unsafe-eval' and whole CDN origins, and the runtimes load with no integrity check.",
             "doneOn": null
           },
           {
@@ -2031,9 +2418,9 @@
             "effort": "2–3 days",
             "area": "Quality",
             "source": "Audit 28 Sep · code 8",
-            "status": "todo",
+            "status": "doing",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Partly — unit tests now cover storage resilience, review and progress models, quiz store, accounts, chat, certificates and more (tests/). No gamification or API-route tests found, and e2e was cut to a 29-test smoke spec (fc8d742).",
             "doneOn": null
           },
           {
@@ -2044,9 +2431,9 @@
             "effort": "0.5 day",
             "area": "Quality",
             "source": "Audit 28 Sep · code 9",
-            "status": "todo",
+            "status": "doing",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Partly — Crumbs and four unused packages removed (fab00f3), CountUp is gone. Tailwind, tailwind-merge and components.json (shadcn) are still in the repo, and AppHeader is still used by the whiteboard.",
             "doneOn": null
           },
           {
@@ -2059,7 +2446,7 @@
             "source": "Audit 28 Sep · code 10",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — 22 files outside lib/storage.ts still call localStorage directly and there is no schema version. Accounts sync (lib/account/) now depends on these keys, so a version matters more.",
             "doneOn": null
           },
           {
@@ -2072,7 +2459,7 @@
             "source": "Audit",
             "status": "todo",
             "link": "",
-            "notes": "Needs a form service or a small backend, and a privacy note. The site has neither today.",
+            "notes": "Needs a form service or a small backend, and a privacy note. The site has neither today.\n2026-12-23: Still open — no notify-me on outline topics. A weekly review email for signed-in members exists on develop (8d52a06), but it is not a newsletter.",
             "doneOn": null
           },
           {
@@ -2085,7 +2472,7 @@
             "source": "Audit",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — /contact has a Report a mistake section (b093f8e), but chapters do not link to it.",
             "doneOn": null
           },
           {
@@ -2096,9 +2483,9 @@
             "effort": "0.5 day",
             "area": "Content",
             "source": "Audit",
-            "status": "todo",
+            "status": "doing",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Partly — chapters show a byline with the topic's author and notes date (3436e66, 54b3520) and every written chapter has sources (1110f2c). No per-chapter last-updated date or 'verified against' versions.",
             "doneOn": null
           },
           {
@@ -2111,7 +2498,7 @@
             "source": "Audit",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — JSON-LD exists only on Q&A thread pages (app/questions), not on chapters or covers.",
             "doneOn": null
           },
           {
@@ -2122,9 +2509,9 @@
             "effort": "0.5 day",
             "area": "Product",
             "source": "Audit",
-            "status": "todo",
+            "status": "doing",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Partly — signed-in readers have Download my data on /account and cross-device sync (087d71a). No import, and no export for signed-out readers.",
             "doneOn": null
           },
           {
@@ -2135,10 +2522,10 @@
             "effort": "0.5 day",
             "area": "Product",
             "source": "Audit",
-            "status": "doing",
+            "status": "done",
             "link": "",
-            "notes": "The home page has a full footer now. Still missing: About, privacy and licence pages, a GitHub link, and a footer on every other page.",
-            "doneOn": null
+            "notes": "The home page has a full footer now. Still missing: About, privacy and licence pages, a GitHub link, and a footer on every other page.\n2026-12-23: Done — About, changelog, contact and accessibility pages (b093f8e), one footer on every page from app/layout.tsx (c6a9685), privacy and terms pages linked from it. No GitHub link and no 'Built by Austin Coders' line.",
+            "doneOn": "2026-11-07"
           },
           {
             "id": "t18",
@@ -2150,7 +2537,7 @@
             "source": "Audit",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — no calculator found.",
             "doneOn": null
           },
           {
@@ -2161,10 +2548,10 @@
             "effort": "1 hr",
             "area": "Content",
             "source": "Audit",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — the claim is gone from the site description, manifest, share card and home (3436e66) and the README (d0bc35d); the footer and About page say the site is written with AI assistance.",
+            "doneOn": "2026-11-12"
           },
           {
             "id": "t20",
@@ -2174,10 +2561,10 @@
             "effort": "2–3 hrs",
             "area": "Product",
             "source": "Audit",
-            "status": "doing",
+            "status": "done",
             "link": "",
-            "notes": "Sidebar done: Mock interview shows everywhere, and most pages share the site menu. The logo still says JS in 9 headers, the icons and the share card.",
-            "doneOn": null
+            "notes": "Sidebar done: Mock interview shows everywhere, and most pages share the site menu. The logo still says JS in 9 headers, the icons and the share card.\n2026-12-23: Done — the brand mark is a topic-neutral G (commit 5e1f951) and the menu is the same on every page.",
+            "doneOn": "2026-10-08"
           },
           {
             "id": "t21",
@@ -2189,7 +2576,7 @@
             "source": "Audit",
             "status": "blocked",
             "link": "",
-            "notes": "TypeScript 7 has no JS compiler API, which lib/debug/instrument.ts and the in-browser type checker need, and typescript-eslint accepts below 6.1. TypeScript 6.0.3 works with both and is the bridge. Add a Dependabot ignore for TypeScript majors.",
+            "notes": "TypeScript 7 has no JS compiler API, which lib/debug/instrument.ts and the in-browser type checker need, and typescript-eslint accepts below 6.1. TypeScript 6.0.3 works with both and is the bridge. Add a Dependabot ignore for TypeScript majors.\n2026-12-23: Still blocked — TypeScript 7.1 is now published, but it still ships without the JS compiler API that lib/runner.ts, lib/editor/toolsWorker.ts and lib/debug/instrument.ts import; the dev-tooling PR was held (handoff 2026-11-22). The repo stays on typescript ^5.9.3, and .github/dependabot.yml was deleted (5174af6), so updates are now by hand.",
             "doneOn": null
           },
           {
@@ -2202,7 +2589,7 @@
             "source": "Audit 28 Sep · S2",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — app/problems/[slug]/page.tsx still renders only the playground; no approach, complexity or related-chapter text.",
             "doneOn": null
           },
           {
@@ -2213,9 +2600,9 @@
             "effort": "2–3 hrs",
             "area": "SEO",
             "source": "Audit 28 Sep · S5, S6",
-            "status": "todo",
+            "status": "doing",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Partly — the home title is 'Groundwork — the whole map' with an honest description (lib/site.ts) and the round fallback is gone. Chapter descriptions are still the subtitle or 'X — part of Y' (components/reader/topicPages.tsx).",
             "doneOn": null
           },
           {
@@ -2241,7 +2628,7 @@
             "source": "Your roadmap #5",
             "status": "doing",
             "link": "",
-            "notes": "Inside the mock only: design prompts marked on a 5-point rubric with a whiteboard, and a machine-coding stage. /problems still has only function and component exercises, and System Design has none.",
+            "notes": "Inside the mock only: design prompts marked on a 5-point rubric with a whiteboard, and a machine-coding stage. /problems still has only function and component exercises, and System Design has none.\n2026-12-23: More built: machine coding and LLD answers with runnable checks (6004920) and design drills for the six System Design walkthroughs (07345cf). /problems still has only function and component exercises.",
             "doneOn": null
           },
           {
@@ -2252,10 +2639,10 @@
             "effort": "0.5 day",
             "area": "Content",
             "source": "Audit",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "Re-scoped 28 Sep. Strings, graphs and union-find already have 5 each; the first audit's 1/1/2/2 was wrong.",
-            "doneOn": null
+            "notes": "Re-scoped 28 Sep. Strings, graphs and union-find already have 5 each; the first audit's 1/1/2/2 was wrong.\n2026-12-23: Done — 396 new DSA exercises (ef1d7a1): Minimum Spanning Tree now has 9, Complexity 7, Tries 9, Advanced backtracking 10 and Basic recursion 10+.",
+            "doneOn": "2026-10-15"
           },
           {
             "id": "t25",
@@ -2265,10 +2652,10 @@
             "effort": "1 day",
             "area": "Content",
             "source": "Audit",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done on develop — the Git sandbox (lib/play/git/, 10 goal scenarios, commit 090cc76) and Git quizzes and flashcards (bb02395).",
+            "doneOn": "2026-12-22"
           },
           {
             "id": "t26",
@@ -2278,9 +2665,9 @@
             "effort": "0.5 day",
             "area": "Infra",
             "source": "Your roadmap #2",
-            "status": "todo",
+            "status": "doing",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Partly — no Zod schema, but docs/content-standard.md, tests/chapter-standards.test.ts (9cc2c4c) and scripts/check-rework.mts check every new chapter package.",
             "doneOn": null
           },
           {
@@ -2293,7 +2680,7 @@
             "source": "docs/ROADMAP.md",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — 'Building LLM Apps' exists as an 18-chapter outline (content/llm-apps-notes.ts, 4f5ee29, develop); nothing written.",
             "doneOn": null
           },
           {
@@ -2306,7 +2693,7 @@
             "source": "docs/ROADMAP.md",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — System Design has 36 chapters now, but no frontend or GenAI track.",
             "doneOn": null
           },
           {
@@ -2319,7 +2706,7 @@
             "source": "docs/ROADMAP.md",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — the book still has 27 rounds; none of the three is written.",
             "doneOn": null
           },
           {
@@ -2330,9 +2717,9 @@
             "effort": "",
             "area": "Content",
             "source": "Audit",
-            "status": "todo",
+            "status": "doing",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Partly — all 29 chapters written on feature/wave-1 (content/typescript/, commits 2b17ae7 to 944b943, with runnable TypeScript blocks e3e2bd0), not yet reviewed. About 156 claims in the packages' verify.md wait for a check, and most were run on tsc 5.9.3.",
             "doneOn": null
           },
           {
@@ -2345,7 +2732,7 @@
             "source": "Audit",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — outline only (content/nextjs-notes.ts, 29 chapters).",
             "doneOn": null
           },
           {
@@ -2358,7 +2745,7 @@
             "source": "Audit",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — outline only (content/node-notes.ts, 41 chapters); next after CSS in wave 1.",
             "doneOn": null
           },
           {
@@ -2371,7 +2758,7 @@
             "source": "Audit",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — outline only (content/nestjs-notes.ts, 26 chapters).",
             "doneOn": null
           },
           {
@@ -2382,9 +2769,9 @@
             "effort": "",
             "area": "Content",
             "source": "",
-            "status": "todo",
+            "status": "doing",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Partly — 21 of 22 chapters written on feature/wave-1 (content/html/, commits cc814f8 to 3ddbbd0, with live HTML previews); A6 html-parsing-algorithm is missing. Not yet reviewed: about 250 claims in verify.md.",
             "doneOn": null
           },
           {
@@ -2397,7 +2784,7 @@
             "source": "",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — no CSS chapter merged; B1 css-cascade-specificity was being written in /tmp/rework (handoff, 2026-12-23).",
             "doneOn": null
           },
           {
@@ -2410,7 +2797,7 @@
             "source": "",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — outline only (content/databases-notes.ts, 25 chapters).",
             "doneOn": null
           },
           {
@@ -2423,7 +2810,7 @@
             "source": "",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — outline only (content/testing-notes.ts, 24 chapters).",
             "doneOn": null
           },
           {
@@ -2436,7 +2823,7 @@
             "source": "",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — outline only (content/security-notes.ts, 24 chapters).",
             "doneOn": null
           },
           {
@@ -2449,7 +2836,7 @@
             "source": "",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — outline only (content/docker-notes.ts, 22 chapters).",
             "doneOn": null
           },
           {
@@ -2462,7 +2849,7 @@
             "source": "",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — outline only (content/cloud-devops-notes.ts, 24 chapters).",
             "doneOn": null
           },
           {
@@ -2475,7 +2862,7 @@
             "source": "",
             "status": "todo",
             "link": "",
-            "notes": "docs/ROADMAP.md plans about 6 chapters folded into Node. The outline still lists 22.",
+            "notes": "docs/ROADMAP.md plans about 6 chapters folded into Node. The outline still lists 22.\n2026-12-23: Still open — outline only; content/graphql-notes.ts still lists 22.",
             "doneOn": null
           },
           {
@@ -2488,7 +2875,7 @@
             "source": "",
             "status": "todo",
             "link": "",
-            "notes": "docs/ROADMAP.md plans about 12 chapters. The outline still lists 21.",
+            "notes": "docs/ROADMAP.md plans about 12 chapters. The outline still lists 21.\n2026-12-23: Still open — outline only; content/redis-notes.ts still lists 21.",
             "doneOn": null
           },
           {
@@ -2501,7 +2888,7 @@
             "source": "",
             "status": "todo",
             "link": "",
-            "notes": "docs/ROADMAP.md plans about 8 chapters. The outline still lists 24.",
+            "notes": "docs/ROADMAP.md plans about 8 chapters. The outline still lists 24.\n2026-12-23: Still open — outline only; content/kubernetes-notes.ts still lists 24.",
             "doneOn": null
           },
           {
@@ -2514,7 +2901,7 @@
             "source": "Your roadmap #6",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — public/sw.js exists, but only for web push; it caches nothing.",
             "doneOn": null
           },
           {
@@ -2527,7 +2914,7 @@
             "source": "Your roadmap",
             "status": "todo",
             "link": "",
-            "notes": "",
+            "notes": "2026-12-23: Still open — only Vercel Analytics; no event schema.",
             "doneOn": null
           },
           {
@@ -2538,10 +2925,10 @@
             "effort": "5–8 days",
             "area": "Product",
             "source": "Your roadmap #7",
-            "status": "todo",
+            "status": "done",
             "link": "",
-            "notes": "",
-            "doneOn": null
+            "notes": "2026-12-23: Done — optional Supabase accounts with cross-device sync, /account, /auth/callback and sign-in gates (lib/account/, components/account/, supabase/migrations/20261122060000_accounts_and_sync.sql, commit 087d71a), built on feature/p0-accounts-sync and merged to main per docs/handoff.md. Owner setup (SMTP, OAuth apps, Vercel variables) is in docs/accounts.md.",
+            "doneOn": "2026-11-22"
           },
           {
             "id": "t44",
@@ -2553,7 +2940,7 @@
             "source": "Your roadmap",
             "status": "todo",
             "link": "",
-            "notes": "Conflicts with the home page FAQ: “There is no paid tier hiding the good parts.” Decide before building.",
+            "notes": "Conflicts with the home page FAQ: “There is no paid tier hiding the good parts.” Decide before building.\n2026-12-23: Still open — accounts exist and profiles.plan is writable only by the service role, but there are no payments. The FAQ conflict still needs a decision.",
             "doneOn": null
           }
         ]
