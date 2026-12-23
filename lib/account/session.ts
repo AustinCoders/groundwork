@@ -19,7 +19,7 @@ import {
 import { extrasToMetadata, readExtras, type EditableExtras, type ProfileExtras } from "@/lib/account/profileExtras";
 import { isSyncedKey } from "@/lib/account/syncRules";
 import { isPlainObject } from "@/lib/storage";
-import type { Result } from "./rpc";
+import type { Result } from "./result";
 
 export type AccountStatus = "off" | "loading" | "out" | "in" | "verify";
 

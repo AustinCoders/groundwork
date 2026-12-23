@@ -1,10 +1,11 @@
 import { isPlainObject } from "@/lib/storage";
 import { friendlyAuthError } from "./errors";
+import type { Result } from "./result";
 import { connectAccount } from "./session";
 
 export { UUID, text, when } from "./fields";
 
-export type Result<T = void> = { ok: true; value: T } | { ok: false; error: string; code?: string };
+export type { Result } from "./result";
 
 export interface RpcProblem {
   error: string;
