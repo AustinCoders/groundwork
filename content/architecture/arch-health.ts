@@ -65,13 +65,13 @@ export const archHealth: Chapter = {
 </p>
 
 <figure>
-<svg viewBox="0 0 900 274" class="dg" role="img" aria-label="Bar chart of the largest files by line count, as of 23 December 2026: content/topics.ts 7,341, app/globals.css 6,555, content/interview-data.ts 4,747, whiteboard/Board.tsx 2,000, PracticeWorkspace.tsx 1,847, whiteboard/whiteboard.module.css 1,640">
+<svg viewBox="0 0 900 274" class="dg" role="img" aria-label="Bar chart of the largest files by line count, as of 23 December 2026: content/topics.ts 7,341, app/globals.css 6,555, content/interview-data.ts 4,747, whiteboard/Board.tsx 2,000, company-questions/hub.module.css 1,747, whiteboard/whiteboard.module.css 1,640">
 <g class="rough">
 <rect x="245" y="24" width="428" height="22" rx="4" style="fill: var(--dg-box-yellow); stroke: var(--dg-yellow-stroke); stroke-width: 1.6" />
 <rect x="245" y="62" width="382" height="22" rx="4" style="fill: var(--dg-box-red); stroke: var(--red); stroke-width: 1.6" />
 <rect x="245" y="100" width="277" height="22" rx="4" style="fill: var(--dg-box-yellow); stroke: var(--dg-yellow-stroke); stroke-width: 1.6" />
 <rect x="245" y="138" width="117" height="22" rx="4" style="fill: var(--sheet-2); stroke: var(--ink); stroke-width: 1.6" />
-<rect x="245" y="176" width="108" height="22" rx="4" style="fill: var(--sheet-2); stroke: var(--ink); stroke-width: 1.6" />
+<rect x="245" y="176" width="102" height="22" rx="4" style="fill: var(--sheet-2); stroke: var(--ink); stroke-width: 1.6" />
 <rect x="245" y="214" width="96" height="22" rx="4" style="fill: var(--sheet-2); stroke: var(--ink); stroke-width: 1.6" />
 <path class="ln" d="M245 16 V244" />
 </g>
@@ -79,13 +79,13 @@ export const archHealth: Chapter = {
 <text class="lbl" x="232" y="79" text-anchor="end">app/globals.css</text>
 <text class="lbl" x="232" y="117" text-anchor="end">content/interview-data.ts</text>
 <text class="lbl" x="232" y="155" text-anchor="end">whiteboard/Board.tsx</text>
-<text class="lbl" x="232" y="193" text-anchor="end">PracticeWorkspace.tsx</text>
+<text class="lbl" x="232" y="193" text-anchor="end">company-questions/hub.module.css</text>
 <text class="lbl" x="232" y="231" text-anchor="end">whiteboard/whiteboard.module.css</text>
 <text class="sm" x="683" y="40">7,341</text>
 <text class="sm" x="637" y="78">6,555</text>
 <text class="sm" x="532" y="116">4,747</text>
 <text class="sm" x="372" y="154">2,000</text>
-<text class="sm" x="363" y="192">1,847</text>
+<text class="sm" x="357" y="192">1,747</text>
 <text class="sm" x="351" y="230">1,640</text>
 <text class="sm" x="245" y="264">lines as of 23 December 2026, one bar length per line count</text>
 </svg>
