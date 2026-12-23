@@ -100,10 +100,6 @@ function subscribe(fn: () => void): () => void {
   };
 }
 
-export function accountState(): AccountState {
-  return state;
-}
-
 export function useAccount(): AccountState {
   return useSyncExternalStore(
     subscribe,

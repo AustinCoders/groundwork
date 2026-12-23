@@ -310,12 +310,6 @@ export async function chatImageLinks(chatId: string, names: string[]): Promise<M
 export const deleteMessage = (id: number) => call("chat_delete", { message_id: id }, status);
 export const reportMessage = (id: number, reason: string, note: string) =>
   call("chat_report", { message_id: id, reason, note }, status);
-export const createBoard = (chatId: string, title: string) =>
-  call("board_create", { chat_id: chatId, title }, (d) => ({
-    status: status(d),
-    id: isPlainObject(d) && typeof d.id === "string" && UUID.test(d.id) ? d.id : null,
-  }));
-
 export async function watchMessages(filter: string | null, onChange: () => void): Promise<() => void> {
   const db = await connectAccount();
   if (!db) return () => {};
