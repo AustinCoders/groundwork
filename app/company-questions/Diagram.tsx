@@ -4,7 +4,7 @@ import type {
   SequenceDiagram,
 } from "@/content/system-design/company-questions/diagram-types";
 import type { SVGProps } from "react";
-import { NODE_H, NODE_W, SEQ, layoutFlow, layoutSequence, roundedPath } from "./diagramLayout";
+import { NODE_H, NODE_W, SEQ, layoutFlow, layoutSequence, roundedPath } from "@/lib/diagramLayout";
 import { SvgFit } from "./SvgFit";
 import styles from "./diagram.module.css";
 

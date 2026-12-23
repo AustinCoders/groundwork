@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { COMPANY_QUESTIONS } from "@/content/system-design/company-questions";
 import { DIAGRAMS } from "@/content/system-design/company-questions/diagrams";
-import { diagramProblems } from "@/app/company-questions/diagramLayout";
+import { diagramProblems } from "@/lib/diagramLayout";
 
 describe("diagrams for the company system design answers", () => {
   it("covers every question and nothing else", () => {
