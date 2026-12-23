@@ -24,7 +24,7 @@ export const archTechStack: Chapter = {
 <tr><td><b>CSS</b></td><td>&mdash;</td><td><code>app/globals.css</code> at about 6,600 lines, plus 123 CSS modules for the pages and tools that carry their own styles</td></tr>
 <tr><td><b>Tailwind</b></td><td>4</td><td>Imported for its theme and utilities layers only, with no preflight reset. The site is styled with custom properties and its own class names</td></tr>
 <tr><td><b>Vercel</b></td><td>&mdash;</td><td>Host, CDN, firewall, analytics</td></tr>
-<tr><td><b>Node</b></td><td>24.x</td><td>Pinned in <code>engines</code> and to 24 in <code>.nvmrc</code>, so the local tools, Vercel and the project settings agree</td></tr>
+<tr><td><b>Node</b></td><td>26.x</td><td>Pinned in <code>engines</code> and to 26 in <code>.nvmrc</code>, so the local tools, Vercel and the project settings agree</td></tr>
 </tbody>
 </table></div>
 

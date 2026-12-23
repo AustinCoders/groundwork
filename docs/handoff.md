@@ -49,7 +49,7 @@ Read this and the memory index first in a new session. Update it at the end of e
 ## Commands
 
 - `npm run check`, `npm run build`, `npm run test:e2e` (build first); `npm run claims:sync` after content changes.
-- Node 24: prefix with `PATH=~/.nvm/versions/node/v24.14.1/bin:$PATH`.
+- Node 26: install it with `nvm install 26` (the repo pins 26 in `.nvmrc`), then `nvm use`.
 
 ## Open questions for the owner
 
