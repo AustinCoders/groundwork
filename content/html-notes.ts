@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { htmlProgressiveEnhancement } from "./html/html-progressive-enhancement";
 import { htmlWebComponentsIntro } from "./html/html-web-components-intro";
 import { htmlStructuredData } from "./html/html-structured-data";
 import { htmlEmbeddedContent } from "./html/html-embedded-content";
@@ -39,17 +40,7 @@ export const htmlNotes: NotesFile = {
     htmlEmbeddedContent,
     htmlWebComponentsIntro,
     htmlStructuredData,
-    {
-      id: "html-progressive-enhancement",
-      num: "I7",
-      title: "Progressive enhancement",
-      short: "Progressive enhancement",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlProgressiveEnhancement,
     {
       id: "html-constraint-validation",
       num: "I8",

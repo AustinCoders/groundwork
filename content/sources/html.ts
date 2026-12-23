@@ -544,4 +544,48 @@ export const htmlSources: TopicSources = {
         "A guide to autonomous and customized built-in elements, the four lifecycle callbacks, and observedAttributes with examples.",
     },
   ],
+  "html-progressive-enhancement": [
+    {
+      label: "MDN: Progressive enhancement (glossary)",
+      url: "https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement",
+      kind: "docs",
+      backs:
+        "The definition of progressive enhancement as a baseline of essential content and function for every user, with richer layers added for browsers that support them, and its contrast with graceful degradation.",
+    },
+    {
+      label: "HTML Standard: the dialog element",
+      url: "https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element",
+      kind: "spec",
+      backs:
+        "show(), showModal(), requestClose(), returnValue, the closedby attribute with any, closerequest and none, and the defaults for modal and non-modal dialogs.",
+    },
+    {
+      label: "HTML Standard: the popover attribute",
+      url: "https://html.spec.whatwg.org/multipage/popover.html",
+      kind: "spec",
+      backs:
+        "The popover states auto and manual, light dismiss, the top layer, and buttons that show, hide or toggle a popover through popovertarget and popovertargetaction.",
+    },
+    {
+      label: "HTML Standard: the noscript element",
+      url: "https://html.spec.whatwg.org/multipage/scripting.html#the-noscript-element",
+      kind: "spec",
+      backs:
+        "noscript represents nothing when scripting is enabled and its content otherwise, and in the head may contain only link, style and meta elements.",
+    },
+    {
+      label: "MDN: Invoker Commands API",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API",
+      kind: "docs",
+      backs:
+        "The command and commandfor attributes, the built-in commands for dialogs and popovers, custom commands starting with two hyphens, and the CommandEvent with its command and source.",
+    },
+    {
+      label: "MDN: CSS.supports()",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/CSS/supports_static",
+      kind: "docs",
+      backs:
+        "CSS.supports() taking a property and value or one condition string, including the selector() function, and returning whether the browser supports it.",
+    },
+  ],
 };

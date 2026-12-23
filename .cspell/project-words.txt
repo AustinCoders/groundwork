@@ -1306,3 +1306,9 @@ sitewide
 spammy
 htmlwc
 slottables
+Prefetchers
+htmlpe
+instock
+lookable
+makhani
+prefetchers
