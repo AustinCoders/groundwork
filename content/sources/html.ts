@@ -764,4 +764,41 @@ export const htmlSources: TopicSources = {
         "Reference for every ElementInternals member: form, labels, setFormValue, setValidity, validity, states, shadowRoot and the reflected ARIA properties.",
     },
   ],
+  "html-responsive-images": [
+    {
+      label: "HTML Standard: images (srcset, sizes and selecting an image source)",
+      url: "https://html.spec.whatwg.org/multipage/images.html",
+      kind: "spec",
+      backs:
+        "How srcset and sizes are parsed, src as the 1x candidate, width descriptors turned into densities, sizes=auto for lazy images, and the density-corrected natural size.",
+    },
+    {
+      label: "HTML Standard: the picture and source elements",
+      url: "https://html.spec.whatwg.org/multipage/embedded-content.html#the-picture-element",
+      kind: "spec",
+      backs:
+        "picture as a container for source elements and one img, sources tried in order with media and type, and width and height on source.",
+    },
+    {
+      label: "HTML Standard: the link element, imagesrcset and imagesizes",
+      url: "https://html.spec.whatwg.org/multipage/semantics.html#the-link-element",
+      kind: "spec",
+      backs:
+        "The imagesrcset and imagesizes attributes on link, used to preload a responsive image with the same selection as img.",
+    },
+    {
+      label: "MDN: the img element",
+      url: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img",
+      kind: "docs",
+      backs:
+        "srcset with x and w descriptors, sizes, currentSrc, loading, decoding and fetchpriority on img, with browser support tables.",
+    },
+    {
+      label: "W3C: CSS Images Module Level 4, image-set()",
+      url: "https://www.w3.org/TR/css-images-4/#image-set-notation",
+      kind: "spec",
+      backs:
+        "The image-set() function for CSS images: candidates with resolution descriptors such as 1x and 2x and an optional type() for format fallback.",
+    },
+  ],
 };

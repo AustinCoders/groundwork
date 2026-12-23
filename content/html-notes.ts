@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { htmlResponsiveImages } from "./html/html-responsive-images";
 import { htmlWebComponentsDepth } from "./html/html-web-components-depth";
 import { htmlPerformance } from "./html/html-performance";
 import { htmlAccessibilityDepth } from "./html/html-accessibility-depth";
@@ -49,17 +50,7 @@ export const htmlNotes: NotesFile = {
 
     htmlAccessibilityDepth,
     htmlPerformance,
-    {
-      id: "html-responsive-images",
-      num: "A3",
-      title: "Responsive images",
-      short: "Responsive images",
-      levels: ["advanced"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlResponsiveImages,
     htmlWebComponentsDepth,
     {
       id: "html-security",

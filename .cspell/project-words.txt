@@ -1330,3 +1330,4 @@ assocnull
 htmlwcd
 inlegend
 setvalidity
+htmlrimg
