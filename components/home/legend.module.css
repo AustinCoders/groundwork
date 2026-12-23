@@ -50,7 +50,7 @@
   appearance: none;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .findInput::placeholder {
@@ -86,7 +86,7 @@
   cursor: pointer;
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .findStatus {
@@ -265,7 +265,7 @@
   text-decoration: none;
   background: transparent;
   border: 1.5px dashed color-mix(in srgb, var(--ink-soft) 55%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .chip[data-written] {
@@ -353,7 +353,7 @@
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .browse:hover {
@@ -429,7 +429,7 @@
     padding: 8px 14px;
     background: var(--sheet);
     border-color: var(--line);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
   }
 
   .tab[aria-selected="true"] {
@@ -474,7 +474,7 @@
     padding: 1px 8px;
     color: inherit;
     background: var(--sheet-2);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
   }
 
   .tab[aria-selected="true"] .tally {

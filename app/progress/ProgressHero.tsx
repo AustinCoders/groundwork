@@ -39,7 +39,7 @@ function LevelCard({ loaded, stats, leveledUp }: { loaded: boolean; stats: Stats
             <b>Level up</b>
             <small>now level {stats.level}</small>
           </span>
-          <span className={topicKit.sr} role="status">
+          <span className="visually-hidden" role="status">
             Level up. You are now level {stats.level}.
           </span>
         </>

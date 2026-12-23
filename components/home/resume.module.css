@@ -51,7 +51,7 @@ div.resumeScene {
 .resumeStage .cPaper {
   top: 2%;
   left: 0;
-  z-index: 1;
+  z-index: var(--z-raised);
   display: grid;
   gap: 6px;
   width: 60%;
@@ -140,7 +140,7 @@ div.resumeScene {
   font-weight: 700;
   color: var(--on-primary);
   background: var(--success);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .cFix b,

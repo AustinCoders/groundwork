@@ -207,7 +207,7 @@ div.bookStage .book {
 
 .leaves {
   right: var(--block-max);
-  z-index: 1;
+  z-index: var(--z-raised);
 }
 
 .swap {
@@ -460,7 +460,7 @@ div.bookStage .book {
   position: absolute;
   top: 0;
   left: calc(50% - 0.14em);
-  z-index: 0;
+  z-index: var(--z-base);
   width: 0.34em;
   height: calc(100% - var(--tb));
   pointer-events: none;
@@ -1024,7 +1024,7 @@ button.rowBtn:hover {
   width: 0.45em;
   height: 0.45em;
   background: var(--book-ink-soft);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .stampBtn {
@@ -1308,7 +1308,7 @@ a.stampBtn:focus-visible {
         transparent 1px 3px
       ),
       var(--book-cover);
-    border-radius: 16px;
+    border-radius: var(--radius-xl);
     box-shadow:
       inset 1px 1px 0 color-mix(in srgb, var(--book-cover-light) 80%, transparent),
       0 3px 0 var(--book-cover-dark),
@@ -1332,7 +1332,7 @@ a.stampBtn:focus-visible {
     white-space: normal;
     background: color-mix(in srgb, var(--tone) 34%, var(--book-paper));
     border-left: 1px solid color-mix(in srgb, var(--tone) 50%, var(--book-cover-dark));
-    border-radius: 10px;
+    border-radius: var(--radius-md);
   }
 
   .tab[aria-selected="true"] {

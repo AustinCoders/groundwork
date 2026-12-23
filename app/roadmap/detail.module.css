@@ -5,7 +5,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 2px solid var(--route);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   text-align: left;
 }
 
@@ -30,7 +30,7 @@
   color: var(--ink);
   background: var(--sheet-2);
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   cursor: pointer;
 }
 
@@ -105,7 +105,7 @@
   text-decoration: none;
   background: var(--sheet-2);
   border: 1.5px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .levels a:hover {
@@ -128,5 +128,5 @@
   text-decoration: none;
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }

@@ -650,7 +650,7 @@ function Editor({
                     </button>
                   </div>
                   <label className={`${s.field} ${t.roundNotes}`}>
-                    <span className={s.srOnly}>Notes for round {i + 1}</span>
+                    <span className="visually-hidden">Notes for round {i + 1}</span>
                     <input
                       className={s.input}
                       value={r.notes}

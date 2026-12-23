@@ -11,7 +11,7 @@ export function DoneMark({ id, exercise }: { id: string; exercise?: string }) {
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M5 12.500l4.500 4.500L19 7.5" />
       </svg>
-      <span className={styles.visuallyHidden}>Practised</span>
+      <span className="visually-hidden">Practised</span>
     </span>
   );
 }

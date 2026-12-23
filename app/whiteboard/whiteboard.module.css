@@ -151,7 +151,7 @@
   color: var(--ink);
   background: var(--island-bg);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 
@@ -168,7 +168,7 @@
   padding: 4px;
   background: var(--island-bg);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
 }
 
@@ -216,7 +216,7 @@
   color: var(--ink);
   background: transparent;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
@@ -307,7 +307,7 @@
   padding: 6px;
   background: var(--island-bg);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   transform: translateX(-50%);
 }
@@ -343,7 +343,7 @@
   color: var(--ink);
   background: transparent;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
@@ -386,7 +386,7 @@
   color: var(--ink);
   background: var(--sheet-2);
   border: 1.5px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 
@@ -502,7 +502,7 @@
   font-size: 14px;
   color: var(--sheet);
   background: var(--ink);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   box-shadow: var(--shadow-lg);
   transform: translateX(-50%);
 }
@@ -559,7 +559,7 @@
   color: var(--ink);
   background: var(--island-bg);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   box-shadow: var(--shadow-md);
   cursor: pointer;
 }
@@ -567,7 +567,7 @@
 .styleDot {
   width: 14px;
   height: 14px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   border: 1.5px solid var(--line);
 }
 
@@ -624,7 +624,7 @@
   gap: 2px;
   padding: 2px;
   border: 1.5px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .seg button {
@@ -758,7 +758,7 @@
   color: var(--ink);
   background: transparent;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
@@ -771,7 +771,7 @@
   font-size: 17px;
   font-weight: 700;
   border: 1.5px solid var(--ink);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .menuBtn:hover,
@@ -788,7 +788,7 @@
   color: var(--ink);
   background: transparent;
   border: 1.5px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .boardName:hover,
@@ -818,7 +818,7 @@
 .boardList li {
   display: flex;
   align-items: stretch;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .boardList li[data-current] {
@@ -838,7 +838,7 @@
   color: var(--ink);
   background: transparent;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
@@ -861,7 +861,7 @@
   color: var(--pencil);
   background: transparent;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
@@ -888,7 +888,7 @@
   padding: 5px;
   background: var(--island-bg);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
 }
 
@@ -939,7 +939,7 @@
   color: var(--ink);
   background: var(--island-bg);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
 }
 
@@ -1181,7 +1181,7 @@
   color: var(--ink);
   background: var(--primary-soft);
   border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   transition:
     transform 0.15s ease,
@@ -1228,7 +1228,7 @@
   text-decoration: none;
   background: var(--sheet-2);
   border: 1.5px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   transition: border-color 0.15s ease;
 }
 
@@ -1275,7 +1275,7 @@
   color: var(--ink);
   background: var(--sheet-2);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background 0.15s ease;
 }

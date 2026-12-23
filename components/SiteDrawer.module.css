@@ -1,7 +1,7 @@
 .root {
   position: fixed;
   inset: 0;
-  z-index: 200;
+  z-index: var(--z-drawer);
 }
 
 .backdrop {
@@ -154,7 +154,7 @@
   margin-top: 8px;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
 }
 
@@ -203,7 +203,7 @@
   height: 5px;
   overflow: hidden;
   background: var(--sheet-2);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .trail > span {
@@ -229,7 +229,7 @@
   color: var(--on-primary);
   background: var(--primary);
   border: 1.5px solid var(--primary);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   transition:
     transform 0.15s ease,
     box-shadow 0.2s ease;
@@ -371,7 +371,7 @@
   color: var(--ink);
   background: transparent;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   transition: background 0.15s ease;
 }
@@ -518,7 +518,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   transition: border-color 0.15s ease;
 }
@@ -562,7 +562,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .swatchLine {
@@ -596,7 +596,7 @@
 .swatchDots span {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .sample {
@@ -605,7 +605,7 @@
   height: 38px;
   line-height: 1;
   background: var(--sheet-2);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .sizeRow {
@@ -628,7 +628,7 @@
   overflow: hidden;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .stepper button {
@@ -710,7 +710,7 @@
   color: var(--ink-soft);
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .keys dd {
@@ -741,7 +741,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition: border-color 0.15s ease;
 }

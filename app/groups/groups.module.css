@@ -13,7 +13,7 @@
   justify-content: space-between;
   padding: 12px 14px;
   background: var(--caution-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .waiting p {
@@ -50,7 +50,7 @@
   cursor: pointer;
   background: none;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .remove:hover:not(:disabled) {
@@ -76,7 +76,7 @@
   font-size: var(--t-meta);
   color: var(--ink);
   background: var(--sheet-2);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .form {
@@ -99,7 +99,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .input:focus-visible {
@@ -150,7 +150,7 @@ li.ownerRow {
   height: 14px;
   overflow: hidden;
   background: var(--sheet);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .goalBar span {
@@ -198,7 +198,7 @@ li.ownerRow {
   height: 12px;
   overflow: hidden;
   background: var(--sheet);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .raceBar span {

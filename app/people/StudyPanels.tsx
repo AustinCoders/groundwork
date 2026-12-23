@@ -196,7 +196,7 @@ export function BuddyPanel({
                 One friend, one daily goal each. You see each other&apos;s day and build a streak together.
               </p>
               <div className={styles.buddyPick}>
-                <label className={styles.srOnly} htmlFor="buddy-choice">
+                <label className="visually-hidden" htmlFor="buddy-choice">
                   Choose a connection
                 </label>
                 <select

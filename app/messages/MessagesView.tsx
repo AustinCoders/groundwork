@@ -234,7 +234,7 @@ function Messages() {
             </button>
           </div>
           <label className={styles.searchWrap}>
-            <span className={people.srOnly}>Search conversations</span>
+            <span className="visually-hidden">Search conversations</span>
             <input
               className={people.input}
               type="search"

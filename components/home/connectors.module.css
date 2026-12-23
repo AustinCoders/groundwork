@@ -81,7 +81,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   box-shadow: var(--shadow-md);
   offset-rotate: 0deg;
   opacity: 0;

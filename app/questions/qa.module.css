@@ -4,15 +4,6 @@
   padding: clamp(18px, 3vw, 40px) clamp(14px, 3vw, 32px) 120px;
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
 .hero {
   display: flex;
   flex-wrap: wrap;
@@ -44,7 +35,7 @@
   padding: 0 10px;
   color: var(--primary);
   background: var(--primary-soft);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .lead {
@@ -67,7 +58,7 @@
   font-weight: 650;
   text-decoration: none;
   cursor: pointer;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .askBtn,
@@ -186,7 +177,7 @@ ul.how {
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .searchInput:focus-visible,
@@ -218,7 +209,7 @@ ul.how {
   display: inline-flex;
   overflow: hidden;
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .sorts a {
@@ -317,7 +308,7 @@ ul.how {
 .answerStat {
   padding: 2px 8px;
   border: 1.5px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .answerStat[data-answered] {
@@ -398,7 +389,7 @@ ul.how {
   cursor: pointer;
   background: var(--primary-soft);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .tag:hover,
@@ -433,7 +424,7 @@ ul.how {
   padding: 6px 10px;
   font-size: 0.82rem;
   background: var(--paper);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .chipFace {
@@ -559,7 +550,7 @@ ul.how {
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .voteBtn:hover:not(:disabled) {
@@ -621,7 +612,7 @@ ul.how {
   font-weight: 700;
   color: var(--success);
   background: var(--success-soft);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .prose {
@@ -671,7 +662,7 @@ ul.how {
   line-height: 1.55;
   background: var(--ide-bg, var(--paper));
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .prose pre code {
@@ -700,7 +691,7 @@ ul.how {
   cursor: pointer;
   background: none;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .postActions button:hover,
@@ -722,7 +713,7 @@ ul.how {
   font-size: 0.9rem;
   color: var(--ink);
   background: var(--success-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .answers {
@@ -799,7 +790,7 @@ ul.how {
   cursor: pointer;
   background: none;
   border: 1.5px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .editorTabs button[aria-selected="true"] {
@@ -826,7 +817,7 @@ ul.how {
   resize: vertical;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .previewBox {
@@ -834,7 +825,7 @@ ul.how {
   padding: 14px;
   background: var(--paper);
   border: 1.5px dashed var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .counter {
@@ -863,7 +854,7 @@ ul.how {
   margin: 0;
   padding: 10px 14px;
   font-size: 0.92rem;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .ok {
@@ -880,7 +871,7 @@ ul.how {
   padding: 12px 14px;
   font-size: 0.9rem;
   background: var(--caution-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .similar p {

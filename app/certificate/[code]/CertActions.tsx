@@ -30,7 +30,7 @@ export function CertActions({ link, linkedIn }: { link: string; linkedIn: string
       <button type="button" className={styles.ghost} onClick={() => window.print()}>
         Print or save as PDF
       </button>
-      <span className={styles.srOnly} role="status">
+      <span className="visually-hidden" role="status">
         {copied ? "Link copied" : ""}
       </span>
     </div>

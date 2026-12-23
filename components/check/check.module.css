@@ -107,7 +107,7 @@
   margin: 0;
   background: var(--sheet);
   border: 2px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -170,7 +170,7 @@
   color: var(--ink);
   background: var(--sheet-2);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .runner .choice[data-state="picked"] .letter {
@@ -191,7 +191,7 @@
   appearance: none;
   background: var(--sheet);
   border: 2px solid var(--ink-soft);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   cursor: pointer;
 }
 
@@ -204,7 +204,7 @@
   width: 10px;
   height: 10px;
   background: var(--on-primary);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   scale: 0;
 }
 
@@ -252,7 +252,7 @@
   white-space: pre-wrap;
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   overflow-wrap: anywhere;
 }
 
@@ -304,7 +304,7 @@
   padding: 12px 18px;
   background: var(--sheet);
   border: 2px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 .runner .orderItem[data-state="right"] {
@@ -330,7 +330,7 @@
   color: var(--ink);
   background: var(--sheet-2);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .runner .orderText {
@@ -354,7 +354,7 @@
   font: inherit;
   font-size: var(--t-body);
   font-weight: 700;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
 }
 
@@ -426,7 +426,7 @@
   color: var(--ink);
   background: var(--sheet-2);
   border: 1.5px solid var(--ink-soft);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .runner .status[data-status="passed"] {
@@ -523,7 +523,7 @@
   padding: 14px;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .runner .rightChoice {
@@ -550,7 +550,7 @@
   padding: 12px 14px;
   background: var(--primary-soft);
   border: 1.5px solid var(--primary);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .runner .bannerText {
@@ -671,7 +671,7 @@
   .runner .orderPosition {
     width: 34px;
     height: 34px;
-    border-radius: 10px;
+    border-radius: var(--radius-md);
   }
 
   .runner .orderItem {

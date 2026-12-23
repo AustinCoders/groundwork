@@ -58,7 +58,7 @@
   color: var(--ink-soft);
   background: var(--sheet);
   border: 1.5px dashed var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .sandbox .badge[data-passed="true"] {
@@ -102,7 +102,7 @@
   overflow-x: auto;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   overscroll-behavior-x: contain;
 }
 
@@ -257,7 +257,7 @@
   height: 10px;
   margin-right: 6px;
   vertical-align: -1px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .sandbox .legend li[data-key="head"]::before {
@@ -298,7 +298,7 @@
   color: var(--ink);
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .sandbox .entry {
@@ -364,7 +364,7 @@
   font-family: var(--font-mono);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .sandbox .field:focus-within {
@@ -396,7 +396,7 @@
   padding: 10px 14px;
   background: var(--sheet-2);
   border: 1px dashed var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .sandbox .answer[hidden] {

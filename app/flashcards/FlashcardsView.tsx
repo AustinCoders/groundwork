@@ -372,7 +372,7 @@ export function FlashcardsView({ decks }: { decks: DeckMeta[] }) {
 
       <div className={s.stack}>
         <section className={`${s.panel} ${s.stack}`} aria-labelledby="today">
-          <h2 id="today" className={s.srOnly}>
+          <h2 id="today" className="visually-hidden">
             Today
           </h2>
           <div className={s.stats}>
@@ -488,7 +488,7 @@ export function FlashcardsView({ decks }: { decks: DeckMeta[] }) {
               createDeck();
             }}
           >
-            <label className={s.srOnly} htmlFor="deck-name">
+            <label className="visually-hidden" htmlFor="deck-name">
               Deck name
             </label>
             <input
@@ -712,7 +712,7 @@ function DeckEditor({
               rename();
             }}
           >
-            <label className={s.srOnly} htmlFor="rename-deck">
+            <label className="visually-hidden" htmlFor="rename-deck">
               Deck name
             </label>
             <input

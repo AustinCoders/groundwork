@@ -35,6 +35,8 @@ A free study site for JavaScript and interview prep: notes, runnable exercises, 
 - Write no comments in source; `npm run comments` fails them. Name things so the code explains itself.
 - Style with theme tokens (`--ink`, `--sheet`, `--paper`, `--line`, `--c-*`), never hex or white; all nine themes and the a11y contrast test depend on it.
 - Append new spelling words to the end of `.cspell/project-words.txt`; never re-sort it.
+- Use the scale tokens for corners and layers. Radius: `--radius-sm` 8px, `--radius-md` 10px, `--radius-lg` 12px, `--radius-xl` 16px (from `app/theme-bridge.css`), `--radius-pill` 999px and `--radius-round` 50% (from `app/globals.css`). Z-index: `--z-base` 0, `--z-raised` 1, `--z-sticky` 30, `--z-header` 50, `--z-popover` 60 (menus and tooltips), `--z-skip-link` 100, `--z-drawer` 200, `--z-dialog` 210, `--z-max` for the splash.
+- Media queries cannot read custom properties, so breakpoints are shared values: `max-width` 520px (phone), 640px (small), 720px (tablet), 900px (narrow), 1000px / `min-width` 1001px (wide) and 1080px / `min-width` 1081px (desktop). Pick one of these for a new query.
 
 ## Content standard
 

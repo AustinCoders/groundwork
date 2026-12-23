@@ -40,7 +40,7 @@
   margin-top: 10px;
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .ghostLine:nth-child(2) {
@@ -153,7 +153,7 @@
   font-size: var(--t-heading);
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 @media (prefers-reduced-motion: reduce) {

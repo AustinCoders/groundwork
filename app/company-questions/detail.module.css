@@ -190,7 +190,7 @@
   width: 9px;
   height: 9px;
   background: var(--info);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .badge[data-evidence="several"] i {
@@ -250,7 +250,7 @@
   line-height: 1;
   background: color-mix(in srgb, var(--accent) 22%, var(--sheet));
   border: 2.5px solid var(--accent);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .companyLink b {
@@ -397,7 +397,7 @@
   height: 26px;
   font-family: var(--font-heading);
   background: color-mix(in srgb, var(--accent, var(--primary)) 22%, var(--sheet));
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .tabs button[aria-selected="true"] {
@@ -445,7 +445,7 @@
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--ink);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .traceControls button:disabled {

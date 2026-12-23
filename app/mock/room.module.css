@@ -42,7 +42,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-md);
 }
 
@@ -116,7 +116,7 @@
   color: var(--ink-soft);
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .qHead {
@@ -134,7 +134,7 @@
   color: var(--ink);
   background: var(--info-soft);
   border: 1.5px solid var(--info);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .shiftTag[data-shift="easier"] {
@@ -280,7 +280,7 @@
   resize: none;
   background: var(--paper);
   border: 1.5px dashed var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .notes:focus-visible {
@@ -294,7 +294,7 @@
   gap: 4px;
   padding: 3px;
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .pad {
@@ -305,7 +305,7 @@
   color: var(--ink-soft);
   background: none;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 
@@ -397,7 +397,7 @@
   color: var(--ink);
   background: var(--sheet-2);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   font-variant-numeric: tabular-nums;
 }
 
@@ -449,7 +449,7 @@
   font-size: var(--t-body);
   background: var(--sheet);
   border: 1.5px dashed var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   counter-increment: shape;
 }
 
@@ -465,7 +465,7 @@
   font-weight: 700;
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .shape[data-compact] li {
@@ -666,7 +666,7 @@
   white-space: pre-wrap;
   background: var(--sheet-2);
   border: 1.5px dashed var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .yours:empty::before {
@@ -750,7 +750,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
 }
 
@@ -801,7 +801,7 @@
   height: 10px;
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .meterFill {
@@ -829,7 +829,7 @@
   padding: 10px 18px;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-md);
 }
 

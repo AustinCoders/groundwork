@@ -68,7 +68,7 @@
   color: var(--ink);
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .closurePlayer .scroller {
@@ -76,7 +76,7 @@
   padding: 12px;
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .closurePlayer .stage {
@@ -114,7 +114,7 @@
 .closurePlayer .object {
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   transition: border-color 0.15s ease;
 }
@@ -226,7 +226,7 @@
   display: inline-block;
   width: 11px;
   height: 11px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-soft);
 }
