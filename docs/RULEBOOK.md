@@ -2,6 +2,19 @@
 
 The rules every change to Groundwork follows, from the first commit to production. They apply to people and to AI agents alike. When a rule and a habit disagree, the rule wins; when a rule is wrong, change this file in a pull request.
 
+## How we work today
+
+The numbered sections below are the target. Until the GitHub plan allows branch protection, the day-to-day practice is
+simpler, and this is it:
+
+- Two developers work on short-lived `feature/`, `fix/`, `chore/`, `refactor/` and `test/` branches cut from `develop`.
+- Finished branches are merged into `develop` locally, not through pull requests; the owner pushes `develop` and `main`
+  from the owner's Mac, and only the AustinCoders account merges into `main`.
+- CI (`.github/workflows/check.yml`) runs on every push to a working branch, to `develop` and to `main`, so every
+  change is checked on GitHub even without a pull request. Push the branch and wait for green before merging it.
+- Pull requests, required reviews and branch protection (sections 4 and 16) are turned on as soon as the GitHub plan
+  allows. Until then, review means reading the branch's diff before the local merge.
+
 ## 1. Branches
 
 Two branches live forever. Everything else is short-lived and starts from `develop`.
