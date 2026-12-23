@@ -1292,3 +1292,5 @@ ordr
 prefetcher
 requestsubmit
 webauthn
+focusability
+htmla

@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { htmlAccessibilityFundamentals } from "./html/html-accessibility-fundamentals";
 import { htmlFormsDepth } from "./html/html-forms-depth";
 import { htmlLandmarks } from "./html/html-landmarks";
 import { htmlMetaHead } from "./html/html-meta-head";
@@ -31,17 +32,7 @@ export const htmlNotes: NotesFile = {
 
     htmlLandmarks,
     htmlFormsDepth,
-    {
-      id: "html-accessibility-fundamentals",
-      num: "I3",
-      title: "Accessibility fundamentals",
-      short: "Accessibility fundamentals",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlAccessibilityFundamentals,
     {
       id: "html-embedded-content",
       num: "I4",

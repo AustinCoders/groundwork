@@ -376,4 +376,41 @@ export const htmlSources: TopicSources = {
         "The capture attribute on file inputs and its user and environment values for choosing the front or back camera.",
     },
   ],
+  "html-accessibility-fundamentals": [
+    {
+      label: "W3C: Web Content Accessibility Guidelines (WCAG) 2.2",
+      url: "https://www.w3.org/TR/WCAG22/",
+      kind: "spec",
+      backs:
+        "The POUR principles, levels A, AA and AAA, conformance, and the criteria cited: contrast 4.5:1 and 3:1, focus visible and not obscured, target size, label in name, and the relative luminance formula.",
+    },
+    {
+      label: "W3C: Accessible Name and Description Computation 1.2",
+      url: "https://www.w3.org/TR/accname-1.2/",
+      kind: "spec",
+      backs:
+        "The order of name sources (hidden, aria-labelledby without chaining, aria-label, native label, content for name-from-content roles, tooltip), and how descriptions are computed.",
+    },
+    {
+      label: "W3C: HTML Accessibility API Mappings",
+      url: "https://www.w3.org/TR/html-aam-1.0/",
+      kind: "spec",
+      backs:
+        "The implicit role of each HTML element, such as link only for a with href and generic for div and span, and the per-element name sources such as label, alt, caption, title and placeholder.",
+    },
+    {
+      label: "W3C: Using ARIA",
+      url: "https://www.w3.org/TR/using-aria/",
+      kind: "docs",
+      backs:
+        "The five rules of ARIA use: prefer native elements, do not change native semantics, keyboard-operable controls, no presentation or aria-hidden on focusable elements, and names on interactive elements.",
+    },
+    {
+      label: "HTML Standard: the tabindex attribute",
+      url: "https://html.spec.whatwg.org/multipage/interaction.html#attr-tabindex",
+      kind: "spec",
+      backs:
+        "tabindex values: negative means focusable but not sequentially, zero follows source order, positive values come first in ascending order, and the integer parsing of the value.",
+    },
+  ],
 };

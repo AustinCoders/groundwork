@@ -47,8 +47,8 @@ export const archOverview: Chapter = {
 <tr><td>Server functions</td><td>3, all under <code>/api/</code></td></tr>
 <tr><td>Databases</td><td>1 hosted Postgres (Supabase), used only by optional accounts</td></tr>
 <tr><td>Topics</td><td>55 — 7 written, 46 outlined, 2 standalone</td></tr>
-<tr><td>Written chapters</td><td>291, plus 745 outlines</td></tr>
-<tr><td>Exercises with tests</td><td>1171</td></tr>
+<tr><td>Written chapters</td><td>292, plus 744 outlines</td></tr>
+<tr><td>Exercises with tests</td><td>1175</td></tr>
 <tr><td>Interview questions</td><td>420 across 27 rounds</td></tr>
 <tr><td>Editor languages</td><td>17, of which 11 run in the browser</td></tr>
 <tr><td>Application code</td><td>274 TypeScript files in <code>app/</code>, <code>components/</code> and <code>lib/</code>, 26,684 lines</td></tr>
