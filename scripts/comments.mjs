@@ -10,10 +10,11 @@ const KEEP =
 
 const SOURCE = /\.(?:ts|tsx|js|jsx|mjs|cjs|css)$/;
 const SKIP = /^(?:public|docs|node_modules|\.next)\//;
+const GENERATED = new Set(["lib/account/database.types.ts"]);
 
 function trackedFiles() {
   const out = execFileSync("git", ["ls-files", "-co", "--exclude-standard"], { encoding: "utf8" });
-  return out.split("\n").filter((f) => SOURCE.test(f) && !SKIP.test(f));
+  return out.split("\n").filter((f) => SOURCE.test(f) && !SKIP.test(f) && !GENERATED.has(f));
 }
 
 function scriptKind(file) {

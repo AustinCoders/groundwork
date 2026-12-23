@@ -7,14 +7,15 @@ it did before accounts existed: no sign-in button, and the login-only views stay
 
 ## What already exists
 
-| Piece            | Where                                                                                                                                                                               |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Supabase project | `groundwork`, ref `wlyfdbfqwwqvfbfxmeay`, region `ap-south-1` (Mumbai), free plan, separate from the austincoders.com project                                                       |
-| Schema and RLS   | `supabase/migrations/20261122060000_accounts_and_sync.sql`, already applied: `profiles`, `user_state`, the sign-up trigger, the 3,000-row cap per account and `delete_my_account()` |
-| Client code      | `lib/account/` (config, lazy client, session store, sync engine, merge rules, error text)                                                                                           |
-| UI               | `components/account/` (sign-in dialog, menu chip, sign-in gate), `app/account` (profile, sync, data, sign out, delete), `app/auth/callback` (OAuth, email links, password reset)    |
-| Login-only views | `/progress`, `/review`, the mock interview's readiness board, the whiteboard's saved-boards list                                                                                    |
-| Tests            | `tests/account-sync.test.ts` (merge rules, redirects, form checks); RLS was checked against the migration in PGlite with an emulated `auth` schema                                  |
+| Piece            | Where                                                                                                                                                                                                                            |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Supabase project | `groundwork`, ref `wlyfdbfqwwqvfbfxmeay`, region `ap-south-1` (Mumbai), free plan, separate from the austincoders.com project                                                                                                    |
+| Schema and RLS   | `supabase/migrations/20261122060000_accounts_and_sync.sql`, already applied: `profiles`, `user_state`, the sign-up trigger, the 3,000-row cap per account and `delete_my_account()`                                              |
+| Client code      | `lib/account/` (config, lazy client, session store, sync engine, merge rules, error text)                                                                                                                                        |
+| UI               | `components/account/` (sign-in dialog, menu chip, sign-in gate), `app/account` (profile, sync, data, sign out, delete), `app/auth/callback` (OAuth, email links, password reset)                                                 |
+| Login-only views | `/progress`, `/review`, the mock interview's readiness board, the whiteboard's saved-boards list                                                                                                                                 |
+| Tests            | `tests/account-sync.test.ts` (merge rules, redirects, form checks), `tests/account-sync-engine.test.ts` (push, pull, paging, queue, user switch); RLS was checked against the migration in PGlite with an emulated `auth` schema |
+| Database types   | `lib/account/database.types.ts`, generated from the production schema; regenerate it after each production migration (Supabase CLI `supabase gen types typescript` or the MCP tool)                                              |
 
 The Supabase security advisor reports one warning, on purpose: `delete_my_account()` is a `SECURITY DEFINER`
 function that signed-in users can call. It deletes only the caller (`auth.uid()`), and anonymous callers are refused.
