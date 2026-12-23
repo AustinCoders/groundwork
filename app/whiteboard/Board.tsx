@@ -1,18 +1,23 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ElementView } from "./ElementView";
 import { WalkBar } from "./WalkBar";
-import { Icon, type IconName } from "./icons";
-import { StylePanel } from "./StylePanel";
 import { BoardMenu } from "./BoardMenu";
-import { ContextMenu, type MenuItem } from "./ContextMenu";
+import { ContextMenu } from "./ContextMenu";
+import { contextItems } from "./contextItems";
+import { EmptyState } from "./EmptyState";
+import { typingInField, ownsKey } from "./keyTargets";
+import { SelectionOverlay } from "./SelectionOverlay";
+import { StyleDock } from "./StyleDock";
+import { TextEditor } from "./TextEditor";
+import { Toolbar } from "./Toolbar";
+import { useSmallScreen } from "./useSmallScreen";
+import { ViewControls } from "./ViewControls";
 import { ConfirmDialog, NameDialog } from "@/components/Modal";
 import { Shortcuts } from "./Shortcuts";
-import { TemplatesMenu } from "./TemplatesMenu";
-import { LibraryMenu } from "./LibraryMenu";
-import { PagePicker, PaperPattern, paperOf, paperVisible, tintOf, tintVars } from "./Paper";
-import { colour, CSS_PALETTE, textBox } from "@/lib/whiteboard/geometry";
+import { PaperPattern, paperOf, paperVisible, tintOf, tintVars } from "./Paper";
+import { textBox } from "@/lib/whiteboard/geometry";
 import {
   boardShareUrl,
   compressImage,
@@ -33,7 +38,6 @@ import {
   duplicate,
   elementAt,
   expandGroups,
-  EXTRA_SHAPES,
   groupEls,
   hitTest,
   historyOf,
@@ -45,7 +49,6 @@ import {
   moveEls,
   newId,
   sanitizeEls,
-  labelPoint,
   normalize,
   redo,
   removeEls,
@@ -63,7 +66,6 @@ import {
   undo,
   ungroupEls,
   unionBounds,
-  type Align,
   type Box,
   type El,
   type ExtraShape,
@@ -76,7 +78,9 @@ import {
 import { clearOf } from "@/lib/whiteboard/library";
 import { buildDrillBoard, drillBoard } from "@/lib/whiteboard/drillBoards";
 import { boardPath, isWalk, parseSource, visibleAt, type Walk } from "@/lib/whiteboard/walk";
-import { placeTemplate, TEMPLATES, type Template } from "@/lib/whiteboard/templates";
+import { placeTemplate, type Template } from "@/lib/whiteboard/templates";
+import { highlighterStyle, styleControls, toolCursor, toolForKey } from "@/lib/whiteboard/tools";
+import { culledEls } from "@/lib/whiteboard/view";
 import {
   deleteBoard,
   hasBoard,
@@ -119,110 +123,6 @@ interface LaserPoint {
 const MIN_ZOOM = 0.1;
 const MAX_ZOOM = 5;
 const LASER_MS = 700;
-const HANDLES: Handle[] = ["nw", "n", "ne", "e", "se", "s", "sw", "w"];
-
-interface ToolDef {
-  tool: Tool;
-  label: string;
-  key: string;
-}
-
-const TOOL_GROUPS: ToolDef[][] = [
-  [
-    { tool: "select", label: "Select", key: "V" },
-    { tool: "hand", label: "Hand (pan)", key: "H" },
-  ],
-  [
-    { tool: "pen", label: "Pen", key: "P" },
-    { tool: "highlighter", label: "Highlighter", key: "M" },
-    { tool: "laser", label: "Laser pointer", key: "K" },
-  ],
-  [
-    { tool: "line", label: "Line", key: "L" },
-    { tool: "arrow", label: "Arrow", key: "A" },
-    { tool: "rect", label: "Rectangle", key: "R" },
-    { tool: "ellipse", label: "Ellipse", key: "O" },
-    { tool: "diamond", label: "Diamond", key: "D" },
-  ],
-  [
-    { tool: "text", label: "Text", key: "T" },
-    { tool: "sticky", label: "Sticky note", key: "N" },
-    { tool: "eraser", label: "Eraser", key: "E" },
-  ],
-];
-
-const TOOLS = TOOL_GROUPS.flat();
-
-const SHAPE_NAMES: Record<ExtraShape, string> = {
-  triangle: "Triangle",
-  hexagon: "Hexagon",
-  star: "Star",
-  cylinder: "Cylinder (database)",
-  parallelogram: "Parallelogram (input/output)",
-  cloud: "Cloud",
-};
-
-const DRAWING: Tool[] = ["select", "hand", "eraser", "laser"];
-
-function handlePoint(b: Box, h: Handle): Point {
-  const x = h.includes("w") ? b.x : h.includes("e") ? b.x + b.w : b.x + b.w / 2;
-  const y = h.includes("n") ? b.y : h.includes("s") ? b.y + b.h : b.y + b.h / 2;
-  return [x, y];
-}
-
-function cursorFor(h: Handle): string {
-  return h === "n" || h === "s"
-    ? "ns-resize"
-    : h === "e" || h === "w"
-      ? "ew-resize"
-      : h === "nw" || h === "se"
-        ? "nwse-resize"
-        : "nesw-resize";
-}
-
-const TEXT_INPUTS = new Set(["", "text", "search", "email", "url", "tel", "password", "number"]);
-
-function typingInField(e: Event): boolean {
-  const t = e.target as HTMLElement | null;
-  if (!t) return false;
-  if (t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable) return true;
-  return t.tagName === "INPUT" && TEXT_INPUTS.has((t as HTMLInputElement).type);
-}
-
-function ownsKey(e: KeyboardEvent): boolean {
-  const t = e.target as HTMLElement | null;
-  if (!t || t === document.body) return false;
-  const control = t.closest("button, a, input, [role=menuitem], [role=tab]");
-  if (!control) return false;
-  if (e.key === " " || e.key === "Enter") return true;
-  return t.tagName === "INPUT" && typeof e.key === "string" && e.key.startsWith("Arrow");
-}
-
-function useSmallScreen(): boolean {
-  return useSyncExternalStore(
-    (cb) => {
-      const m = window.matchMedia("(max-width: 720px)");
-      m.addEventListener("change", cb);
-      return () => m.removeEventListener("change", cb);
-    },
-    () => window.matchMedia("(max-width: 720px)").matches,
-    () => false
-  );
-}
-
-function highlighterStyle(s: Style): Style {
-  return {
-    ...s,
-    stroke: s.stroke === "ink" ? "yellow" : s.stroke,
-    width: Math.max(12, s.width * 5),
-    opacity: 0.35,
-    dash: "solid",
-  };
-}
-
-function overlaps(a: Box, b: Box): boolean {
-  return a.x <= b.x + b.w && b.x <= a.x + a.w && a.y <= b.y + b.h && b.y <= a.y + a.h;
-}
 
 export function Board() {
   const [boardId, setBoardId] = useState<string>(() => {
@@ -1312,8 +1212,8 @@ export function Board() {
         setTool(stateRef.current.extraShape);
         return;
       }
-      const match = TOOLS.find((t) => t.key.toLowerCase() === k);
-      if (match) setTool(match.tool);
+      const match = toolForKey(k);
+      if (match) setTool(match);
     }
     function onKeyUp(e: KeyboardEvent) {
       if (e.key === " ") setSpaceHeld(false);
@@ -1403,81 +1303,40 @@ export function Board() {
           focusIds?.has(el.id) ? { ...el, style: { ...el.style, stroke: "blue", width: el.style.width + 1.5 } } : el
         )
     : els;
-  const shown =
-    staged.length > 150
-      ? staged.filter((el) => sel.has(el.id) || el.id === editing || overlaps(view, bounds(el)))
-      : staged;
+  const shown = culledEls(staged, view, sel, editing);
   const editingEl = editing ? els.find((e) => e.id === editing) : null;
-  const handleSize = 9 / cam.zoom;
-  const cursor =
-    spaceHeld || tool === "hand"
-      ? "grab"
-      : tool === "select"
-        ? "default"
-        : tool === "eraser"
-          ? "cell"
-          : tool === "laser"
-            ? "none"
-            : "crosshair";
+  const cursor = toolCursor(tool, spaceHeld);
   const current = boards.find((b) => b.id === boardId);
-  const showChip = !styleOpen && (sel.size === 0 ? !DRAWING.includes(tool) : small);
-  const showPanel = styleOpen ? sel.size > 0 || !DRAWING.includes(tool) : sel.size > 0 && !small;
+  const { chip: showChip, panel: showPanel } = styleControls(sel.size, tool, small, styleOpen);
   const selectedGrouped = selected.some((e) => e.group);
 
-  const ctxItems: (MenuItem | "sep")[] = sel.size
-    ? [
-        { label: "Cut", keys: "⌘X", run: () => copySelection(true) },
-        { label: "Copy", keys: "⌘C", run: () => copySelection(false) },
-        { label: "Paste", keys: "⌘V", disabled: !clipboard.current.length, run: () => pasteEls(clipboard.current) },
-        { label: "Duplicate", keys: "⌘D", run: duplicateSelection },
-        "sep",
-        { label: "Bring to front", keys: "⇧]", run: () => apply(reorder(hist.present, sel, "front")) },
-        { label: "Send to back", keys: "⇧[", run: () => apply(reorder(hist.present, sel, "back")) },
-        "sep",
-        ...(sel.size > 1 ? [{ label: "Group", keys: "⌘G", run: () => groupSelection(true) }] : []),
-        ...(selectedGrouped ? [{ label: "Ungroup", keys: "⌘⇧G", run: () => groupSelection(false) }] : []),
-        { label: anyLocked ? "Unlock" : "Lock", keys: "⌘⇧L", run: toggleLock },
-        ...(single && holdsText(single) && !single.locked
-          ? [
-              {
-                label: single.kind === "arrow" ? "Edit label" : "Edit text",
-                keys: "Enter",
-                run: () => startEditing(single.id),
-              },
-            ]
-          : []),
-        { label: "Copy as PNG", keys: "⌘⇧C", run: () => void copyPng() },
-        { label: "Zoom to selection", keys: "⇧2", run: () => fitTo(selBox) },
-        "sep",
-        { label: "Delete", keys: "Del", danger: true, run: deleteSelection },
-      ]
-    : [
-        { label: "Paste", keys: "⌘V", disabled: !clipboard.current.length, run: () => pasteEls(clipboard.current) },
-        { label: "Select all", keys: "⌘A", disabled: !els.length, run: () => setSel(new Set(els.map((e) => e.id))) },
-        "sep",
-        { label: "Zoom to fit", keys: "⇧1", run: fitToContent },
-        { label: "Reset zoom", keys: "⌘0", run: () => zoomAt(1 / cam.zoom) },
-        { label: grid ? "Turn snapping off" : "Turn snapping on", keys: "G", run: () => updatePrefs({ snap: !grid }) },
-        { label: "Copy board as PNG", keys: "⌘⇧C", disabled: !els.length, run: () => void copyPng() },
-        "sep",
-        { label: "Keyboard shortcuts", keys: "?", run: () => setHelpOpen(true) },
-      ];
-
-  const toolButton = (t: ToolDef) => (
-    <button
-      key={t.tool}
-      type="button"
-      className={styles.tool}
-      aria-pressed={tool === t.tool}
-      aria-label={`${t.label} (${t.key})`}
-      data-tip={`${t.label} — ${t.key}`}
-      onClick={() => setTool(t.tool)}
-    >
-      <Icon name={t.tool as IconName} />
-      <span className={styles.toolKey} aria-hidden="true">
-        {t.key}
-      </span>
-    </button>
+  const ctxItems = contextItems(
+    {
+      selected: sel.size,
+      single,
+      grouped: selectedGrouped,
+      anyLocked,
+      canPaste: clipboard.current.length > 0,
+      hasEls: els.length > 0,
+      grid,
+    },
+    {
+      copy: copySelection,
+      paste: () => pasteEls(clipboard.current),
+      duplicate: duplicateSelection,
+      layer: (to) => apply(reorder(hist.present, sel, to)),
+      group: groupSelection,
+      lock: toggleLock,
+      edit: startEditing,
+      copyPng: () => void copyPng(),
+      zoomToSelection: () => fitTo(selBox),
+      remove: deleteSelection,
+      selectAll: () => setSel(new Set(els.map((e) => e.id))),
+      fitContent: fitToContent,
+      resetZoom: () => zoomAt(1 / cam.zoom),
+      setSnap: (on) => updatePrefs({ snap: on }),
+      help: () => setHelpOpen(true),
+    }
   );
 
   const laserPath = laser.length ? laser.map((p, i) => `${i ? "L" : "M"}${p.x} ${p.y}`).join(" ") : "";
@@ -1542,62 +1401,13 @@ export function Board() {
               ))}
             </g>
             {selBox && !editing && (
-              <g className={styles.selection}>
-                <rect
-                  x={selBox.x - 4 / cam.zoom}
-                  y={selBox.y - 4 / cam.zoom}
-                  width={selBox.w + 8 / cam.zoom}
-                  height={selBox.h + 8 / cam.zoom}
-                  strokeWidth={1.5 / cam.zoom}
-                  strokeDasharray={`${4 / cam.zoom} ${3 / cam.zoom}`}
-                />
-                {tool === "select" &&
-                  !draft &&
-                  !anyLocked &&
-                  (endpointEl
-                    ? (["start", "end"] as const).map((which) => {
-                        const pts = endpointEl.points!;
-                        const [px, py] = which === "start" ? pts[0] : pts[pts.length - 1];
-                        return (
-                          <circle
-                            key={which}
-                            data-end={which}
-                            cx={endpointEl.x + px}
-                            cy={endpointEl.y + py}
-                            r={handleSize * 0.65}
-                            strokeWidth={1.5 / cam.zoom}
-                            className={styles.handle}
-                            style={{ cursor: "move" }}
-                          />
-                        );
-                      })
-                    : HANDLES.map((h) => {
-                        const [hx, hy] = handlePoint(selBox, h);
-                        return (
-                          <rect
-                            key={h}
-                            data-handle={h}
-                            x={hx - handleSize / 2}
-                            y={hy - handleSize / 2}
-                            width={handleSize}
-                            height={handleSize}
-                            rx={2 / cam.zoom}
-                            strokeWidth={1.5 / cam.zoom}
-                            className={styles.handle}
-                            style={{ cursor: cursorFor(h) }}
-                          />
-                        );
-                      }))}
-                {anyLocked && (
-                  <g
-                    transform={`translate(${selBox.x + selBox.w + 6 / cam.zoom} ${selBox.y - 22 / cam.zoom}) scale(${0.8 / cam.zoom})`}
-                    className={styles.lockBadge}
-                  >
-                    <rect x="5" y="11" width="14" height="10" rx="2" />
-                    <path d="M8 11V7a4 4 0 018 0v4" fill="none" />
-                  </g>
-                )}
-              </g>
+              <SelectionOverlay
+                box={selBox}
+                zoom={cam.zoom}
+                showHandles={tool === "select" && !draft && !anyLocked}
+                anyLocked={anyLocked}
+                endpointEl={endpointEl}
+              />
             )}
             {marquee && (
               <rect
@@ -1622,23 +1432,7 @@ export function Board() {
           <TextEditor key={editingEl.id} el={editingEl} cam={cam} onDone={(text) => commitText(editingEl.id, text)} />
         )}
 
-        {!els.length && !draft && (
-          <div className={styles.empty}>
-            <p className={styles.emptyTitle}>Pick a tool and draw — or double-click anywhere to write.</p>
-            <p className={styles.emptyKeys} aria-hidden="true">
-              <kbd>R</kbd> box · <kbd>A</kbd> arrow · <kbd>P</kbd> pen · <kbd>T</kbd> text · <kbd>Space</kbd> + drag to
-              pan · <kbd>?</kbd> all shortcuts
-            </p>
-            <div className={styles.emptyStart}>
-              <span>Or start from</span>
-              {TEMPLATES.slice(0, 4).map((t) => (
-                <button key={t.id} type="button" onClick={() => insertTemplate(t)}>
-                  {t.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+        {!els.length && !draft && <EmptyState onPick={insertTemplate} />}
       </div>
 
       <div className={`${styles.island} ${styles.islandTL}`}>
@@ -1668,93 +1462,26 @@ export function Board() {
       </div>
 
       {!walk && (
-        <div className={`${styles.island} ${styles.dock}`} role="toolbar" aria-label="Drawing tools">
-          {TOOL_GROUPS.map((group, gi) => (
-            <div key={gi} className={styles.toolGroup}>
-              {group.map(toolButton)}
-              {gi === 2 && (
-                <div className={styles.popWrap} ref={shapesRef}>
-                  <button
-                    type="button"
-                    className={styles.tool}
-                    aria-pressed={(EXTRA_SHAPES as Tool[]).includes(tool)}
-                    aria-label={`More shapes: ${SHAPE_NAMES[extraShape]} (S)`}
-                    aria-expanded={shapesOpen}
-                    aria-haspopup="menu"
-                    data-tip="More shapes — S"
-                    onClick={() => {
-                      if (tool !== extraShape) setTool(extraShape);
-                      setShapesOpen((v) => !v);
-                    }}
-                  >
-                    <Icon name={extraShape} />
-                    <span className={styles.toolMore} aria-hidden="true" />
-                    <span className={styles.toolKey} aria-hidden="true">
-                      S
-                    </span>
-                  </button>
-                  {shapesOpen && (
-                    <div className={styles.shapesPop} role="menu" aria-label="More shapes">
-                      {EXTRA_SHAPES.map((s) => (
-                        <button
-                          key={s}
-                          type="button"
-                          role="menuitemradio"
-                          aria-checked={tool === s}
-                          className={styles.tool}
-                          aria-label={SHAPE_NAMES[s]}
-                          data-tip={SHAPE_NAMES[s]}
-                          onClick={() => pickExtraShape(s)}
-                        >
-                          <Icon name={s} />
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
-              {gi === 3 && (
-                <label className={styles.tool} data-tip="Insert an image — I" aria-label="Insert an image (I)">
-                  <Icon name="image" />
-                  <input
-                    ref={fileRef}
-                    type="file"
-                    accept="image/*"
-                    className="visually-hidden"
-                    onChange={(e) => {
-                      const f = e.target.files?.[0];
-                      if (f) void addImage(f);
-                      e.target.value = "";
-                    }}
-                  />
-                </label>
-              )}
-            </div>
-          ))}
-          <div className={styles.toolGroup}>
-            <LibraryMenu selection={selected} onPick={(build) => insertTemplate({ build })} />
-            <TemplatesMenu onPick={insertTemplate} />
-            <button
-              type="button"
-              className={`${styles.tool} ${styles.hideSmall}`}
-              aria-label="Full screen (F)"
-              aria-pressed={fullscreen}
-              data-tip="Full screen — F"
-              onClick={toggleFullscreen}
-            >
-              <Icon name="fullscreen" />
-            </button>
-            <button
-              type="button"
-              className={styles.tool}
-              aria-label="Keyboard shortcuts (?)"
-              data-tip="Shortcuts — ?"
-              onClick={() => setHelpOpen(true)}
-            >
-              <Icon name="help" />
-            </button>
-          </div>
-        </div>
+        <Toolbar
+          tool={tool}
+          setTool={setTool}
+          extraShape={extraShape}
+          shapesOpen={shapesOpen}
+          toggleShapes={() => {
+            if (tool !== extraShape) setTool(extraShape);
+            setShapesOpen((v) => !v);
+          }}
+          pickExtraShape={pickExtraShape}
+          shapesRef={shapesRef}
+          fileRef={fileRef}
+          onImage={(f) => void addImage(f)}
+          selection={selected}
+          onLibrary={(build) => insertTemplate({ build })}
+          onTemplate={insertTemplate}
+          fullscreen={fullscreen}
+          toggleFullscreen={toggleFullscreen}
+          openHelp={() => setHelpOpen(true)}
+        />
       )}
 
       {walk && (
@@ -1772,105 +1499,43 @@ export function Board() {
         />
       )}
 
-      <div className={`${styles.island} ${styles.islandBL}`}>
-        <button
-          type="button"
-          className={styles.islandBtn}
-          aria-label="Undo"
-          data-tip="Undo — ⌘/Ctrl Z"
-          disabled={!hist.past.length}
-          onClick={() => {
-            setSel(new Set());
-            setHist(undo);
-          }}
-        >
-          <Icon name="undo" />
-        </button>
-        <button
-          type="button"
-          className={styles.islandBtn}
-          aria-label="Redo"
-          data-tip="Redo — ⌘/Ctrl ⇧ Z"
-          disabled={!hist.future.length}
-          onClick={() => setHist(redo)}
-        >
-          <Icon name="redo" />
-        </button>
-        <span className={styles.islandSep} aria-hidden="true" />
-        <button
-          type="button"
-          className={styles.islandBtn}
-          aria-label="Zoom out"
-          data-tip="Zoom out — ⌘/Ctrl −"
-          onClick={() => zoomAt(1 / 1.2)}
-        >
-          −
-        </button>
-        <button
-          type="button"
-          className={`${styles.islandBtn} ${styles.zoomPct}`}
-          aria-label="Reset zoom"
-          data-tip="Reset zoom — ⌘/Ctrl 0"
-          onClick={() => zoomAt(1 / cam.zoom)}
-        >
-          {Math.round(cam.zoom * 100)}%
-        </button>
-        <button
-          type="button"
-          className={styles.islandBtn}
-          aria-label="Zoom in"
-          data-tip="Zoom in — ⌘/Ctrl +"
-          onClick={() => zoomAt(1.2)}
-        >
-          +
-        </button>
-        <button
-          type="button"
-          className={styles.islandBtn}
-          aria-label="Fit everything"
-          data-tip="Fit everything — ⇧1"
-          onClick={fitToContent}
-        >
-          ⤢
-        </button>
-        <span className={styles.islandSep} aria-hidden="true" />
-        <PagePicker
-          paper={paper}
-          tint={tint}
-          onPaper={(id) => updatePrefs({ paper: id })}
-          onTint={(id) => updatePrefs({ tint: id })}
-          snap={grid}
-          onSnap={(v) => updatePrefs({ snap: v })}
-        />
-      </div>
+      <ViewControls
+        canUndo={hist.past.length > 0}
+        canRedo={hist.future.length > 0}
+        onUndo={() => {
+          setSel(new Set());
+          setHist(undo);
+        }}
+        onRedo={() => setHist(redo)}
+        zoom={cam.zoom}
+        zoomAt={zoomAt}
+        fitToContent={fitToContent}
+        paper={paper}
+        tint={tint}
+        grid={grid}
+        updatePrefs={updatePrefs}
+      />
 
-      {showChip && (
-        <button type="button" className={styles.styleChip} onClick={() => setStyleOpen(true)} aria-expanded={false}>
-          <span
-            className={styles.styleDot}
-            style={{ background: style.stroke === "ink" ? "var(--wb-ink)" : style.stroke }}
-          />
-          Style
-        </button>
-      )}
-      {showPanel && (
-        <StylePanel
-          onClose={sel.size && !small ? () => setSel(new Set()) : () => setStyleOpen(false)}
-          style={selected[0]?.style ?? style}
-          kinds={selected.length ? selected.map((e) => e.kind) : [tool]}
-          count={sel.size}
-          locked={anyLocked}
-          grouped={selectedGrouped}
-          onStyle={setStyleFor}
-          onLayer={(to) => apply(reorder(hist.present, sel, to))}
-          onAlign={(how: Align) => apply(alignEls(hist.present, sel, how))}
-          onDistribute={(axis) => apply(distributeEls(hist.present, sel, axis))}
-          onGroup={groupSelection}
-          onLock={toggleLock}
-          onDuplicate={duplicateSelection}
-          onDelete={deleteSelection}
-        />
-      )}
+      <StyleDock
+        chip={showChip}
+        panel={showPanel}
+        style={style}
+        selected={selected}
+        tool={tool}
+        count={sel.size}
+        locked={anyLocked}
+        grouped={selectedGrouped}
+        onOpen={() => setStyleOpen(true)}
+        onClose={sel.size && !small ? () => setSel(new Set()) : () => setStyleOpen(false)}
+        onStyle={setStyleFor}
+        onLayer={(to) => apply(reorder(hist.present, sel, to))}
+        onAlign={(how) => apply(alignEls(hist.present, sel, how))}
+        onDistribute={(axis) => apply(distributeEls(hist.present, sel, axis))}
+        onGroup={groupSelection}
+        onLock={toggleLock}
+        onDuplicate={duplicateSelection}
+        onDelete={deleteSelection}
+      />
 
       {notice && (
         <p className={styles.notice} role="status">
@@ -1940,61 +1605,5 @@ export function Board() {
         />
       )}
     </div>
-  );
-}
-
-function TextEditor({ el, cam, onDone }: { el: El; cam: Camera; onDone: (text: string) => void }) {
-  const [text, setText] = useState(el.text ?? "");
-  const ref = useRef<HTMLTextAreaElement>(null);
-  const arrow = el.kind === "arrow";
-  const b = bounds(el);
-  const boxed = el.kind !== "text";
-  const fit = el.kind === "text" || arrow ? textBox(text || " ", el.style.fontSize) : { w: b.w, h: b.h };
-  const width = Math.max(60, fit.w + 24);
-  const height = Math.max(fit.h, el.style.fontSize * 1.6);
-  const mid = arrow ? labelPoint(el, text) : null;
-  const left = mid ? el.x + mid[0] - width / 2 : b.x;
-  const top = mid ? el.y + mid[1] - height / 2 : b.y;
-  const done = useRef(false);
-  const finish = (value: string) => {
-    if (done.current) return;
-    done.current = true;
-    onDone(value);
-  };
-  useEffect(() => {
-    const node = ref.current;
-    node?.focus();
-    node?.select();
-    const raf = requestAnimationFrame(() => {
-      if (node && document.activeElement !== node) node.focus();
-    });
-    return () => cancelAnimationFrame(raf);
-  }, []);
-  return (
-    <textarea
-      ref={ref}
-      className={styles.editor}
-      data-boxed={boxed || undefined}
-      aria-label="Text"
-      value={text}
-      spellCheck={false}
-      style={{
-        left: (left + cam.x) * cam.zoom,
-        top: (top + cam.y) * cam.zoom,
-        width: width * cam.zoom,
-        height: height * cam.zoom,
-        fontSize: el.style.fontSize * cam.zoom,
-        color: el.kind === "sticky" ? "var(--wb-ink)" : colour(el.style.stroke, CSS_PALETTE),
-        textAlign: boxed && el.kind !== "sticky" ? "center" : "left",
-      }}
-      onChange={(e) => setText(e.target.value)}
-      onBlur={() => finish(text)}
-      onKeyDown={(e) => {
-        if (e.key === "Escape" || ((e.metaKey || e.ctrlKey) && e.key === "Enter")) {
-          e.preventDefault();
-          finish(text);
-        }
-      }}
-    />
   );
 }
