@@ -1,21 +1,7 @@
 import { isPlainObject } from "@/lib/storage";
-import { friendlyAuthError } from "./errors";
-import { connectAccount } from "./session";
+import { UUID, problemReader, rpcCaller, status, text, when, type Result } from "./rpc";
 
-export type AdminResult<T> = { ok: true; value: T } | { ok: false; error: string; code?: string };
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-
-const text = (value: unknown, max: number): string =>
-  typeof value === "string"
-    ? value
-        .replace(/[\u0000-\u001f\u007f]/g, " ")
-        .trim()
-        .slice(0, max)
-    : "";
-
-const when = (value: unknown): string | null =>
-  typeof value === "string" && !Number.isNaN(Date.parse(value)) ? value : null;
+export type AdminResult<T> = Result<T>;
 
 const num = (value: unknown): number =>
   typeof value === "number" && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
@@ -124,31 +110,18 @@ export function readAdmin(value: unknown): AdminView {
   };
 }
 
-function problem(error: { code?: string; message?: string }): { error: string; code?: string } {
-  if (error.message?.includes("admin_two_step"))
-    return {
-      error: "Admin tools need two-step sign-in. Turn it on in your account, then sign in again.",
-      code: "two_step",
-    };
-  if (error.message?.includes("not_admin")) return { error: "This page is for admins only.", code: "not_admin" };
-  if (error.code === "PGRST202" || error.code === "42883")
-    return { error: "Admin tools are still being switched on.", code: "not_ready" };
-  return { error: friendlyAuthError(error) };
-}
-
-async function call<T>(
-  fn: string,
-  args: Record<string, unknown> | undefined,
-  read: (d: unknown) => T
-): Promise<AdminResult<T>> {
-  const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
-  const { data, error } = args ? await db.rpc(fn, args) : await db.rpc(fn);
-  if (error) return { ok: false, ...problem(error) };
-  return { ok: true, value: read(data) };
-}
-
-const status = (d: unknown) => (isPlainObject(d) && typeof d.status === "string" ? d.status : "");
+const call = rpcCaller(
+  problemReader({
+    notReady: { codes: ["PGRST202", "42883"], error: "Admin tools are still being switched on." },
+    messages: {
+      admin_two_step: {
+        error: "Admin tools need two-step sign-in. Turn it on in your account, then sign in again.",
+        code: "two_step",
+      },
+      not_admin: "This page is for admins only.",
+    },
+  })
+);
 
 export const amIAdmin = () =>
   call("am_i_admin", undefined, (d) => ({

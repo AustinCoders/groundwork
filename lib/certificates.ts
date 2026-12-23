@@ -1,3 +1,5 @@
+import { text } from "@/lib/account/fields";
+
 export const CERT_TRACKS = [
   { id: "javascript", title: "JavaScript", topic: "js" },
   { id: "react", title: "React", topic: "react" },
@@ -45,14 +47,6 @@ export function parseCode(input: string): string | null {
     .replace(/[^A-Z0-9]/g, "");
   return CERT_CODE.test(plain) ? plain : null;
 }
-
-const text = (value: unknown, max: number): string =>
-  typeof value === "string"
-    ? value
-        .replace(/[\u0000-\u001f\u007f]/g, " ")
-        .trim()
-        .slice(0, max)
-    : "";
 
 const whole = (value: unknown, max: number): number =>
   typeof value === "number" && Number.isFinite(value) && value >= 0 ? Math.min(max, Math.floor(value)) : 0;

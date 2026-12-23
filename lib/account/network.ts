@@ -3,9 +3,8 @@ import { isPlainObject } from "@/lib/storage";
 import { cardExtras } from "@/lib/profile/cardExtras";
 import type { CardDaily } from "@/lib/profile/daily";
 import type { CardChallenge } from "@/lib/profile/weekly";
-import { isPlainObject as isObject } from "@/lib/storage";
 import { AVATAR_COLORS, isAvatarArt } from "./profileExtras";
-import { friendlyAuthError } from "./errors";
+import { NO_ACCOUNTS, problemReader, rpcCaller, status, text, when, type Result } from "./rpc";
 import { connectAccount } from "./session";
 
 export const NETWORK_HEAT_DAYS = 28;
@@ -41,7 +40,7 @@ export interface NetworkFace {
 }
 
 function readChallenge(value: unknown): CardChallenge | null {
-  if (!isObject(value) || typeof value.week !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value.week)) return null;
+  if (!isPlainObject(value) || typeof value.week !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value.week)) return null;
   if (typeof value.id !== "string" || !/^[a-z0-9-]{2,20}$/.test(value.id)) return null;
   const count =
     typeof value.count === "number" && Number.isFinite(value.count)
@@ -55,7 +54,7 @@ function readChallenge(value: unknown): CardChallenge | null {
 }
 
 function readDaily(value: unknown): CardDaily | null {
-  if (!isObject(value) || typeof value.day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value.day)) return null;
+  if (!isPlainObject(value) || typeof value.day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value.day)) return null;
   return { day: value.day, done: value.done === true };
 }
 
@@ -68,23 +67,12 @@ export interface NetworkOverview {
   cheers: { username: string; name: string; kind: CheerKind; at: string; seen: boolean }[];
 }
 
-export type NetResult<T> = { ok: true; value: T } | { ok: false; error: string; code?: string };
+export type NetResult<T> = Result<T>;
 
 const NAME = /^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])$/;
 
-const text = (value: unknown, max: number): string =>
-  typeof value === "string"
-    ? value
-        .replace(/[\u0000-\u001f\u007f]/g, " ")
-        .trim()
-        .slice(0, max)
-    : "";
-
 const num = (value: unknown, max: number): number =>
   typeof value === "number" && Number.isFinite(value) && value >= 0 ? Math.min(max, Math.floor(value)) : 0;
-
-const when = (value: unknown): string | null =>
-  typeof value === "string" && !Number.isNaN(Date.parse(value)) ? value : null;
 
 export function readFace(value: unknown): NetworkFace | null {
   if (!isPlainObject(value)) return null;
@@ -163,35 +151,21 @@ export function readOverview(value: unknown): NetworkOverview {
   };
 }
 
-const MESSAGES: Record<string, string> = {
-  signed_out: "Sign in to use connections.",
-  second_step: "Finish two-step sign-in first.",
-  unconfirmed: "Confirm your email address first. The link is in your inbox.",
-  not_member: "Join connections first.",
-  limit: "That is a lot for one day. Try again tomorrow.",
-};
+const problem = problemReader({
+  notReady: {
+    codes: ["PGRST202", "42883", "42703", "PGRST204"],
+    error: "Connections are still being switched on. Check back in a little while.",
+  },
+  messages: {
+    signed_out: "Sign in to use connections.",
+    second_step: "Finish two-step sign-in first.",
+    unconfirmed: "Confirm your email address first. The link is in your inbox.",
+    not_member: "Join connections first.",
+    limit: "That is a lot for one day. Try again tomorrow.",
+  },
+});
 
-function problem(error: { code?: string; message?: string }): { error: string; code?: string } {
-  if (error.code === "PGRST202" || error.code === "42883" || error.code === "42703" || error.code === "PGRST204") {
-    return { error: "Connections are still being switched on. Check back in a little while.", code: "not_ready" };
-  }
-  const key = Object.keys(MESSAGES).find((k) => error.message?.includes(k));
-  return key ? { error: MESSAGES[key], code: key } : { error: friendlyAuthError(error) };
-}
-
-async function call<T>(
-  fn: string,
-  args: Record<string, unknown> | undefined,
-  read: (data: unknown) => T
-): Promise<NetResult<T>> {
-  const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
-  const { data, error } = args ? await db.rpc(fn, args) : await db.rpc(fn);
-  if (error) return { ok: false, ...problem(error) };
-  return { ok: true, value: read(data) };
-}
-
-const status = (data: unknown): string => (isPlainObject(data) && typeof data.status === "string" ? data.status : "");
+const call = rpcCaller(problem);
 
 export const loadOverview = () => call("network_overview", undefined, readOverview);
 export const findPeople = (query: string) => call("network_find", { query }, faces);
@@ -208,7 +182,7 @@ export const markCheersSeen = () => call("network_seen", undefined, () => null);
 
 async function updateOwn(row: Record<string, unknown>): Promise<NetResult<null>> {
   const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
+  if (!db) return { ok: false, error: NO_ACCOUNTS };
   const { data: auth } = await db.auth.getUser();
   const id = auth.user?.id;
   if (!id) return { ok: false, error: "Sign in first." };
