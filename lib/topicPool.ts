@@ -56,6 +56,7 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["html-links-images-media", () => import("@/content/html/quiz/html-links-images-media")],
   ["html-forms-basics", () => import("@/content/html/quiz/html-forms-basics")],
   ["html-tables", () => import("@/content/html/quiz/html-tables")],
+  ["html-attributes", () => import("@/content/html/quiz/html-attributes")],
 ]);
 
 export function topicPoolChapterIds(): string[] {

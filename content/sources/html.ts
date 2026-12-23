@@ -200,4 +200,48 @@ export const htmlSources: TopicSources = {
         "A sortable data table puts a button in each sortable column header and sets aria-sort on the header of the column that is sorted.",
     },
   ],
+  "html-attributes": [
+    {
+      label: "HTML Standard: Global attributes",
+      url: "https://html.spec.whatwg.org/multipage/dom.html#global-attributes",
+      kind: "spec",
+      backs:
+        "The attributes allowed on every HTML element, and the definitions of id, title, lang, translate, dir, class and custom data attributes with the dataset name conversion.",
+    },
+    {
+      label: "HTML Standard: Common microsyntaxes",
+      url: "https://html.spec.whatwg.org/multipage/common-microsyntaxes.html",
+      kind: "spec",
+      backs:
+        "Boolean attributes (presence means true; the value is empty or the attribute's name), keywords and enumerated attributes with missing and invalid value defaults, and integer parsing.",
+    },
+    {
+      label: "HTML Standard: Syntax, attributes",
+      url: "https://html.spec.whatwg.org/multipage/syntax.html#attributes-2",
+      kind: "spec",
+      backs:
+        "The empty, unquoted, single-quoted and double-quoted attribute syntaxes, the characters an unquoted value may not contain, and that duplicate attribute names are not allowed.",
+    },
+    {
+      label: "HTML Standard: Reflecting content attributes in IDL attributes",
+      url: "https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#reflecting-content-attributes-in-idl-attributes",
+      kind: "spec",
+      backs:
+        "How properties reflect attributes: plain strings, booleans, integers, enumerated values limited to known values, and URLs parsed against the document's base URL.",
+    },
+    {
+      label: "HTML Standard: The input element",
+      url: "https://html.spec.whatwg.org/multipage/input.html",
+      kind: "spec",
+      backs:
+        "The value attribute gives the default value and checked the default checkedness; once the dirty value or dirty checkedness flag is set, attribute changes no longer update the field.",
+    },
+    {
+      label: "HTML Standard: User interaction",
+      url: "https://html.spec.whatwg.org/multipage/interaction.html",
+      kind: "spec",
+      backs:
+        "The hidden attribute and its until-found state with the beforematch event, inert subtrees, tabindex values, the autofocus attribute, and contenteditable with its inherit default.",
+    },
+  ],
 };

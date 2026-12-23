@@ -1276,3 +1276,8 @@ htmltable
 rowspans
 tabnabbing
 urlencode
+beforematch
+checkedness
+htmlattr
+itemcount
+microsyntaxes

@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { htmlAttributes } from "./html/html-attributes";
 import { htmlTables } from "./html/html-tables";
 import { htmlFormsBasics } from "./html/html-forms-basics";
 import { htmlLinksImagesMedia } from "./html/html-links-images-media";
@@ -22,17 +23,7 @@ export const htmlNotes: NotesFile = {
     htmlLinksImagesMedia,
     htmlFormsBasics,
     htmlTables,
-    {
-      id: "html-attributes",
-      num: "B6",
-      title: "Attributes & global attributes",
-      short: "Attributes",
-      levels: ["beginner"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlAttributes,
     {
       id: "html-meta-head",
       num: "B7",

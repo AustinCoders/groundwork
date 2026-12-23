@@ -40,7 +40,7 @@ export const archComingSoon: Chapter = {
 </table></div>
 
 <p class="sub">
-  287 chapters written, 749 outlined. By chapter that is 24% of the plan; by topic it is 7 of 55.
+  288 chapters written, 748 outlined. By chapter that is 24% of the plan; by topic it is 7 of 55.
 </p>
 
 <figure>
