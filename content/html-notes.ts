@@ -1,4 +1,7 @@
 import type { NotesFile } from "./types";
+import { htmlTables } from "./html/html-tables";
+import { htmlFormsBasics } from "./html/html-forms-basics";
+import { htmlLinksImagesMedia } from "./html/html-links-images-media";
 import { htmlSemanticElements } from "./html/html-semantic-elements";
 import { htmlDocumentStructure } from "./html/html-document-structure";
 
@@ -16,39 +19,9 @@ export const htmlNotes: NotesFile = {
   chapters: [
     htmlDocumentStructure,
     htmlSemanticElements,
-    {
-      id: "html-links-images-media",
-      num: "B3",
-      title: "Links, images & media",
-      short: "Links, images & media",
-      levels: ["beginner"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
-    {
-      id: "html-forms-basics",
-      num: "B4",
-      title: "Forms basics",
-      short: "Forms basics",
-      levels: ["beginner"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
-    {
-      id: "html-tables",
-      num: "B5",
-      title: "Tables",
-      short: "Tables",
-      levels: ["beginner"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlLinksImagesMedia,
+    htmlFormsBasics,
+    htmlTables,
     {
       id: "html-attributes",
       num: "B6",

@@ -82,4 +82,122 @@ export const htmlSources: TopicSources = {
         "Use a native HTML element with the semantics and behaviour you need instead of repurposing a generic element with ARIA roles; a role does not add keyboard behaviour.",
     },
   ],
+  "html-links-images-media": [
+    {
+      label: "HTML Standard: Links",
+      url: "https://html.spec.whatwg.org/multipage/links.html",
+      kind: "spec",
+      backs:
+        "The a element's href, target, download and rel; noopener, noreferrer and opener; and target=_blank getting noopener by default unless rel includes opener.",
+    },
+    {
+      label: "HTML Standard: Embedded content (img)",
+      url: "https://html.spec.whatwg.org/multipage/embedded-content.html",
+      kind: "spec",
+      backs:
+        "The img element as a void, replaced element with src, alt, width, height and loading=lazy, and the requirement that images have a text alternative.",
+    },
+    {
+      label: "HTML Standard: Media elements",
+      url: "https://html.spec.whatwg.org/multipage/media.html",
+      kind: "spec",
+      backs:
+        "video, audio, source with type tried in order, canPlayType returning empty, maybe or probably, poster, preload, autoplay, muted, controls and track kinds.",
+    },
+    {
+      label: "WHATWG URL Standard",
+      url: "https://url.spec.whatwg.org/",
+      kind: "spec",
+      backs:
+        "How a relative URL is parsed against a base: scheme-relative, path-absolute, query-only and fragment-only references, shortening the base path and removing . and .. segments.",
+    },
+    {
+      label: "W3C WAI Images Tutorial: An alt Decision Tree",
+      url: "https://www.w3.org/WAI/tutorials/images/decision-tree/",
+      kind: "docs",
+      backs:
+        "Choosing alt text by the image's purpose: functional images, images of text, informative and complex images, and empty alt for decorative images.",
+    },
+    {
+      label: "W3C WAI: Making Audio and Video Media Accessible",
+      url: "https://www.w3.org/WAI/media/av/",
+      kind: "docs",
+      backs:
+        "Captions for video, transcripts for audio-only content, audio description for visual information, and accessible media players.",
+    },
+  ],
+  "html-forms-basics": [
+    {
+      label: "HTML Standard: Forms",
+      url: "https://html.spec.whatwg.org/multipage/forms.html",
+      kind: "spec",
+      backs:
+        "The form, label, button, select, optgroup, option, textarea, fieldset and legend elements, the default submit type of button, and the for attribute linking a label to a control.",
+    },
+    {
+      label: "HTML Standard: The input element",
+      url: "https://html.spec.whatwg.org/multipage/input.html",
+      kind: "spec",
+      backs:
+        "Input types, the on default value of checkboxes and radios, radio button groups by name, the date value format, readonly, required, minlength, maxlength, pattern and the placeholder advice.",
+    },
+    {
+      label: "HTML Standard: Form control infrastructure and submission",
+      url: "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html",
+      kind: "spec",
+      backs:
+        "Constructing the entry list, implicit submission, the GET and POST submission steps, enctype, the disabled attribute and the autocomplete tokens.",
+    },
+    {
+      label: "URL Standard: application/x-www-form-urlencoded",
+      url: "https://url.spec.whatwg.org/#application/x-www-form-urlencoded",
+      kind: "spec",
+      backs:
+        "The urlencoded serializer and parser: UTF-8 bytes, the unescaped set of letters, digits and *-._, a space written as +, and the URLSearchParams interface.",
+    },
+    {
+      label: "W3C WAI Forms Tutorial: Labeling Controls",
+      url: "https://www.w3.org/WAI/tutorials/forms/labels/",
+      kind: "docs",
+      backs:
+        "Labelling form controls explicitly with the for and id attributes or implicitly by wrapping the control inside the label element.",
+    },
+  ],
+  "html-tables": [
+    {
+      label: "HTML Standard: Tabular data",
+      url: "https://html.spec.whatwg.org/multipage/tables.html",
+      kind: "spec",
+      backs:
+        "The table, caption, colgroup, col, tbody, thead, tfoot, tr, td and th elements, their content order, tables not used as layout aids, colspan and rowspan limits, scope, headers, and the table model's slot grid.",
+    },
+    {
+      label: "HTML Standard: the in table insertion mode",
+      url: "https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-intable",
+      kind: "spec",
+      backs:
+        "A tr start tag directly in a table makes the parser insert a tbody first, and content outside cells is foster parented before the table.",
+    },
+    {
+      label: "W3C WAI tutorials: Tables",
+      url: "https://www.w3.org/WAI/tutorials/tables/",
+      kind: "docs",
+      backs:
+        "Data tables with one or two header directions use th and scope, irregular and multi-level tables use scope groups or headers and id, captions identify tables, and splitting complex tables is advised.",
+    },
+    {
+      label: "WAI-ARIA 1.2: aria-sort",
+      url: "https://www.w3.org/TR/wai-aria-1.2/#aria-sort",
+      kind: "spec",
+      backs:
+        "aria-sort takes ascending, descending, none or other, applies to column and row headers, and should be set on only one header at a time.",
+    },
+    {
+      label: "ARIA Authoring Practices: Sortable table example",
+      url: "https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/",
+      kind: "docs",
+      backs:
+        "A sortable data table puts a button in each sortable column header and sets aria-sort on the header of the column that is sorted.",
+    },
+  ],
 };

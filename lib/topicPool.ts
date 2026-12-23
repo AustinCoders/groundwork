@@ -53,6 +53,9 @@ const pools = new Map<string, () => Promise<{ pool: DesignPool }>>([
   ["ts-build-performance", () => import("@/content/typescript/quiz/ts-build-performance")],
   ["html-document-structure", () => import("@/content/html/quiz/html-document-structure")],
   ["html-semantic-elements", () => import("@/content/html/quiz/html-semantic-elements")],
+  ["html-links-images-media", () => import("@/content/html/quiz/html-links-images-media")],
+  ["html-forms-basics", () => import("@/content/html/quiz/html-forms-basics")],
+  ["html-tables", () => import("@/content/html/quiz/html-tables")],
 ]);
 
 export function topicPoolChapterIds(): string[] {
