@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { SignInGate } from "@/components/account/SignInGate";
 import { ConfirmDialog } from "@/components/Modal";
 import {
@@ -128,9 +129,9 @@ function Admin() {
             Admin tools can suspend accounts, so they need two-step sign-in. Turn it on in your account, sign out and
             sign in again with the app code.
           </p>
-          <a className={people.btnPrimary} href="/account#account-two-step">
+          <Link className={people.btnPrimary} href="/account#account-two-step">
             Open two-step settings
-          </a>
+          </Link>
         </section>
       </div>
     );
