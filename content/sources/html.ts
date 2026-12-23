@@ -244,4 +244,48 @@ export const htmlSources: TopicSources = {
         "The hidden attribute and its until-found state with the beforematch event, inert subtrees, tabindex values, the autofocus attribute, and contenteditable with its inherit default.",
     },
   ],
+  "html-meta-head": [
+    {
+      label: "HTML Standard: Document metadata",
+      url: "https://html.spec.whatwg.org/multipage/semantics.html",
+      kind: "spec",
+      backs:
+        "The head, title, base, link, meta and style elements; document.title; standard metadata names including description, referrer, theme-color and color-scheme; http-equiv values.",
+    },
+    {
+      label: "HTML Standard: The script element",
+      url: "https://html.spec.whatwg.org/multipage/scripting.html",
+      kind: "spec",
+      backs:
+        "Classic and module scripts, the async and defer attributes and their effect only on external classic scripts, nomodule, and module scripts being deferred by default.",
+    },
+    {
+      label: "MDN: The viewport meta tag",
+      url: "https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag",
+      kind: "docs",
+      backs:
+        "The layout viewport mobile browsers use by default, width=device-width and initial-scale, and the accessibility problems of user-scalable=no and maximum-scale.",
+    },
+    {
+      label: "Google Search Central: Robots meta tag specifications",
+      url: "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+      kind: "docs",
+      backs:
+        "noindex, nofollow, none, nosnippet, max-image-preview, crawler-specific names, the X-Robots-Tag header, and that a page blocked by robots.txt cannot have its noindex seen.",
+    },
+    {
+      label: "Google Search Central: Localized versions of your pages",
+      url: "https://developers.google.com/search/docs/specialty/international/localized-versions",
+      kind: "docs",
+      backs:
+        "rel=alternate hreflang links, language and region codes, x-default, and that each version must list itself and every other version, with links in both directions.",
+    },
+    {
+      label: "The Open Graph protocol",
+      url: "https://ogp.me/",
+      kind: "docs",
+      backs:
+        "The og: properties written with the property attribute, the four basic properties og:title, og:type, og:image and og:url, and optional ones such as og:description and og:site_name.",
+    },
+  ],
 };

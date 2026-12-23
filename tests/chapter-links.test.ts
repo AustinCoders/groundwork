@@ -10,7 +10,7 @@ const chapterPaths = new Set(
 
 function brokenLinks(html: string): string[] {
   const broken: string[] = [];
-  for (const match of html.matchAll(/href="(\/[^"#?]*)/g)) {
+  for (const match of html.matchAll(/<a\s[^>]*href="(\/[^"#?]*)/g)) {
     const path = match[1];
     const root = path.slice(0, path.indexOf("/", 1));
     if (path.indexOf("/", 1) > 0 && notesRoots.has(root) && !chapterPaths.has(path)) broken.push(path);
@@ -23,6 +23,7 @@ describe("links between chapters", () => {
     expect(chapterPaths.size).toBeGreaterThan(100);
     expect(brokenLinks('<a href="/notes/ts-basic-types">x</a>')).toEqual(["/notes/ts-basic-types"]);
     expect(brokenLinks('<a href="/typescript/ts-basic-types#top">x</a>')).toEqual([]);
+    expect(brokenLinks('<code>&lt;link rel="stylesheet" href="/css/main.css"&gt;</code>')).toEqual([]);
   });
 
   it.each(withNotes.map((topic) => [topic.id]))("every chapter link in %s points at a real chapter", (topicId) => {

@@ -1281,3 +1281,5 @@ checkedness
 htmlattr
 itemcount
 microsyntaxes
+googlebot
+htmlhead

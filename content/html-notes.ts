@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { htmlMetaHead } from "./html/html-meta-head";
 import { htmlAttributes } from "./html/html-attributes";
 import { htmlTables } from "./html/html-tables";
 import { htmlFormsBasics } from "./html/html-forms-basics";
@@ -24,17 +25,7 @@ export const htmlNotes: NotesFile = {
     htmlFormsBasics,
     htmlTables,
     htmlAttributes,
-    {
-      id: "html-meta-head",
-      num: "B7",
-      title: "Meta tags & the document head",
-      short: "Meta & document head",
-      levels: ["beginner"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlMetaHead,
 
     {
       id: "html-landmarks",
