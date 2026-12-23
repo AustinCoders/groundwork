@@ -1,5 +1,4 @@
-import type { DesignSkillId } from "@/lib/designQuiz";
-import type { PatternId, SkillId, StyleId } from "@/lib/quiz";
+import type { DesignSkillId, PatternId, SkillId, StyleId } from "@/lib/quizTaxonomy";
 import type { LevelId } from "./types";
 
 export interface Choice {
