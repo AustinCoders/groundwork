@@ -332,4 +332,48 @@ export const htmlSources: TopicSources = {
         "Success criterion 2.4.1 (Level A) requires a way to bypass blocks repeated on multiple pages; skip links, landmarks and headings are among the ways to meet it.",
     },
   ],
+  "html-forms-depth": [
+    {
+      label: "HTML Standard: Form control infrastructure",
+      url: "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html",
+      kind: "spec",
+      backs:
+        "Form owners and the form attribute, formaction, formmethod, formenctype and formnovalidate, the formdata event, the three encodings, dirname and the autofill token grammar.",
+    },
+    {
+      label: "HTML Standard: The form element and forms",
+      url: "https://html.spec.whatwg.org/multipage/forms.html",
+      kind: "spec",
+      backs:
+        "The form element's requestSubmit() and submit() methods, form.elements, and the datalist and output elements.",
+    },
+    {
+      label: "HTML Standard: The input element",
+      url: "https://html.spec.whatwg.org/multipage/input.html",
+      kind: "spec",
+      backs:
+        "Value formats and sanitisation for range, color, date, time, datetime-local, month, week, search, tel and url, the range default value and step rounding, file accept and multiple, image buttons.",
+    },
+    {
+      label: "XMLHttpRequest Standard: the FormData interface",
+      url: "https://xhr.spec.whatwg.org/#interface-formdata",
+      kind: "spec",
+      backs:
+        "The FormData constructor with its optional submitter, its TypeError and NotFoundError cases, and append, set, get, getAll, has and delete.",
+    },
+    {
+      label: "HTML Standard: inputmode and enterkeyhint",
+      url: "https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute",
+      kind: "spec",
+      backs:
+        "The inputmode values (none, text, tel, url, email, numeric, decimal, search) and the enterkeyhint values (enter, done, go, next, previous, search, send).",
+    },
+    {
+      label: "W3C HTML Media Capture",
+      url: "https://www.w3.org/TR/html-media-capture/",
+      kind: "spec",
+      backs:
+        "The capture attribute on file inputs and its user and environment values for choosing the front or back camera.",
+    },
+  ],
 };
