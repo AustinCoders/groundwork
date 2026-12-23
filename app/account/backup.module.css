@@ -49,7 +49,7 @@
   font-size: var(--t-meta);
   color: var(--ink);
   background: var(--sheet);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .count[data-low] {
@@ -72,7 +72,7 @@
   list-style: none;
   counter-reset: code;
   background: var(--sheet-2);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .codes li {
@@ -119,7 +119,7 @@
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .primary {

@@ -14,7 +14,7 @@
   justify-content: space-between;
   padding: 14px 16px;
   background: var(--sheet-2);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 .line {
@@ -61,7 +61,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .input[aria-invalid="true"] {
@@ -104,7 +104,7 @@
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .pill[data-on] {
@@ -159,7 +159,7 @@
   font-size: var(--t-meta);
   color: var(--ink);
   background: var(--sheet-2);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .clock[data-live] {
@@ -243,7 +243,7 @@
   line-height: 1.6;
   color: var(--ink);
   background: var(--sheet);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .answer p,
@@ -280,7 +280,7 @@
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .star[data-on] {
@@ -333,7 +333,7 @@
   height: 8px;
   overflow: hidden;
   background: var(--sheet-2);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .meter span {

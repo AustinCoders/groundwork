@@ -31,7 +31,7 @@
   background:
     radial-gradient(closest-side, var(--sheet) 76%, transparent 77% 100%),
     conic-gradient(var(--primary) var(--pct), var(--line) 0);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .ringValue {
@@ -53,7 +53,7 @@
   font-weight: 700;
   color: var(--ink);
   background: var(--sheet-2);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .band[data-band="ready"],
@@ -118,7 +118,7 @@
   height: 8px;
   overflow: hidden;
   background: var(--sheet-2);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .fill {
@@ -171,7 +171,7 @@
   height: 14px;
   background: var(--sheet-2);
   border: 1.5px solid var(--line);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .goalDot[data-on] {
@@ -252,7 +252,7 @@
   font-size: 1.1rem;
   color: var(--primary);
   background: var(--primary-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .taskText {
@@ -292,7 +292,7 @@
   line-height: 1.5;
   color: var(--ink);
   background: var(--caution-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 @media (max-width: 520px) {

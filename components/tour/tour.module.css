@@ -45,7 +45,7 @@
   background-image: radial-gradient(circle at 1px 1px, var(--grid) 1px, transparent 0);
   background-size: 18px 18px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-md);
   transition:
     background-color 0.2s ease,
@@ -116,7 +116,7 @@
   font-weight: 700;
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .previewSticky {
@@ -186,7 +186,7 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   transition:
     background 0.15s ease,
     border-color 0.15s ease;
@@ -232,7 +232,7 @@
 .root {
   position: fixed;
   inset: 0;
-  z-index: 210;
+  z-index: var(--z-dialog);
   display: grid;
   place-items: center;
   padding: 24px;
@@ -365,7 +365,7 @@
   padding: 0;
   background: var(--sheet-2);
   border: 1.5px solid var(--ink-soft);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .dot::before {
@@ -445,7 +445,7 @@
   color: var(--ink);
   background: var(--sheet-2);
   border: 1.5px solid var(--primary);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .choices > li::after {
@@ -455,7 +455,7 @@
   height: 14px;
   margin-top: 2px;
   border: 1.5px solid var(--ink-soft);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .choices > li[data-picked] {
@@ -519,7 +519,7 @@
   color: var(--ink);
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .fileBar {
@@ -542,7 +542,7 @@
   color: var(--on-primary);
   white-space: nowrap;
   background: var(--primary);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .tick {
@@ -552,7 +552,7 @@
   font-weight: 700;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .timer {
@@ -676,7 +676,7 @@
 
   .dialog {
     max-height: calc(100svh - 20px);
-    border-radius: 16px;
+    border-radius: var(--radius-xl);
   }
 
   .head {

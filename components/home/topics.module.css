@@ -228,7 +228,7 @@
   box-sizing: border-box;
   background: var(--paper);
   border: calc(var(--u) * 3.2) solid var(--ink);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   translate: -50% -50%;
 }
 
@@ -263,7 +263,7 @@
   font-weight: 700;
   color: color-mix(in srgb, var(--accent) 55%, var(--ink));
   background: color-mix(in srgb, var(--accent) 18%, var(--sheet));
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .twinkle {
@@ -351,7 +351,7 @@
   color: var(--ink);
   white-space: nowrap;
   background: color-mix(in srgb, var(--accent) 16%, var(--sheet));
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .card {
@@ -373,7 +373,7 @@
   color: var(--ink);
   background: color-mix(in srgb, var(--accent) 7%, var(--sheet));
   border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
   opacity: 0;
   visibility: hidden;
@@ -458,7 +458,7 @@
   font-weight: 600;
   color: var(--ink);
   background: color-mix(in srgb, var(--accent) 16%, var(--sheet));
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .cardGo {
@@ -474,7 +474,7 @@
   font-weight: 700;
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .key {
@@ -506,7 +506,7 @@
   height: calc(var(--u) * 14);
   background: var(--paper);
   border: calc(var(--u) * 2.6) solid var(--ink);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .keyFilled {

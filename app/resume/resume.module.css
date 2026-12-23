@@ -112,7 +112,7 @@
     radial-gradient(circle at 1px 1px, var(--grid) 1px, transparent 0) 0 0 / 14px 14px,
     var(--sheet-2);
   border: 2px dashed var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   transition:
     border-color 0.15s ease,
     background-color 0.15s ease,
@@ -204,7 +204,7 @@
   resize: vertical;
   background: var(--paper);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .jd:focus-visible {
@@ -249,7 +249,7 @@
   font: inherit;
   font-weight: 700;
   cursor: pointer;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   transition:
     transform 0.15s ease,
     box-shadow 0.15s ease;
@@ -299,7 +299,7 @@
   height: 16px;
   border: 2px solid color-mix(in srgb, var(--on-primary) 40%, transparent);
   border-top-color: var(--on-primary);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   animation: spin 0.7s linear infinite;
 }
 
@@ -317,7 +317,7 @@
   font-size: var(--t-meta);
   line-height: 1.45;
   color: var(--ink);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .error {
@@ -342,7 +342,7 @@
   align-items: center;
   padding: 6px 6px 6px 4px;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .savedList li[data-active] {
@@ -361,7 +361,7 @@
   cursor: pointer;
   background: none;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .savedOpen strong {
@@ -410,7 +410,7 @@
   cursor: pointer;
   background: var(--danger);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .emptyResult {
@@ -490,7 +490,7 @@
   font-weight: 700;
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .introActions {
@@ -631,7 +631,7 @@
   cursor: pointer;
   background: none;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   transition:
     background 0.15s ease,
     color 0.15s ease;
@@ -728,7 +728,7 @@
   padding: 16px 18px;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   transition:
     opacity 0.2s ease,
     border-color 0.2s ease;
@@ -830,7 +830,7 @@
   line-height: 1.55;
   color: var(--ink-soft);
   background: var(--info-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   animation: rise 0.2s ease-out both;
 }
 
@@ -861,7 +861,7 @@
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .more:hover {
@@ -941,7 +941,7 @@
   line-height: 1.45;
   color: var(--ink);
   background: var(--danger-soft);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .suggestion {
@@ -953,7 +953,7 @@
   line-height: 1.5;
   color: var(--ink);
   background: var(--success-soft);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .suggestion span {
@@ -983,7 +983,7 @@
   padding: 12px 14px;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .studyList li[data-missing] {
@@ -1038,7 +1038,7 @@
   padding: 10px 12px;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .readFacts dt {
@@ -1134,7 +1134,7 @@
   padding: 16px 18px;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 .tailorActions {
@@ -1169,7 +1169,7 @@
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--primary);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .saveBtn:disabled {

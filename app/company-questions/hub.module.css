@@ -177,7 +177,7 @@
   width: 10px;
   height: 10px;
   border: 1.5px solid var(--ink-soft);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .snippetBar span {
@@ -273,7 +273,7 @@
   font-weight: 700;
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   rotate: -5deg;
 }
 
@@ -343,7 +343,7 @@
   width: 9px;
   height: 9px;
   background: var(--info);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .legend i[data-evidence="several"],
@@ -371,7 +371,7 @@
   color: var(--ink);
   background: color-mix(in srgb, var(--accent) 20%, var(--sheet));
   border: 2px solid var(--accent);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .monogramSm {
@@ -405,7 +405,7 @@
   text-align: center;
   color: var(--ink-soft);
   border: 2px dashed var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 .empty p {
@@ -445,7 +445,7 @@
   text-decoration: none;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
   transition:
     translate 0.18s ease,
@@ -717,7 +717,7 @@
   color: var(--ink);
   background: color-mix(in srgb, var(--accent) 24%, var(--sheet));
   border: 2.5px solid var(--accent);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   box-shadow: 3px 3px 0 var(--accent);
 }
 
@@ -780,7 +780,7 @@
 .dock {
   position: sticky;
   top: calc(var(--header-h, 60px) + 8px);
-  z-index: 30;
+  z-index: var(--z-sticky);
   display: grid;
   gap: 10px;
   margin-bottom: 24px;
@@ -805,7 +805,7 @@
   padding: 4px;
   background: var(--sheet-2);
   border: 1.5px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 .kinds button {
@@ -821,7 +821,7 @@
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .kinds button span {
@@ -869,7 +869,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 .search kbd {
@@ -907,7 +907,7 @@
   cursor: pointer;
   background: color-mix(in srgb, var(--primary) 12%, var(--sheet));
   border: 1.5px solid var(--primary);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   transition: background-color 0.15s ease;
 }
 
@@ -1029,7 +1029,7 @@
   cursor: pointer;
   background: var(--sheet-2);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .optAll[aria-pressed="true"] {
@@ -1084,7 +1084,7 @@
   color: var(--ink);
   background: color-mix(in srgb, var(--accent) 22%, var(--sheet));
   border: 1.5px solid var(--accent);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .coGrid button:hover {
@@ -1163,7 +1163,7 @@
   width: 11px;
   height: 11px;
   background: var(--info);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .rows i[data-evidence="several"] {
@@ -1359,7 +1359,7 @@
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   transition:
     transform 0.2s ease,
     border-color 0.2s ease,
@@ -1394,7 +1394,7 @@
   color: var(--ink);
   background: color-mix(in srgb, var(--tone) 20%, var(--sheet));
   border: 1.5px solid var(--tone);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   transition: rotate 0.25s ease;
 }
 
@@ -1508,7 +1508,7 @@
   text-align: center;
   background: color-mix(in srgb, var(--tone) 12%, var(--sheet));
   border: 1.5px solid color-mix(in srgb, var(--tone) 50%, var(--line));
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 @media (max-width: 700px) {
@@ -1640,7 +1640,7 @@
   font-family: var(--font-heading);
   color: var(--ink);
   background: color-mix(in srgb, var(--tone) 24%, var(--sheet));
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .kindCompanies {
@@ -1689,7 +1689,7 @@
   font-family: var(--font-heading);
   background: color-mix(in srgb, var(--accent) 22%, var(--sheet));
   border: 1.5px solid var(--accent);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .kindLinks {

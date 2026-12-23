@@ -64,7 +64,7 @@
   font-size: var(--t-title);
   background: var(--sheet);
   border: 1.5px solid var(--ink);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .badgeText {
@@ -100,7 +100,7 @@
   overflow: hidden;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .badgeTrack span {

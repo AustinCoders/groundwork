@@ -236,7 +236,7 @@
 
 .confBar span {
   min-width: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .confBar span[data-c="knew"],
@@ -273,7 +273,7 @@
   align-self: center;
   width: 12px;
   height: 12px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .confLegend b {
@@ -302,7 +302,7 @@
   padding: 28px 22px 22px;
   color: var(--ink-soft);
   border: 1.5px dashed var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 .badge::before {
@@ -341,7 +341,7 @@
   font-size: var(--t-display);
   background: var(--sheet-2);
   border: 1.5px dashed var(--line);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   filter: grayscale(1);
 }
 
@@ -381,7 +381,7 @@
   overflow: hidden;
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .miniTrack span {

@@ -4,7 +4,7 @@
   padding: 8px 22px 6px;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-md);
 }
 
@@ -92,7 +92,7 @@
   font-size: var(--t-meta);
   color: var(--ink-soft);
   border: 1px dashed var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .company[data-hot] {
@@ -130,7 +130,7 @@
   padding: 4px;
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .modeSwitch button {
@@ -142,7 +142,7 @@
   color: var(--ink-soft);
   background: transparent;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 
@@ -186,7 +186,7 @@
   letter-spacing: 0.1em;
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .qRule {
@@ -203,7 +203,7 @@
   font-size: var(--t-kicker);
   color: var(--ink);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .qMark[data-mark="knew"] {
@@ -328,7 +328,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 

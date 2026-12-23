@@ -2,7 +2,6 @@
   isolation: isolate;
   --max-width: 1240px;
   --nav-h: 64px;
-  --radius-lg: 22px;
   min-height: 100vh;
   overflow-x: clip;
   color: var(--ink);
@@ -12,7 +11,7 @@
 .nav {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: var(--z-header);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -59,7 +58,7 @@
   white-space: nowrap;
   color: var(--ink-soft);
   text-decoration: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   transition:
     color 0.15s ease,
     background 0.15s ease;
@@ -125,7 +124,7 @@
   white-space: nowrap;
   background: var(--primary);
   border: 1.5px solid var(--primary);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   transition:
     transform 0.15s ease,
@@ -240,7 +239,7 @@
   color: var(--ink-soft);
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .welcome p {
@@ -267,7 +266,7 @@
   color: var(--ink-soft);
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .dot {
@@ -275,7 +274,7 @@
   width: 8px;
   height: 8px;
   background: var(--primary);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .dot::after {
@@ -283,7 +282,7 @@
   position: absolute;
   inset: 0;
   background: var(--primary);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
@@ -395,7 +394,7 @@
   color: var(--on-primary);
   background: var(--primary);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   animation: glow 2.2s ease-out 1.2s 3;
   transition: transform 0.15s ease;
@@ -526,7 +525,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 
@@ -606,7 +605,7 @@
   padding: 3px 9px;
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .section[data-docked] .eyebrowNo {
@@ -618,7 +617,7 @@
   position: absolute;
   inset: -3px;
   border: 2px solid var(--primary);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   opacity: 0;
   pointer-events: none;
 }
@@ -738,7 +737,7 @@
 .heroNewTag {
   padding: 2px 8px;
   border: 1.5px solid currentColor;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 600;
@@ -791,7 +790,7 @@
   position: absolute;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
 }
 
@@ -884,7 +883,7 @@
   margin-top: 8px;
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .lineLong {
@@ -921,7 +920,7 @@
   display: block;
   width: 10px;
   height: 10px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .paperCode .codeBar > span:nth-child(1) {
@@ -953,7 +952,7 @@
   font-weight: 700;
   color: color-mix(in srgb, var(--success) 70%, var(--ink));
   border: 3px solid currentColor;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   rotate: -10deg;
   pointer-events: none;
   animation: stampIn 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
@@ -977,7 +976,7 @@
   font-weight: 700;
   color: var(--ink);
   background: var(--sticker);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   box-shadow: var(--shadow-md);
   rotate: 7deg;
   animation: popIn2 0.5s 1.2s cubic-bezier(0.3, 1.6, 0.5, 1) both;

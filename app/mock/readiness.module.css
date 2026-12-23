@@ -137,7 +137,7 @@
   width: 14px;
   height: 14px;
   border: 1.5px dashed var(--line);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .streakDot[data-on] {
@@ -196,7 +196,7 @@
   font-variant-numeric: tabular-nums;
   padding: 2px 8px;
   background: var(--sheet-2);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .compScore[data-band="not-yet"] {
@@ -307,7 +307,7 @@
   text-align: center;
   color: var(--ink);
   background: var(--sheet-2);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .heat td[data-band="not-yet"] {

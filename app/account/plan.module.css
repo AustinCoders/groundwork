@@ -52,7 +52,7 @@
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .segment strong {
@@ -126,7 +126,7 @@
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .chip[aria-pressed="true"] {
@@ -155,7 +155,7 @@
   align-items: center;
   padding: 8px 10px 8px 14px;
   background: var(--sheet-2);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .skillName {
@@ -170,7 +170,7 @@
   padding: 2px;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .level {
@@ -183,7 +183,7 @@
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .level[aria-checked="true"][data-level="unsure"] {
@@ -210,7 +210,7 @@
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .remove:hover {

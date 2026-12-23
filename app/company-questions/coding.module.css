@@ -152,7 +152,7 @@
   width: 10px;
   height: 10px;
   border: 1.5px solid var(--ink-soft);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .codeBar b {
@@ -173,7 +173,7 @@
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--ink);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .codeBar button:focus-visible,
@@ -235,7 +235,7 @@
   padding: 10px 14px;
   background: var(--sheet-2);
   border: 1.5px dashed var(--line-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .cases summary {

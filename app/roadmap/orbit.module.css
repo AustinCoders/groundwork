@@ -80,7 +80,7 @@
   position: absolute;
   inset: -1.1cqw;
   background: conic-gradient(var(--primary) calc(var(--pct) * 1%), var(--line) 0);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   mask-image: radial-gradient(farthest-side, transparent calc(100% - 0.7cqw), var(--ink) calc(100% - 0.7cqw));
 }
 
@@ -100,7 +100,7 @@
     var(--sheet) 55%,
     var(--sheet-2)
   );
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   box-shadow:
     inset 0 4px 10px color-mix(in srgb, var(--ink) 14%, transparent),
     inset 0 -12px 22px color-mix(in srgb, var(--ink) 20%, transparent),
@@ -136,7 +136,7 @@
   padding: 0;
   background: color-mix(in srgb, var(--tint) 38%, var(--sheet));
   border: 2px solid var(--tint);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   box-shadow: 2px 3px 0 color-mix(in srgb, var(--ink) 25%, transparent);
   cursor: pointer;
   transform: translate(-50%, -50%);
@@ -210,7 +210,7 @@
   padding: 0;
   background: conic-gradient(var(--tint) calc(var(--pct) * 1%), color-mix(in srgb, var(--tint) 24%, var(--sheet)) 0);
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   cursor: pointer;
   filter: drop-shadow(0.8cqw 1.2cqw 0 color-mix(in srgb, var(--tint) 38%, transparent))
     drop-shadow(0 1.6cqw 1.6cqw color-mix(in srgb, var(--ink) 30%, transparent));
@@ -233,7 +233,7 @@
     var(--sheet) 58%,
     var(--sheet-2)
   );
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   box-shadow:
     inset 0 3px 7px color-mix(in srgb, var(--ink) 14%, transparent),
     inset 0 -8px 14px color-mix(in srgb, var(--ink) 20%, transparent);
@@ -471,7 +471,7 @@
     padding: 0;
     background: color-mix(in srgb, var(--tint) 38%, var(--sheet));
     border: 2px solid var(--tint);
-    border-radius: 50%;
+    border-radius: var(--radius-round);
     cursor: pointer;
   }
 

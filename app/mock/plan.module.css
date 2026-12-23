@@ -20,7 +20,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 
@@ -46,7 +46,7 @@
   font-weight: 400;
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .panelBody {
@@ -78,7 +78,7 @@
   line-height: 1.55;
   color: var(--ink-soft);
   border: 1.5px dashed var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 .wizard {
@@ -142,7 +142,7 @@
   text-align: left;
   background: transparent;
   border: 1.5px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 
@@ -171,7 +171,7 @@
   color: var(--ink-soft);
   background: var(--sheet);
   border: 1.5px dashed var(--line);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .stepperItem[data-state="done"] .stepperDot {
@@ -261,7 +261,7 @@
   text-align: left;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   cursor: pointer;
   transition:
     transform 0.15s ease,
@@ -333,7 +333,7 @@
   font-weight: 700;
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .card[aria-pressed="true"] .cardCheck {
@@ -546,7 +546,7 @@
   width: 9px;
   height: 9px;
   border: 1.5px solid var(--ink-soft);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .liveList li[data-core] .liveDotSmall {
@@ -591,7 +591,7 @@
   text-align: left;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   cursor: pointer;
   transition:
     transform 0.15s ease,

@@ -25,7 +25,7 @@
   text-transform: none;
   color: var(--ink-soft);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .flashRow {
@@ -48,7 +48,7 @@
   font-weight: 700;
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .flashReveal kbd,
@@ -77,7 +77,7 @@
   font-style: normal;
   color: var(--ink);
   border: 1.5px solid var(--line);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .flashMarks i[data-c="knew"] {
@@ -127,7 +127,7 @@
   color: var(--on-primary);
   background: var(--primary);
   border: 1.5px solid var(--primary);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
 }
 
@@ -146,7 +146,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 
@@ -224,7 +224,7 @@ li[data-mark="blank"] > .item::before {
   color: var(--ink-soft);
   white-space: nowrap;
   background: var(--sheet-2);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .tags span[data-t="trap"] {
@@ -282,7 +282,7 @@ li[data-mark="blank"] > .item::before {
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 
@@ -332,7 +332,7 @@ li[data-mark="blank"] > .item::before {
   padding: 22px 24px;
   background: var(--sheet);
   border: 1.5px dashed var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 .empty p {
@@ -369,7 +369,7 @@ li[data-mark="blank"] > .item::before {
   overflow: hidden;
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .drillBar span {
@@ -387,7 +387,7 @@ li[data-mark="blank"] > .item::before {
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 

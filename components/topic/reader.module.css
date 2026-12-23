@@ -6,7 +6,7 @@
   padding: 20px 22px 14px;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-md);
 }
 
@@ -52,7 +52,7 @@
   height: 14px;
   margin-top: 0.2em;
   border: 1.5px dashed var(--primary);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .meanwhile {
@@ -62,7 +62,7 @@
   padding: 16px 12px 8px;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 .meanwhile > p {
@@ -76,7 +76,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-md);
 }
 
@@ -108,7 +108,7 @@
   padding: 3px 4px 3px 14px;
   background: var(--sheet);
   border: 1.5px dashed var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .codeSwitchLabel {
@@ -124,7 +124,7 @@
   color: var(--ink-soft);
   background: var(--sheet);
   border: 1.5px dashed var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .codeSwitchButton {
@@ -136,7 +136,7 @@
   color: var(--ink-soft);
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition:
     background 0.14s ease,

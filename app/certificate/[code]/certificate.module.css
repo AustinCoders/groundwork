@@ -52,7 +52,7 @@
   font-size: 1.3rem;
   color: var(--ink);
   border: 2px solid var(--ink);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .kind {
@@ -139,7 +139,7 @@
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .primary {
@@ -178,7 +178,7 @@
   color: var(--ink);
   background: var(--danger-soft);
   border: 1.5px solid var(--danger);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 @media print {
