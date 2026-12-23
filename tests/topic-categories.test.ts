@@ -8,9 +8,8 @@ import { curriculumNotes } from "@/lib/topics";
 import { plannedRelatedTopicId, relatedTopicId } from "@/lib/topicRelated";
 import { outlineTopicIds } from "@/lib/topicIds";
 import { PINNED_OUTLINE_TOPIC_IDS } from "@/next.config";
-import { existsSync } from "node:fs";
 import { chapters } from "@/lib/content";
-import { join } from "node:path";
+import { topicCoverParams, topicSearchIndexParams } from "@/components/reader/topicRoutes";
 
 const known = new Set<string>(TOPIC_CATEGORIES.map((c) => c.id));
 const guideIds = new Set(guidesNav().map((g) => g.id));
@@ -116,7 +115,7 @@ describe("coming-soon topics", () => {
       expect(t!.blurb.trim().length).toBeGreaterThan(40);
       expect(outlineTopicIds()).toContain(id);
       expect(PINNED_OUTLINE_TOPIC_IDS).toContain(id);
-      expect(existsSync(join(process.cwd(), "app", id, "page.tsx")), `app/${id}/page.tsx`).toBe(true);
+      expect(topicCoverParams(), `/${id} cover`).toContainEqual({ topic: id });
     }
   });
 
@@ -165,8 +164,8 @@ describe("the topics outlined in December 2026", () => {
       expect(curriculumNotes(id).length, `${id} curriculum notes`).toBeGreaterThan(0);
       expect(outlineTopicIds()).toContain(id);
       expect(PINNED_OUTLINE_TOPIC_IDS).toContain(id);
-      for (const file of ["page.tsx", "[chapter]/page.tsx", "search-index.json/route.ts"])
-        expect(existsSync(join(process.cwd(), "app", id, file)), `app/${id}/${file}`).toBe(true);
+      expect(topicCoverParams(), `/${id} cover`).toContainEqual({ topic: id });
+      expect(topicSearchIndexParams(), `/${id}/search-index.json`).toContainEqual({ topic: id });
     }
   });
 

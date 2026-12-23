@@ -18,7 +18,7 @@ export const archRepoMap: Chapter = {
 <div class="table-scroll"><table>
 <thead><tr><th>Directory</th><th>Files</th><th>What is in it</th><th>The rule</th></tr></thead>
 <tbody>
-<tr><td><code>app/</code></td><td>158</td><td>Routes: one folder per topic, the tools, the three API routes, and the metadata files</td><td>A route's <code>page.tsx</code> is a server component; the interactive part sits next to it as a client view</td></tr>
+<tr><td><code>app/</code></td><td>158</td><td>Routes: the shared topic segment and a few topic folders, the tools, the three API routes, and the metadata files</td><td>A route's <code>page.tsx</code> is a server component; the interactive part sits next to it as a client view</td></tr>
 <tr><td><code>components/</code></td><td>56</td><td>UI shared by more than one route: the page frames, the reader, the playground</td><td>A component marked <code>"use client"</code> must earn it</td></tr>
 <tr><td><code>lib/</code></td><td>91</td><td>Logic with no markup: content access, storage, runners and workers, and the engines</td><td>The engines are pure functions, so they can be tested without a browser</td></tr>
 <tr><td><code>content/</code></td><td>212</td><td>Every word on the site, and every exercise, as typed TypeScript: 5.4 MB of it</td><td>Read through <code>lib/</code>, not by pages</td></tr>
@@ -86,13 +86,13 @@ export const archRepoMap: Chapter = {
 
 <h3>Inside app/</h3>
 <p>
-  Thirty-one of the route folders are topics. Twenty of them have the same four things: <code>page.tsx</code> for
-  the cover, <code>[chapter]/page.tsx</code>, <code>[chapter]/loading.tsx</code> for the skeleton, and
-  <code>search-index.json/route.ts</code>. The other eleven, Python, Java, C++, Rust, Ruby, Go, MongoDB, DBMS,
-  Networks, Operating Systems and Claude and AI tools, have no chapters yet and hold only
-  <code>page.tsx</code>. Each of those files is a few lines that call into
-  <code>components/reader/topicPages.tsx</code>, so the folders are copies of one shape rather than
-  thirty-one implementations. The architecture folder is the one without a <code>loading.tsx</code>.
+  Most topics have no folder of their own. They share <code>app/[topic]/</code>: <code>page.tsx</code>
+  for the cover, <code>[chapter]/page.tsx</code>, <code>[chapter]/loading.tsx</code> for the skeleton,
+  and <code>search-index.json/route.ts</code>, each a few lines that call into
+  <code>components/reader/topicPages.tsx</code>. The topics that need their own files, such as a share
+  card or a custom landing, keep a folder: <code>notes</code>, <code>architecture</code>,
+  <code>git</code>, <code>interview</code>, <code>dsa</code>, <code>react</code> and
+  <code>system-design</code>. The architecture folder is the one without a <code>loading.tsx</code>.
 </p>
 <p>
   The tools are different. <code>app/mock/</code> has 14 files besides its page: the lobby, the loop

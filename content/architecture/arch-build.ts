@@ -69,10 +69,11 @@ export const archBuild: Chapter = {
 
 <h3>Where the routes come from</h3>
 <p>
-  24 files under <code>app/</code> export <code>generateStaticParams</code>. The 20 topic
-  <code>[chapter]</code> routes call <code>topicChapterParams(topicId)</code> in
-  <code>components/reader/topicPages.tsx</code>, which returns every chapter in the topic, including
-  outlines. An outline still gets a page, a roadmap card with its syllabus section and a "Meanwhile"
+  25 files under <code>app/</code> export <code>generateStaticParams</code>. The shared
+  <code>app/[topic]/[chapter]</code> route calls <code>topicChapterRouteParams()</code> in
+  <code>components/reader/topicRoutes.ts</code>, and the topic folders that keep their own
+  <code>[chapter]</code> call <code>topicChapterParams(topicId)</code>; both return every chapter,
+  including outlines. An outline still gets a page, a roadmap card with its syllabus section and a "Meanwhile"
   link to a related written topic, but its metadata sets <code>index: false</code>. Crawlers can
   follow its links, but it stays out of search
   results. <code>/problems/[slug]</code> and <code>/problems/[slug]/cases</code> both map over
