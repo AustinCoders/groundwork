@@ -3531,8 +3531,8 @@ html[data-splash="out"] .gw-splash__card {
 
 @media print {
   body {
-    background: #fff;
-    color: #000;
+    background: var(--qr-bg);
+    color: var(--scrim);
     font-size: 12pt;
   }
 
