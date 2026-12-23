@@ -29,9 +29,9 @@ const callerFreeEntryPoints = [
   "public.qa_view(bigint)",
 ];
 
-const reviewedPublicExecute = ["private.ist_today()"];
+const reviewedPublicExecute: string[] = [];
 
-const knownTableGrantGaps = ["public.cert_tracks", "public.certificates"];
+const knownTableGrantGaps: string[] = [];
 
 const scheduledJobs = [
   "chat-cleanup",

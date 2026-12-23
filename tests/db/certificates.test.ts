@@ -118,9 +118,9 @@ describe("cert_status", () => {
 });
 
 describe("certificate tables", () => {
-  it("return no rows to direct reads, because row-level security has no policy", async () => {
-    expect(await db.as(user(ada), "select * from public.certificates")).toEqual([]);
-    expect(await db.as(anon, "select * from public.cert_tracks")).toEqual([]);
+  it("refuse direct reads, because no role but the owner holds a table grant", async () => {
+    expect(await sqlState(db.as(user(ada), "select * from public.certificates"))).toBe("42501");
+    expect(await sqlState(db.as(anon, "select * from public.cert_tracks"))).toBe("42501");
   });
 
   it("refuse direct inserts", async () => {
@@ -135,7 +135,7 @@ describe("certificate tables", () => {
     ).toBe("42501");
   });
 
-  it.fails("cannot be emptied by anon with truncate", async () => {
+  it("cannot be emptied by anon with truncate", async () => {
     expect(await sqlState(db.as(anon, "truncate public.certificates"))).toBe("42501");
     const [{ count }] = await db.admin<{ count: number }>("select count(*)::int as count from public.certificates");
     expect(count).toBe(1);
