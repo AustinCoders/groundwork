@@ -8,6 +8,7 @@ import { MINUTES_PER_CODING, MINUTES_PER_TALK } from "@/lib/mock/loops";
 import { codingScore, rubricFor, talkScore, type CriterionId, type Mark } from "@/lib/mock/scoring";
 import { currentQuestion, stagePosition, type Action, type Session, type SessionQuestion } from "@/lib/mock/session";
 import type { CodingItem, Seniority, StageId, StageInfo, TalkItem } from "@/lib/mock/types";
+import { loadPracticeExercise } from "@/lib/practiceFetch";
 import type { PracticeExercise } from "@/lib/practiceFree";
 import { shortcutShouldStepAside } from "@/lib/shortcuts";
 import { opener, personaFor, shiftRemark, type Persona } from "@/lib/mock/persona";
@@ -605,20 +606,6 @@ function TalkQuestion({
   );
 }
 
-let exercisesPromise: Promise<Map<string, PracticeExercise>> | null = null;
-
-function loadExercises(): Promise<Map<string, PracticeExercise>> {
-  if (!exercisesPromise) {
-    exercisesPromise = import("@/content/practice").then(
-      (mod) => new Map(mod.practice.map((ex) => [ex.id, ex as unknown as PracticeExercise]))
-    );
-    exercisesPromise.catch(() => {
-      exercisesPromise = null;
-    });
-  }
-  return exercisesPromise;
-}
-
 function useExercise(id: string): { exercise: PracticeExercise | null; error: boolean } {
   const [state, setState] = useState<{ id: string; exercise: PracticeExercise | null; error: boolean }>({
     id: "",
@@ -627,8 +614,8 @@ function useExercise(id: string): { exercise: PracticeExercise | null; error: bo
   });
   useEffect(() => {
     let live = true;
-    loadExercises().then(
-      (all) => live && setState({ id, exercise: all.get(id) ?? null, error: !all.has(id) }),
+    loadPracticeExercise(id).then(
+      (exercise) => live && setState({ id, exercise, error: false }),
       () => live && setState({ id, exercise: null, error: true })
     );
     return () => {
