@@ -5,7 +5,7 @@ Read this and the memory index first in a new session. Update it at the end of e
 ## State (2026-12-23)
 
 - `develop` and `main` are merged locally on the owner's Mac and wait for the owner's push.
-- Production database has 24 migrations; the `chat-image-cleanup` function is deployed. Migration `20261223130000_close_default_grants` is waiting for approval to apply.
+- Production database has all 25 migrations, including `close_default_grants` (applied 2026-12-23); the `chat-image-cleanup` function is deployed.
 - `feature/wave-1` holds 50 unreviewed TS and HTML chapters; do not merge it into `develop` until they are reviewed. `feature/js-batch-2` is open.
 - Standards work in progress on `chore/standards-quick`, `refactor/lib-boundaries` and `test/sync-and-functions`.
 
