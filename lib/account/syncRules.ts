@@ -48,7 +48,7 @@ const PREFIXES: [string, MergeStrategy][] = [
   ["groundwork:board:", LATEST],
 ];
 
-export const SYNC_KEY_PATTERN = /^(jsnotes|groundwork):[A-Za-z0-9:_./-]{1,180}$/;
+const SYNC_KEY_PATTERN = /^(jsnotes|groundwork):[A-Za-z0-9:_./-]{1,180}$/;
 
 export const MAX_SYNCED_CHARS = 1_500_000;
 

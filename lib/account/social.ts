@@ -26,7 +26,7 @@ function faces(value: unknown): NetworkFace[] {
   return Array.isArray(value) ? value.map(readFace).filter((f): f is NetworkFace => f !== null) : [];
 }
 
-export const NOTE_KINDS = [
+const NOTE_KINDS = [
   "request",
   "accepted",
   "cheer_clap",
@@ -201,7 +201,7 @@ export interface BuddyView {
   outgoing: { username: string; name: string; since: string | null } | null;
 }
 
-export function readBuddy(value: unknown): BuddyView {
+function readBuddy(value: unknown): BuddyView {
   const v = isPlainObject(value) ? value : {};
   const out =
     isPlainObject(v.outgoing) && typeof v.outgoing.username === "string" && NAME.test(v.outgoing.username)
@@ -324,7 +324,7 @@ export const PEER_TOPICS = [
 
 export type PeerTopic = (typeof PEER_TOPICS)[number]["id"];
 
-export const CALL_LINK =
+const CALL_LINK =
   /^https:\/\/(meet\.google\.com|([a-z0-9-]+\.)?zoom\.us|teams\.microsoft\.com|teams\.live\.com|meet\.jit\.si|whereby\.com|discord\.gg|discord\.com)\/[^\s<>"]*$/;
 
 export function callLinkProblem(value: string): string | null {
@@ -455,7 +455,7 @@ export const scorePeer = (id: string, score: PeerScore) =>
     status
   );
 
-export function readRaceSide(value: unknown): {
+function readRaceSide(value: unknown): {
   id: string | null;
   name: string;
   members: { name: string; me: boolean; heat: number[]; heatEnd: string }[];
@@ -485,7 +485,7 @@ export interface Race {
   them: ReturnType<typeof readRaceSide>;
 }
 
-export function readRaces(value: unknown): Race[] {
+function readRaces(value: unknown): Race[] {
   return (Array.isArray(value) ? value : [])
     .filter(isPlainObject)
     .map((r): Race | null => {
@@ -552,7 +552,7 @@ function feedText(kind: FeedKind, data: Record<string, unknown>): string | null 
   return badge ? `earned the ${badge} badge` : null;
 }
 
-export function readFeed(value: unknown): FeedItem[] {
+function readFeed(value: unknown): FeedItem[] {
   return (Array.isArray(value) ? value : [])
     .filter(isPlainObject)
     .map((f): FeedItem | null => {

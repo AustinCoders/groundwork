@@ -11,7 +11,7 @@ export const NETWORK_HEAT_DAYS = 28;
 
 export type CheerKind = "clap" | "fire" | "nudge";
 
-export const CHEER_KINDS: readonly CheerKind[] = ["clap", "fire", "nudge"];
+const CHEER_KINDS: readonly CheerKind[] = ["clap", "fire", "nudge"];
 
 export type Relation = "none" | "sent" | "received" | "connected";
 

@@ -4,8 +4,8 @@ import { CHALLENGES } from "@/lib/profile/weekly";
 import { isPlainObject, store } from "@/lib/storage";
 import { postFeed, type FeedKind } from "./social";
 
-export const FEED_POSTED_KEY = "groundwork:feed-posted";
-export const STREAK_STEPS = [7, 14, 30, 50, 100, 200, 365, 500, 1000];
+const FEED_POSTED_KEY = "groundwork:feed-posted";
+const STREAK_STEPS = [7, 14, 30, 50, 100, 200, 365, 500, 1000];
 
 export interface Milestone {
   key: string;
@@ -21,7 +21,7 @@ export interface MilestoneInput {
   topics: { id: string; name: string; pct: number }[];
 }
 
-export function milestonesFor(input: MilestoneInput): Milestone[] {
+function milestonesFor(input: MilestoneInput): Milestone[] {
   const out: Milestone[] = [];
   for (const step of STREAK_STEPS) {
     if (input.streak >= step) out.push({ key: `streak:${step}`, kind: "streak", data: { days: step } });
@@ -46,7 +46,7 @@ function readPosted(): Record<string, true> | null {
   return out;
 }
 
-export function newMilestones(all: Milestone[], posted: Record<string, true> | null): Milestone[] {
+function newMilestones(all: Milestone[], posted: Record<string, true> | null): Milestone[] {
   if (!posted) return [];
   const fresh = all.filter((m) => !posted[m.key]);
   const levels = fresh.filter((m) => m.kind === "level");

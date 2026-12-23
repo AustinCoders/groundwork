@@ -305,7 +305,7 @@ export type EmailStatus =
 
 const EMAIL_PROVIDERS = ["email", "google", "github"] as const;
 
-export function readEmailStatus(value: unknown): EmailStatus {
+function readEmailStatus(value: unknown): EmailStatus {
   if (!isPlainObject(value)) return { status: "unknown" };
   if (value.status === "none") return { status: "none" };
   if (value.status !== "exists") return { status: "unknown" };

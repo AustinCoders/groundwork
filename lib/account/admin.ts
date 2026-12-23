@@ -34,7 +34,7 @@ export interface AdminView {
   log: { action: string; detail: string; at: string; admin: string }[];
 }
 
-export function readAdmin(value: unknown): AdminView {
+function readAdmin(value: unknown): AdminView {
   const v = isPlainObject(value) ? value : {};
   const s = isPlainObject(v.stats) ? v.stats : {};
   const reports = (Array.isArray(v.reports) ? v.reports : [])

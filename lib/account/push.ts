@@ -12,17 +12,17 @@ export interface PushPrefs {
 export type PushState =
   { kind: "unsupported"; ios: boolean } | { kind: "blocked" } | { kind: "off" } | { kind: "on"; prefs: PushPrefs };
 
-export function pushSupported(): boolean {
+function pushSupported(): boolean {
   return (
     typeof window !== "undefined" && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window
   );
 }
 
-export function isIos(): boolean {
+function isIos(): boolean {
   return typeof navigator !== "undefined" && /iphone|ipad|ipod/i.test(navigator.userAgent);
 }
 
-export function isStandalone(): boolean {
+function isStandalone(): boolean {
   if (typeof window === "undefined") return false;
   return (
     window.matchMedia?.("(display-mode: standalone)").matches ||
@@ -100,7 +100,7 @@ export async function turnOnPush(prefs: PushPrefs): Promise<Result> {
   }
 }
 
-export async function savePush(sub: PushSubscription, prefs: PushPrefs): Promise<Result> {
+async function savePush(sub: PushSubscription, prefs: PushPrefs): Promise<Result> {
   const json = sub.toJSON();
   const db = await connectAccount();
   if (!db) return { ok: false, error: NO_ACCOUNTS };

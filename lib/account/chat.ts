@@ -7,7 +7,7 @@ import { call } from "./social";
 const NAME = /^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])$/;
 
 export const MESSAGE_MAX = 2000;
-export const CHAT_IMAGE_BUCKET = "chat-images";
+const CHAT_IMAGE_BUCKET = "chat-images";
 const IMAGE_NAME = /^[a-z0-9]{16}\.(webp|jpg|png)$/;
 const IMAGE_SECONDS = 60 * 60;
 
@@ -71,7 +71,7 @@ export type ChatSummary =
       unread: number;
     };
 
-export function readChatList(value: unknown): ChatSummary[] {
+function readChatList(value: unknown): ChatSummary[] {
   const items = isPlainObject(value) && Array.isArray(value.items) ? value.items : [];
   return items
     .filter(isPlainObject)
@@ -145,7 +145,7 @@ function readRef(kind: MessageKind, value: unknown): string | null {
   return null;
 }
 
-export function readReply(value: unknown): ReplyPreview | null {
+function readReply(value: unknown): ReplyPreview | null {
   if (!isPlainObject(value) || typeof value.id !== "number" || !Number.isSafeInteger(value.id)) return null;
   const kind = readKind(value.kind);
   if (!kind) return null;
