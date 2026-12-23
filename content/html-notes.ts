@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { htmlWebComponentsDepth } from "./html/html-web-components-depth";
 import { htmlPerformance } from "./html/html-performance";
 import { htmlAccessibilityDepth } from "./html/html-accessibility-depth";
 import { htmlConstraintValidation } from "./html/html-constraint-validation";
@@ -59,17 +60,7 @@ export const htmlNotes: NotesFile = {
       subtitle: "",
       body: "",
     },
-    {
-      id: "html-web-components-depth",
-      num: "A4",
-      title: "Web components in depth",
-      short: "Web components in depth",
-      levels: ["advanced"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlWebComponentsDepth,
     {
       id: "html-security",
       num: "A5",

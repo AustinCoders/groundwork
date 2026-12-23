@@ -720,4 +720,48 @@ export const htmlSources: TopicSources = {
         "The onLCP, onINP and onCLS functions, the metric object's name, value, rating and id, and the attribution build that explains each value.",
     },
   ],
+  "html-web-components-depth": [
+    {
+      label: "HTML Standard: Custom elements",
+      url: "https://html.spec.whatwg.org/multipage/custom-elements.html",
+      kind: "spec",
+      backs:
+        "Form-associated custom elements, attachInternals and ElementInternals (setFormValue, setValidity, states), the form callbacks, and when an element is barred from validation.",
+    },
+    {
+      label: "HTML Standard: The template element and declarative shadow roots",
+      url: "https://html.spec.whatwg.org/multipage/scripting.html#the-template-element",
+      kind: "spec",
+      backs:
+        "The shadowrootmode, shadowrootdelegatesfocus, shadowrootclonable and shadowrootserializable attributes, and the parser attaching a shadow root from the template.",
+    },
+    {
+      label: "HTML Standard: Dynamic markup insertion",
+      url: "https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html",
+      kind: "spec",
+      backs:
+        "setHTMLUnsafe, Document.parseHTMLUnsafe and getHTML with serializableShadowRoots, and innerHTML not creating declarative shadow roots.",
+    },
+    {
+      label: "CSS Shadow Parts",
+      url: "https://www.w3.org/TR/css-shadow-parts-1/",
+      kind: "spec",
+      backs:
+        "The part attribute, the ::part() pseudo-element and what may follow it, and the exportparts mapping list with renames.",
+    },
+    {
+      label: "CSS Scoping Module Level 1",
+      url: "https://www.w3.org/TR/css-scoping-1/",
+      kind: "spec",
+      backs:
+        ":host, :host() and :host-context(), ::slotted() matching one compound selector, and the cascade comparing outer and inner contexts, reversed for !important.",
+    },
+    {
+      label: "MDN: ElementInternals",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/ElementInternals",
+      kind: "docs",
+      backs:
+        "Reference for every ElementInternals member: form, labels, setFormValue, setValidity, validity, states, shadowRoot and the reflected ARIA properties.",
+    },
+  ],
 };

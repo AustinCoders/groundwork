@@ -1325,3 +1325,8 @@ preconnected
 preconnects
 prerenderingchange
 speculationrules
+assocf
+assocnull
+htmlwcd
+inlegend
+setvalidity
