@@ -23,7 +23,7 @@ import {
 } from "@/lib/account/session";
 import { PhotoCropper } from "./PhotoCropper";
 import { PublicSection } from "./PublicSection";
-import type { TopicTrack } from "@/app/progress/progressModel";
+import type { TopicTrack } from "@/lib/progressModel";
 import styles from "./profile.module.css";
 
 interface Draft extends EditableExtras {

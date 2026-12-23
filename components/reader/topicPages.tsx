@@ -32,7 +32,7 @@ import { CompanyQuestionsTeaser } from "@/components/topic/CompanyQuestionsTease
 import { COMPANY_QUESTIONS } from "@/content/system-design/company-questions";
 import { COMPANY_DSA } from "@/content/system-design/company-questions/dsa-index";
 import { withHeadingIds } from "@/lib/headingToc";
-import type { SeriesCard, SeriesPart } from "@/components/chapter/types";
+import type { SeriesCard, SeriesPart } from "@/lib/series";
 import type { LevelId } from "@/content/types";
 import { chapterSources } from "@/content/sources";
 

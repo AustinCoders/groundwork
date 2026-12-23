@@ -1,6 +1,7 @@
 import type { PublicCard } from "@/lib/profile/publicCard";
 import { usernameProblem } from "@/lib/profile/publicCard";
 import { friendlyAuthError } from "./errors";
+import { NO_ACCOUNTS } from "./rpc";
 import { connectAccount, reloadProfile, type EmailPrefs } from "./session";
 
 export type Done = { ok: true } | { ok: false; error: string };
@@ -18,7 +19,7 @@ function problemOf(error: { code?: string; message?: string } | null): string | 
 
 async function updateOwn(row: Record<string, unknown>): Promise<Done> {
   const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
+  if (!db) return { ok: false, error: NO_ACCOUNTS };
   const { data: auth } = await db.auth.getUser();
   const id = auth.user?.id;
   if (!id) return { ok: false, error: "Sign in first." };

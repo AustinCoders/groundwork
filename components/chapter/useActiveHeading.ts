@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { TocItem } from "./types";
+import type { TocItem } from "@/lib/headingToc";
 
 export function useActiveHeading(toc: TocItem[]) {
   const [active, setActive] = useState<string | null>(null);

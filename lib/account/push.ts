@@ -1,5 +1,6 @@
 import { isPlainObject } from "@/lib/storage";
 import { friendlyAuthError } from "./errors";
+import { NO_ACCOUNTS, type Result } from "./rpc";
 import { connectAccount } from "./session";
 
 export interface PushPrefs {
@@ -11,17 +12,17 @@ export interface PushPrefs {
 export type PushState =
   { kind: "unsupported"; ios: boolean } | { kind: "blocked" } | { kind: "off" } | { kind: "on"; prefs: PushPrefs };
 
-export function pushSupported(): boolean {
+function pushSupported(): boolean {
   return (
     typeof window !== "undefined" && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window
   );
 }
 
-export function isIos(): boolean {
+function isIos(): boolean {
   return typeof navigator !== "undefined" && /iphone|ipad|ipod/i.test(navigator.userAgent);
 }
 
-export function isStandalone(): boolean {
+function isStandalone(): boolean {
   if (typeof window === "undefined") return false;
   return (
     window.matchMedia?.("(display-mode: standalone)").matches ||
@@ -76,7 +77,7 @@ export async function pushState(): Promise<PushState> {
   return { kind: "on", prefs: { mocks: data.mocks !== false, goal: data.goal !== false, news: data.news !== false } };
 }
 
-export async function turnOnPush(prefs: PushPrefs): Promise<{ ok: boolean; error?: string }> {
+export async function turnOnPush(prefs: PushPrefs): Promise<Result> {
   if (!pushSupported()) return { ok: false, error: "This browser cannot show notifications." };
   const permission = await Notification.requestPermission();
   if (permission !== "granted")
@@ -99,10 +100,10 @@ export async function turnOnPush(prefs: PushPrefs): Promise<{ ok: boolean; error
   }
 }
 
-export async function savePush(sub: PushSubscription, prefs: PushPrefs): Promise<{ ok: boolean; error?: string }> {
+async function savePush(sub: PushSubscription, prefs: PushPrefs): Promise<Result> {
   const json = sub.toJSON();
   const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
+  if (!db) return { ok: false, error: NO_ACCOUNTS };
   const { error } = await db.rpc("push_save", {
     endpoint: sub.endpoint,
     p256dh: json.keys?.p256dh ?? "",
@@ -112,10 +113,10 @@ export async function savePush(sub: PushSubscription, prefs: PushPrefs): Promise
     goal: prefs.goal,
     news: prefs.news,
   });
-  return error ? { ok: false, error: friendlyAuthError(error) } : { ok: true };
+  return error ? { ok: false, error: friendlyAuthError(error) } : { ok: true, value: undefined };
 }
 
-export async function updatePush(prefs: PushPrefs): Promise<{ ok: boolean; error?: string }> {
+export async function updatePush(prefs: PushPrefs): Promise<Result> {
   const reg = await navigator.serviceWorker.getRegistration("/");
   const sub = await reg?.pushManager.getSubscription();
   if (!sub) return { ok: false, error: "Notifications are off on this device." };

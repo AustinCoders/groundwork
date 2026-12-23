@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
-import type { TopicTrack } from "@/app/progress/progressModel";
+import type { TopicTrack } from "@/lib/progressModel";
 import { AvatarArt } from "@/components/account/AvatarArt";
 import { SignInGate } from "@/components/account/SignInGate";
 import { ConfirmDialog, ReportDialog } from "@/components/Modal";

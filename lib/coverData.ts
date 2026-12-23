@@ -1,6 +1,5 @@
 import { chapterMetas, levels } from "@/lib/content";
-import type { CoverCard } from "@/components/topic/useCoverProgress";
-import type { SeriesPart } from "@/components/chapter/types";
+import type { CoverCard, SeriesPart } from "@/lib/series";
 import type { LevelId } from "@/content/types";
 
 export function coverCards(topicId: string): CoverCard[] {

@@ -17,7 +17,7 @@ import type { BaseTracks, RoleId } from "@/lib/profile/roleTracks";
 import { buildToday, type TodayPlan } from "@/lib/profile/today";
 import { useQuizRecords } from "@/lib/quizStore";
 import { activity, dayKey, progress } from "@/lib/storage";
-import { confidenceCounts } from "./progressModel";
+import { confidenceCounts } from "@/lib/progressModel";
 import styles from "./plan.module.css";
 
 const TASK_ICON: Record<TodayPlan["tasks"][number]["kind"], string> = {

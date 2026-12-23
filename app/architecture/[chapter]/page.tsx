@@ -6,7 +6,7 @@ import { ChapterView } from "@/components/series/ChapterView";
 import { withHeadingIds } from "@/lib/headingToc";
 import { frameTopic } from "@/lib/topics";
 import { ARCH_PARTS } from "@/lib/architectureParts";
-import type { SeriesCard } from "@/components/chapter/types";
+import type { SeriesCard } from "@/lib/series";
 
 const TOPIC = "architecture";
 

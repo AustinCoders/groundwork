@@ -13,7 +13,7 @@ export function socialChanged(): void {
   }, 250);
 }
 
-export function onSocialChange(fn: Listener): () => void {
+function onSocialChange(fn: Listener): () => void {
   listeners.add(fn);
   return () => {
     listeners.delete(fn);

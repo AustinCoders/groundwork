@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { TopIcon } from "@/components/practice/TopIcon";
 import { EyebrowToggle, kit } from "@/components/ui/MenuKit";
 import { STATE_TEXT, type ChapterState } from "@/lib/chapterState";
-import type { SeriesCard, SeriesPart } from "./types";
+import type { SeriesCard, SeriesPart } from "@/lib/series";
 import styles from "./rail.module.css";
 
 const HEAD_ROOM = 120;

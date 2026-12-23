@@ -1,4 +1,4 @@
-import type { TopicTrack } from "@/app/progress/progressModel";
+import type { TopicTrack } from "@/lib/progressModel";
 import type { AccountUser, Profile } from "@/lib/account/session";
 import { computeStats, earnedBadges } from "@/lib/gamification";
 import { activity, dayKey, progress } from "@/lib/storage";

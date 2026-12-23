@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { Copy, Scene } from "@/components/home/Stage";
 import { TopIcon } from "@/components/practice/TopIcon";
-import type { SeriesCard, SeriesPart } from "@/components/chapter/types";
+import type { SeriesCard, SeriesPart } from "@/lib/series";
 import { Card, Compose, Remark, Tag } from "@/components/topic/Compose";
 import { Check, Journey, JourneyStop, Station, StopHead } from "@/components/topic/Journey";
 import { TopicFrame, type FrameTopic } from "@/components/topic/TopicFrame";

@@ -1,7 +1,7 @@
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 
-const { diagramProblems } = await import(pathToFileURL(resolve("app/company-questions/diagramLayout.ts")).href);
+const { diagramProblems } = await import(pathToFileURL(resolve("lib/diagramLayout.ts")).href);
 const files = process.argv.slice(2);
 let failures = 0;
 let count = 0;

@@ -1,58 +1,32 @@
 import { isPlainObject } from "@/lib/storage";
-import { friendlyAuthError } from "./errors";
 import { readFace, respondConnection, type NetResult, type NetworkFace } from "./network";
 import { AVATAR_COLORS, isAvatarArt } from "./profileExtras";
+import { NO_ACCOUNTS, UUID, problemReader, rpcCaller, status, text, when } from "./rpc";
 import { connectAccount } from "./session";
 
 const NAME = /^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])$/;
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-const text = (value: unknown, max: number): string =>
-  typeof value === "string"
-    ? value
-        .replace(/[\u0000-\u001f\u007f]/g, " ")
-        .trim()
-        .slice(0, max)
-    : "";
+const problem = problemReader({
+  notReady: {
+    codes: ["PGRST202", "42883", "42703", "PGRST204", "42P01"],
+    error: "This is still being switched on. Check back in a little while.",
+  },
+  messages: {
+    signed_out: "Sign in first.",
+    second_step: "Finish two-step sign-in first.",
+    unconfirmed: "Confirm your email address first. The link is in your inbox.",
+    not_member: "Join connections on the People page first.",
+    no_username: "Pick a username on your account page first, so people know who is asking.",
+  },
+});
 
-const when = (value: unknown): string | null =>
-  typeof value === "string" && !Number.isNaN(Date.parse(value)) ? value : null;
-
-const MESSAGES: Record<string, string> = {
-  signed_out: "Sign in first.",
-  second_step: "Finish two-step sign-in first.",
-  unconfirmed: "Confirm your email address first. The link is in your inbox.",
-  not_member: "Join connections on the People page first.",
-  no_username: "Pick a username on your account page first, so people know who is asking.",
-};
-
-function problem(error: { code?: string; message?: string }): { error: string; code?: string } {
-  if (["PGRST202", "42883", "42703", "PGRST204", "42P01"].includes(error.code ?? "")) {
-    return { error: "This is still being switched on. Check back in a little while.", code: "not_ready" };
-  }
-  const key = Object.keys(MESSAGES).find((k) => error.message?.includes(k));
-  return key ? { error: MESSAGES[key], code: key } : { error: friendlyAuthError(error) };
-}
-
-export async function call<T>(
-  fn: string,
-  args: Record<string, unknown> | undefined,
-  read: (data: unknown) => T
-): Promise<NetResult<T>> {
-  const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
-  const { data, error } = args ? await db.rpc(fn, args) : await db.rpc(fn);
-  if (error) return { ok: false, ...problem(error) };
-  return { ok: true, value: read(data) };
-}
-
-const status = (data: unknown): string => (isPlainObject(data) && typeof data.status === "string" ? data.status : "");
+export const call = rpcCaller(problem);
 
 function faces(value: unknown): NetworkFace[] {
   return Array.isArray(value) ? value.map(readFace).filter((f): f is NetworkFace => f !== null) : [];
 }
 
-export const NOTE_KINDS = [
+const NOTE_KINDS = [
   "request",
   "accepted",
   "cheer_clap",
@@ -227,7 +201,7 @@ export interface BuddyView {
   outgoing: { username: string; name: string; since: string | null } | null;
 }
 
-export function readBuddy(value: unknown): BuddyView {
+function readBuddy(value: unknown): BuddyView {
   const v = isPlainObject(value) ? value : {};
   const out =
     isPlainObject(v.outgoing) && typeof v.outgoing.username === "string" && NAME.test(v.outgoing.username)
@@ -350,7 +324,7 @@ export const PEER_TOPICS = [
 
 export type PeerTopic = (typeof PEER_TOPICS)[number]["id"];
 
-export const CALL_LINK =
+const CALL_LINK =
   /^https:\/\/(meet\.google\.com|([a-z0-9-]+\.)?zoom\.us|teams\.microsoft\.com|teams\.live\.com|meet\.jit\.si|whereby\.com|discord\.gg|discord\.com)\/[^\s<>"]*$/;
 
 export function callLinkProblem(value: string): string | null {
@@ -481,7 +455,7 @@ export const scorePeer = (id: string, score: PeerScore) =>
     status
   );
 
-export function readRaceSide(value: unknown): {
+function readRaceSide(value: unknown): {
   id: string | null;
   name: string;
   members: { name: string; me: boolean; heat: number[]; heatEnd: string }[];
@@ -511,7 +485,7 @@ export interface Race {
   them: ReturnType<typeof readRaceSide>;
 }
 
-export function readRaces(value: unknown): Race[] {
+function readRaces(value: unknown): Race[] {
   return (Array.isArray(value) ? value : [])
     .filter(isPlainObject)
     .map((r): Race | null => {
@@ -578,7 +552,7 @@ function feedText(kind: FeedKind, data: Record<string, unknown>): string | null 
   return badge ? `earned the ${badge} badge` : null;
 }
 
-export function readFeed(value: unknown): FeedItem[] {
+function readFeed(value: unknown): FeedItem[] {
   return (Array.isArray(value) ? value : [])
     .filter(isPlainObject)
     .map((f): FeedItem | null => {
@@ -633,7 +607,7 @@ export async function updateSocialPrefs(row: {
   mentor_note?: string;
 }): Promise<NetResult<null>> {
   const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
+  if (!db) return { ok: false, error: NO_ACCOUNTS };
   const { data: auth } = await db.auth.getUser();
   const id = auth.user?.id;
   if (!id) return { ok: false, error: "Sign in first." };
@@ -645,7 +619,7 @@ export async function loadSocialPrefs(): Promise<
   NetResult<{ feedOff: FeedKind[]; mentor: boolean; mentorNote: string } | null>
 > {
   const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
+  if (!db) return { ok: false, error: NO_ACCOUNTS };
   const { data: auth } = await db.auth.getUser();
   const id = auth.user?.id;
   if (!id) return { ok: false, error: "Sign in first." };

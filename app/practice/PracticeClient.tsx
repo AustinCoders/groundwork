@@ -3,27 +3,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect } from "react";
 import { PracticeWorkspace } from "@/components/practice/PracticeWorkspace";
 import { FREE_EXERCISE, type PracticeExercise } from "@/lib/practiceFree";
+import type { AskedAtLink, ChapterLink, NeighbourLink } from "@/lib/practiceLinks";
 import { problemHref } from "@/lib/problemHref";
 import styles from "@/components/practice/workbench.module.css";
-
-export interface ChapterLink {
-  id: string;
-  num: string;
-  short: string;
-  href: string;
-  topic: { name: string; href: string };
-}
-
-export interface NeighbourLink {
-  id: string;
-  title: string;
-}
-
-export interface AskedAtLink {
-  company: string;
-  href: string;
-  title: string;
-}
 
 export interface PracticeClientProps {
   exercise?: PracticeExercise;

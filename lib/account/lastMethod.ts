@@ -1,4 +1,4 @@
-export const LAST_METHOD_KEY = "gw-last-sign-in";
+const LAST_METHOD_KEY = "gw-last-sign-in";
 
 export type SignInMethod = "google" | "github" | "password" | "code";
 

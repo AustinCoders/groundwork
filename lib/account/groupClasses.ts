@@ -1,8 +1,8 @@
 import { isPlainObject } from "@/lib/storage";
 import { readChatFace, type ChatFace } from "./chat";
+import { UUID, status } from "./rpc";
 import { call } from "./social";
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const CHAPTER = /^[a-z0-9][a-z0-9:_-]{0,79}$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -40,8 +40,6 @@ const text = (value: unknown, max: number): string =>
 
 const num = (value: unknown, max: number): number =>
   typeof value === "number" && Number.isFinite(value) && value > 0 ? Math.min(max, Math.floor(value)) : 0;
-
-const status = (data: unknown): string => (isPlainObject(data) && typeof data.status === "string" ? data.status : "");
 
 export function readClasses(value: unknown): GroupClass[] {
   return (Array.isArray(value) ? value : [])

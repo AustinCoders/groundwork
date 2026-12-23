@@ -1,13 +1,13 @@
 import { isPlainObject } from "@/lib/storage";
 import { AVATAR_COLORS, isAvatarArt } from "./profileExtras";
+import { NO_ACCOUNTS, UUID, status, when } from "./rpc";
 import { connectAccount } from "./session";
 import { call } from "./social";
 
 const NAME = /^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])$/;
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 export const MESSAGE_MAX = 2000;
-export const CHAT_IMAGE_BUCKET = "chat-images";
+const CHAT_IMAGE_BUCKET = "chat-images";
 const IMAGE_NAME = /^[a-z0-9]{16}\.(webp|jpg|png)$/;
 const IMAGE_SECONDS = 60 * 60;
 
@@ -18,11 +18,6 @@ const line = (value: unknown, max: number): string =>
   text(value, max)
     .replace(/[\u0000-\u001f\u007f]/g, " ")
     .trim();
-
-const when = (value: unknown): string | null =>
-  typeof value === "string" && !Number.isNaN(Date.parse(value)) ? value : null;
-
-const status = (data: unknown): string => (isPlainObject(data) && typeof data.status === "string" ? data.status : "");
 
 export interface ChatFace {
   username: string;
@@ -76,7 +71,7 @@ export type ChatSummary =
       unread: number;
     };
 
-export function readChatList(value: unknown): ChatSummary[] {
+function readChatList(value: unknown): ChatSummary[] {
   const items = isPlainObject(value) && Array.isArray(value.items) ? value.items : [];
   return items
     .filter(isPlainObject)
@@ -150,7 +145,7 @@ function readRef(kind: MessageKind, value: unknown): string | null {
   return null;
 }
 
-export function readReply(value: unknown): ReplyPreview | null {
+function readReply(value: unknown): ReplyPreview | null {
   if (!isPlainObject(value) || typeof value.id !== "number" || !Number.isSafeInteger(value.id)) return null;
   const kind = readKind(value.kind);
   if (!kind) return null;
@@ -268,7 +263,7 @@ export async function uploadChatImage(
   if (!UUID.test(chatId)) return { ok: false, error: "Open a conversation first." };
   if (image.size > 1024 * 1024) return { ok: false, error: "That picture is still too large. Try a smaller one." };
   const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
+  if (!db) return { ok: false, error: NO_ACCOUNTS };
   const name = imageName(image.type, crypto.getRandomValues(new Uint8Array(16)));
   const { error } = await db.storage.from(CHAT_IMAGE_BUCKET).upload(`${chatId}/${name}`, image, {
     contentType: image.type || "image/jpeg",
@@ -315,12 +310,6 @@ export async function chatImageLinks(chatId: string, names: string[]): Promise<M
 export const deleteMessage = (id: number) => call("chat_delete", { message_id: id }, status);
 export const reportMessage = (id: number, reason: string, note: string) =>
   call("chat_report", { message_id: id, reason, note }, status);
-export const createBoard = (chatId: string, title: string) =>
-  call("board_create", { chat_id: chatId, title }, (d) => ({
-    status: status(d),
-    id: isPlainObject(d) && typeof d.id === "string" && UUID.test(d.id) ? d.id : null,
-  }));
-
 export async function watchMessages(filter: string | null, onChange: () => void): Promise<() => void> {
   const db = await connectAccount();
   if (!db) return () => {};

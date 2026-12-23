@@ -5,7 +5,7 @@ import { HashRedirect } from "@/components/reader/HashRedirect";
 import { TopicFrame } from "@/components/topic/TopicFrame";
 import { FootLink, TopicPage, Underlined } from "@/components/topic/TopicKit";
 import { levelTotals, type LevelStat } from "@/components/topic/levelStats";
-import { useCoverProgress, type CoverCard } from "@/components/topic/useCoverProgress";
+import { useCoverProgress } from "@/components/topic/useCoverProgress";
 import { BudgetChips } from "@/components/topic/shell/BudgetChips";
 import { LevelChoice } from "@/components/topic/shell/LevelChoice";
 import { TopicShell } from "@/components/topic/shell/TopicShell";
@@ -22,7 +22,7 @@ import { sizeLine, type BankSummary } from "@/lib/placementBank";
 import { beginningPlacement, selfPlacement } from "@/lib/placementRecord";
 import { clearPlacement, savePlacement } from "@/lib/placementStore";
 import { usePlacementState } from "@/lib/usePlacementState";
-import type { SeriesPart } from "@/components/chapter/types";
+import type { CoverCard, SeriesPart } from "@/lib/series";
 import type { Level, LevelId, Topic } from "@/content/types";
 
 export interface TopicHomeProps {

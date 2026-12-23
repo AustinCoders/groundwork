@@ -1,4 +1,4 @@
-import { layoutFlow, layoutSequence, NODE_H, NODE_W } from "@/app/company-questions/diagramLayout";
+import { layoutFlow, layoutSequence, NODE_H, NODE_W } from "@/lib/diagramLayout";
 import type {
   Diagram,
   EdgeStyle,

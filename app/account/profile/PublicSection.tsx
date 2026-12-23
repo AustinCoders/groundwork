@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { TopicTrack } from "@/app/progress/progressModel";
+import type { TopicTrack } from "@/lib/progressModel";
 import { hidePublicCard, publishPublicCard, saveUsername } from "@/lib/account/publicProfile";
 import { useAccount } from "@/lib/account/session";
 import { currentCard } from "@/lib/profile/cardNow";

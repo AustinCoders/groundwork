@@ -1,8 +1,8 @@
 import { isPlainObject } from "@/lib/storage";
 import { readList, readSidebar, readThread } from "@/lib/qa/model";
+import { status } from "./rpc";
 import { call } from "./social";
 
-const status = (data: unknown): string => (isPlainObject(data) && typeof data.status === "string" ? data.status : "");
 const withId = (data: unknown) => ({
   status: status(data),
   id: isPlainObject(data) && typeof data.id === "number" && Number.isSafeInteger(data.id) ? data.id : null,

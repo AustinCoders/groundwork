@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { chapters } from "@/lib/content";
-import { diagramProblems } from "@/app/company-questions/diagramLayout";
+import { diagramProblems } from "@/lib/diagramLayout";
 import { COMPANIES } from "@/content/system-design/company-questions/companies";
 import { COMPANY_DSA } from "@/content/system-design/company-questions/dsa-index";
 import { COMPANY_QUESTIONS } from "@/content/system-design/company-questions";

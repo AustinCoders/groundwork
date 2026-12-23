@@ -7,16 +7,9 @@ import {
   shapeProblems,
   type ChapterFacts,
 } from "@/lib/quiz";
+import { DESIGN_SKILLS, type DesignSkillId } from "@/lib/quizTaxonomy";
 
-export const DESIGN_SKILLS = [
-  { id: "concept", label: "Concept" },
-  { id: "tradeoff", label: "Trade-off" },
-  { id: "diagnose", label: "Diagnose a failure" },
-  { id: "estimate", label: "Estimate" },
-  { id: "sequence", label: "Sequence" },
-] as const;
-
-export type DesignSkillId = (typeof DESIGN_SKILLS)[number]["id"];
+export { DESIGN_SKILLS, type DesignSkillId } from "@/lib/quizTaxonomy";
 
 export const DESIGN_POOL_SIZE = { min: 5, max: 8 } as const;
 

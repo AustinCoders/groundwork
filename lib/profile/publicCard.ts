@@ -1,3 +1,4 @@
+import { text } from "@/lib/account/fields";
 import { AVATAR_ARTS, AVATAR_COLORS } from "@/lib/account/profileExtras";
 import { isPlainObject } from "@/lib/storage";
 
@@ -84,15 +85,6 @@ export function usernameProblem(value: string): string | null {
   if (!USERNAME_PATTERN.test(name)) return "That username is not allowed.";
   if (RESERVED_USERNAMES.includes(name)) return "That one is reserved. Try another.";
   return null;
-}
-
-function text(value: unknown, max: number): string {
-  return typeof value === "string"
-    ? value
-        .replace(/[\u0000-\u001f\u007f]/g, " ")
-        .trim()
-        .slice(0, max)
-    : "";
 }
 
 function count(value: unknown, max: number): number {

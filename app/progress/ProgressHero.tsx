@@ -17,7 +17,7 @@ import {
 } from "@/components/topic/TopicKit";
 import { BADGES, type Badge, type Stats } from "@/lib/gamification";
 import { plural } from "@/lib/format";
-import { badgeStanding, XP_PER, xpToGo } from "./progressModel";
+import { badgeStanding, XP_PER, xpToGo } from "@/lib/progressModel";
 import kit from "@/app/mock/mockKit.module.css";
 import styles from "./progress.module.css";
 

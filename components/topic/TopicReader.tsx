@@ -36,7 +36,8 @@ import { ChaptersSheet, ChaptersSheetButton } from "@/components/chapter/Chapter
 import { TocCard } from "@/components/chapter/TocCard";
 import { useActiveHeading } from "@/components/chapter/useActiveHeading";
 import { useChapterKeys } from "@/components/chapter/useChapterKeys";
-import type { SeriesCard, SeriesPart, TocItem } from "@/components/chapter/types";
+import type { TocItem } from "@/lib/headingToc";
+import type { SeriesCard, SeriesPart } from "@/lib/series";
 import type { BodySegment } from "@/lib/chapterIslands";
 import type { LevelId } from "@/content/types";
 

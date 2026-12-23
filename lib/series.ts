@@ -1,5 +1,4 @@
 import type { LevelId } from "@/content/types";
-import type { TocItem } from "@/lib/headingToc";
 
 export interface SeriesCard<Level extends string = LevelId> {
   id: string;
@@ -17,4 +16,7 @@ export interface SeriesPart<Level extends string = LevelId> {
   blurb?: string;
 }
 
-export type { TocItem };
+export interface CoverCard extends SeriesCard<LevelId> {
+  ready: boolean;
+  exercises: number;
+}
