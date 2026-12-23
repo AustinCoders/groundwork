@@ -1319,3 +1319,9 @@ setcustomvalidity
 unparseable
 htmlaria
 showmodal
+Preconnects
+htmlperf
+preconnected
+preconnects
+prerenderingchange
+speculationrules

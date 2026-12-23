@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { htmlPerformance } from "./html/html-performance";
 import { htmlAccessibilityDepth } from "./html/html-accessibility-depth";
 import { htmlConstraintValidation } from "./html/html-constraint-validation";
 import { htmlProgressiveEnhancement } from "./html/html-progressive-enhancement";
@@ -46,17 +47,7 @@ export const htmlNotes: NotesFile = {
     htmlConstraintValidation,
 
     htmlAccessibilityDepth,
-    {
-      id: "html-performance",
-      num: "A2",
-      title: "Performance",
-      short: "Performance",
-      levels: ["advanced"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlPerformance,
     {
       id: "html-responsive-images",
       num: "A3",

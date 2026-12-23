@@ -676,4 +676,48 @@ export const htmlSources: TopicSources = {
         "The products and services in scope, application from 28 June 2025, and the exemption of microenterprises that provide services.",
     },
   ],
+  "html-performance": [
+    {
+      label: "HTML Standard: link types",
+      url: "https://html.spec.whatwg.org/multipage/links.html#linkTypes",
+      kind: "spec",
+      backs:
+        "The preconnect, dns-prefetch, preload, modulepreload and prefetch link types, and the as and crossorigin attributes that preload matching depends on.",
+    },
+    {
+      label: "HTML Standard: lazy loading and fetch priority attributes",
+      url: "https://html.spec.whatwg.org/multipage/urls-and-fetching.html#lazy-loading-attributes",
+      kind: "spec",
+      backs:
+        "The loading attribute's lazy and eager states, lazy loading being skipped when scripting is disabled, and the fetchpriority attribute's high, low and auto states.",
+    },
+    {
+      label: "web.dev: Web Vitals",
+      url: "https://web.dev/articles/vitals",
+      kind: "docs",
+      backs:
+        "LCP, INP and CLS as the Core Web Vitals, their good and poor thresholds, and assessment at the 75th percentile of page loads split by mobile and desktop.",
+    },
+    {
+      label: "web.dev: Interaction to Next Paint (INP)",
+      url: "https://web.dev/articles/inp",
+      kind: "docs",
+      backs:
+        "How INP is measured across clicks, taps and key presses until the next paint, its 200 ms and 500 ms thresholds, and that it replaced FID as a Core Web Vital.",
+    },
+    {
+      label: "MDN: Speculation Rules API",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API",
+      kind: "docs",
+      backs:
+        "The speculationrules script type with prefetch and prerender rules, list and document sources, eagerness values, document.prerendering and the prerenderingchange event.",
+    },
+    {
+      label: "GoogleChrome/web-vitals library",
+      url: "https://github.com/GoogleChrome/web-vitals",
+      kind: "code",
+      backs:
+        "The onLCP, onINP and onCLS functions, the metric object's name, value, rating and id, and the attribution build that explains each value.",
+    },
+  ],
 };
