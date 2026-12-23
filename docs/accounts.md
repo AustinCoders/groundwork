@@ -45,8 +45,8 @@ function that signed-in users can call. It deletes only the caller (`auth.uid()`
    only a few messages an hour, so a stranger's sign-up fails with `email_address_not_authorized`. Use Resend, ZeptoMail
    or Brevo with a sender such as `no-reply@austincoders.com`, add the provider's SPF, DKIM and DMARC records to the
    domain, then raise the email limit under Authentication → Rate Limits.
-4. **Authentication → Sign In / Providers → Email:** keep **Confirm email** on. Set the minimum password length to 8 and
-   require letters and digits, matching the form. Turn on **Secure password change**.
+4. **Authentication → Sign In / Providers → Email:** keep **Confirm email** on. Set the minimum password length to 10 and
+   require lower case, upper case and digits, matching the form. Turn on **Secure password change**.
 5. **Google:** Google Cloud Console → APIs & Services → OAuth consent screen (app name Groundwork, support email, the
    privacy page `https://groundwork.austincoders.com/privacy`) → Credentials → OAuth client ID, type Web application,
    authorised redirect URI `https://wlyfdbfqwwqvfbfxmeay.supabase.co/auth/v1/callback`. Paste the client ID and secret
@@ -56,8 +56,8 @@ function that signed-in users can call. It deletes only the caller (`auth.uid()`
    Paste the client ID and a new client secret into Supabase → Providers → GitHub.
 7. **Email templates (optional but better):** in Authentication → Emails, add `{{ .Token }}` to the Magic Link template
    so the 6-digit code field in the dialog works as well as the link.
-8. **Later, before heavy traffic:** CAPTCHA under Attack Protection (Cloudflare Turnstile). It needs the widget in the
-   sign-up form and `challenges.cloudflare.com` in the Content-Security-Policy, so it is a separate change.
+8. **CAPTCHA:** the sign-in and sign-up forms already send a Cloudflare Turnstile token (`components/account/Captcha.tsx`).
+   Turn on CAPTCHA under Attack Protection with the Turnstile secret so Supabase checks it.
 
 ## Test it by hand after deploying
 

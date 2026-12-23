@@ -104,8 +104,7 @@ export default function PrivacyPage() {
           </p>
           <p>
             Messages go only between connections, or inside a study group. They are stored with the chat and only its
-            members can read them; you can delete your own, and every message is removed after 90 days. A whiteboard
-            opened from a chat is shared the same way and removed 180 days after its last change. If you report a
+            members can read them; you can delete your own, and every message is removed after 90 days. If you report a
             message, we read that message. A group&rsquo;s live classes keep the title, time, call link, recording link
             and who said they will come, for the group&rsquo;s members only.
           </p>
