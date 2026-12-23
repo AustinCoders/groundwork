@@ -1283,3 +1283,6 @@ itemcount
 microsyntaxes
 googlebot
 htmlhead
+focusables
+htmlland
+navs

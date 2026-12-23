@@ -8,6 +8,7 @@ const CONSOLE_BRIDGE =
   "['log','info','warn','error'].forEach(function(kind){var original=console[kind];console[kind]=function(){send(kind,arguments);return original.apply(console,arguments)}});" +
   "addEventListener('error',function(event){send('error',[event.message])});" +
   "addEventListener('submit',function(event){event.preventDefault();send('system',['The form was submitted (the preview does not send it anywhere).'])});" +
+  "document.addEventListener('click',function(event){var link=event.target instanceof Element?event.target.closest('a[href^=\"#\"]'):null;if(!link||event.defaultPrevented)return;event.preventDefault();location.hash=link.getAttribute('href')});" +
   "})();</script>";
 
 export function htmlPreviewDocument(markup: string): string {

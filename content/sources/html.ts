@@ -288,4 +288,48 @@ export const htmlSources: TopicSources = {
         "The og: properties written with the property attribute, the four basic properties og:title, og:type, og:image and og:url, and optional ones such as og:description and og:site_name.",
     },
   ],
+  "html-landmarks": [
+    {
+      label: "HTML Accessibility API Mappings (HTML-AAM)",
+      url: "https://www.w3.org/TR/html-aam-1.0/",
+      kind: "spec",
+      backs:
+        "How header, footer, main, nav, aside, section, form and search map to landmark roles, including the scoping of header and footer and the accessible-name conditions for section and form.",
+    },
+    {
+      label: "WAI-ARIA 1.2: Landmark roles",
+      url: "https://www.w3.org/TR/wai-aria-1.2/#landmark_roles",
+      kind: "spec",
+      backs:
+        "The landmark roles banner, complementary, contentinfo, form, main, navigation, region and search, and the guidance of at most one banner, contentinfo and main per document.",
+    },
+    {
+      label: "HTML Standard: the main element",
+      url: "https://html.spec.whatwg.org/multipage/grouping-content.html#the-main-element",
+      kind: "spec",
+      backs:
+        "A document must not have more than one main element without the hidden attribute, and a main element's ancestors are limited to html, body, div, an unnamed form and custom elements.",
+    },
+    {
+      label: "HTML Standard: the search element",
+      url: "https://html.spec.whatwg.org/multipage/grouping-content.html#the-search-element",
+      kind: "spec",
+      backs:
+        "The search element represents a part of a document containing form controls or other content for performing a search or filtering operation.",
+    },
+    {
+      label: "ARIA Authoring Practices: Landmark Regions",
+      url: "https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/",
+      kind: "docs",
+      backs:
+        "Landmarks identify the regions of a page; repeated landmarks of one role need unique labels; labels should not repeat the role name; all perceivable content should sit inside a landmark.",
+    },
+    {
+      label: "Understanding WCAG 2.2: Bypass Blocks",
+      url: "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html",
+      kind: "docs",
+      backs:
+        "Success criterion 2.4.1 (Level A) requires a way to bypass blocks repeated on multiple pages; skip links, landmarks and headings are among the ways to meet it.",
+    },
+  ],
 };

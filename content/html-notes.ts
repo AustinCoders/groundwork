@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { htmlLandmarks } from "./html/html-landmarks";
 import { htmlMetaHead } from "./html/html-meta-head";
 import { htmlAttributes } from "./html/html-attributes";
 import { htmlTables } from "./html/html-tables";
@@ -27,17 +28,7 @@ export const htmlNotes: NotesFile = {
     htmlAttributes,
     htmlMetaHead,
 
-    {
-      id: "html-landmarks",
-      num: "I1",
-      title: "Semantic landmarks & document outline",
-      short: "Landmarks",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlLandmarks,
     {
       id: "html-forms-depth",
       num: "I2",

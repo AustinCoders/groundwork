@@ -26,4 +26,8 @@ describe("the HTML try-block preview", () => {
   it("stops form submissions from leaving the preview", () => {
     expect(htmlPreviewDocument("<form></form>")).toContain("preventDefault");
   });
+
+  it("keeps in-page fragment links inside the preview", () => {
+    expect(htmlPreviewDocument('<a href="#main">Skip</a>')).toContain("location.hash");
+  });
 });
