@@ -1,3 +1,4 @@
+import { NO_ACCOUNTS, type Result } from "@/lib/account/rpc";
 import { connectAccount } from "@/lib/account/session";
 import { isPlainObject } from "@/lib/storage";
 import type { ResumeAnalysis } from "./types";
@@ -11,7 +12,7 @@ export interface SavedResume {
   createdAt: string;
 }
 
-export type StoreResult<T> = { ok: true; value: T } | { ok: false; error: string };
+export type StoreResult<T> = Result<T>;
 
 const MAX_MARKS = 600;
 
@@ -53,7 +54,7 @@ export function isAnalysis(value: unknown): value is ResumeAnalysis {
 
 export async function listResumes(): Promise<StoreResult<SavedResume[]>> {
   const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
+  if (!db) return { ok: false, error: NO_ACCOUNTS };
   const { data, error } = await db
     .from("resume_docs")
     .select("id, title, created_at")
@@ -72,7 +73,7 @@ export async function listResumes(): Promise<StoreResult<SavedResume[]>> {
 
 export async function openResume(id: string): Promise<StoreResult<{ analysis: ResumeAnalysis; marks: Marks }>> {
   const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
+  if (!db) return { ok: false, error: NO_ACCOUNTS };
   const { data, error } = await db.from("resume_docs").select("analysis, marks").eq("id", id).maybeSingle();
   if (error) return failure(error, "Could not open that resume.");
   if (!data || !isAnalysis(data.analysis)) return { ok: false, error: "That saved resume could not be read." };
@@ -81,7 +82,7 @@ export async function openResume(id: string): Promise<StoreResult<{ analysis: Re
 
 export async function saveResume(title: string, analysis: ResumeAnalysis): Promise<StoreResult<string>> {
   const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
+  if (!db) return { ok: false, error: NO_ACCOUNTS };
   const { data, error } = await db
     .from("resume_docs")
     .insert({ title: title.trim().slice(0, 120) || "Resume", analysis })
@@ -93,7 +94,7 @@ export async function saveResume(title: string, analysis: ResumeAnalysis): Promi
 
 export async function saveMarks(id: string, marks: Marks): Promise<StoreResult<null>> {
   const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
+  if (!db) return { ok: false, error: NO_ACCOUNTS };
   const { error } = await db
     .from("resume_docs")
     .update({ marks: readMarks(marks) })
@@ -103,14 +104,14 @@ export async function saveMarks(id: string, marks: Marks): Promise<StoreResult<n
 
 export async function updateAnalysis(id: string, analysis: ResumeAnalysis): Promise<StoreResult<null>> {
   const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
+  if (!db) return { ok: false, error: NO_ACCOUNTS };
   const { error } = await db.from("resume_docs").update({ analysis }).eq("id", id);
   return error ? failure(error, "Could not update the saved result.") : { ok: true, value: null };
 }
 
 export async function deleteResume(id: string): Promise<StoreResult<null>> {
   const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
+  if (!db) return { ok: false, error: NO_ACCOUNTS };
   const { error } = await db.from("resume_docs").delete().eq("id", id);
   return error ? failure(error, "Could not delete that resume.") : { ok: true, value: null };
 }

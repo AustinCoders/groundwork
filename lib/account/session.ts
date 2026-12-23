@@ -19,6 +19,7 @@ import {
 import { extrasToMetadata, readExtras, type EditableExtras, type ProfileExtras } from "@/lib/account/profileExtras";
 import { isSyncedKey } from "@/lib/account/syncRules";
 import { isPlainObject } from "@/lib/storage";
+import type { Result } from "./rpc";
 
 export type AccountStatus = "off" | "loading" | "out" | "in" | "verify";
 
@@ -66,7 +67,7 @@ export interface AccountState {
   photo: string | null;
 }
 
-export type Result<T = void> = { ok: true; value: T } | { ok: false; error: string };
+export type { Result };
 
 const SERVER_STATE: AccountState = {
   status: "loading",

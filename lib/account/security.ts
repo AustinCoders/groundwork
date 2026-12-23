@@ -1,5 +1,6 @@
 import { isPlainObject } from "@/lib/storage";
 import { friendlyAuthError } from "./errors";
+import { NO_ACCOUNTS, type Result } from "./rpc";
 import { connectAccount } from "./session";
 
 export type SecurityKind =
@@ -80,11 +81,9 @@ export function readActivity(value: unknown): SecurityActivity {
   return { sessions, events };
 }
 
-export async function loadSecurityActivity(): Promise<
-  { ok: true; value: SecurityActivity } | { ok: false; error: string }
-> {
+export async function loadSecurityActivity(): Promise<Result<SecurityActivity>> {
   const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
+  if (!db) return { ok: false, error: NO_ACCOUNTS };
   const { data, error } = await db.rpc("my_security_activity");
   if (error) {
     if (error.code === "PGRST202" || error.code === "42883") {
@@ -98,7 +97,7 @@ export async function loadSecurityActivity(): Promise<
 
 export async function endSession(id: string): Promise<{ ok: true } | { ok: false; error: string }> {
   const db = await connectAccount();
-  if (!db) return { ok: false, error: "Accounts are not available right now." };
+  if (!db) return { ok: false, error: NO_ACCOUNTS };
   const { data, error } = await db.rpc("end_my_session", { target: id });
   if (error) return { ok: false, error: friendlyAuthError(error) };
   if (data !== true) return { ok: false, error: "That device was already signed out." };
