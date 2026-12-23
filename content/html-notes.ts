@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { htmlWebComponentsIntro } from "./html/html-web-components-intro";
 import { htmlStructuredData } from "./html/html-structured-data";
 import { htmlEmbeddedContent } from "./html/html-embedded-content";
 import { htmlAccessibilityFundamentals } from "./html/html-accessibility-fundamentals";
@@ -36,17 +37,7 @@ export const htmlNotes: NotesFile = {
     htmlFormsDepth,
     htmlAccessibilityFundamentals,
     htmlEmbeddedContent,
-    {
-      id: "html-web-components-intro",
-      num: "I5",
-      title: "Web components (intro)",
-      short: "Web components intro",
-      levels: ["intermediate"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlWebComponentsIntro,
     htmlStructuredData,
     {
       id: "html-progressive-enhancement",

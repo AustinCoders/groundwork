@@ -1304,3 +1304,5 @@ frothers
 htmlsd
 sitewide
 spammy
+htmlwc
+slottables

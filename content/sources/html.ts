@@ -501,4 +501,47 @@ export const htmlSources: TopicSources = {
         "A script whose type is not a JavaScript MIME type or module is a data block that is not run, and restrictions on script content such as the text </script.",
     },
   ],
+  "html-web-components-intro": [
+    {
+      label: "HTML Standard: Custom elements",
+      url: "https://html.spec.whatwg.org/multipage/custom-elements.html",
+      kind: "spec",
+      backs:
+        "Valid custom element names and the reserved names, constructor requirements, lifecycle callbacks and observedAttributes, upgrades, whenDefined and customized built-ins.",
+    },
+    {
+      label: "HTML Standard: The template element",
+      url: "https://html.spec.whatwg.org/multipage/scripting.html#the-template-element",
+      kind: "spec",
+      backs: "Template contents held in a DocumentFragment owned by an inert document, and cloning them for use.",
+    },
+    {
+      label: "DOM Standard: Shadow trees and slots",
+      url: "https://dom.spec.whatwg.org/#shadow-trees",
+      kind: "spec",
+      backs:
+        "Shadow roots, open and closed modes, the elements attachShadow accepts, slottables, finding a slot by name, and slotchange.",
+    },
+    {
+      label: "DOM Standard: Dispatching events",
+      url: "https://dom.spec.whatwg.org/#concept-event-dispatch",
+      kind: "spec",
+      backs:
+        "The composed flag, retargeting of event.target across shadow boundaries, and composedPath hiding closed shadow trees.",
+    },
+    {
+      label: "CSS Scoping Module Level 1",
+      url: "https://www.w3.org/TR/css-scoping-1/",
+      kind: "spec",
+      backs:
+        "Selectors scoped to shadow trees, the :host pseudo-class, and outer-context rules winning over :host rules in the cascade.",
+    },
+    {
+      label: "MDN: Using custom elements",
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements",
+      kind: "docs",
+      backs:
+        "A guide to autonomous and customized built-in elements, the four lifecycle callbacks, and observedAttributes with examples.",
+    },
+  ],
 };
