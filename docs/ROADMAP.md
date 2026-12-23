@@ -247,6 +247,7 @@ Built on `develop`, not yet released. Release steps are in `docs/handoff.md`.
 | Faster phone home page                  | Done: welcome card after the first scroll on phones, menu drawer split into its own chunk                                                                                  |
 | Certificates                            | Done: `/certificates` and `/certificate/<code>`; needs migration `20261222200000_certificates`. Track chapter lists live in `cert_tracks`; re-seed them when a track grows |
 | Git sandbox                             | Done: a terminal and commit graph on a simulated repository (`lib/play/git/`), 10 scenarios, embedded as `data-play="git-…"` in the Rebase and Undoing anything chapters   |
+| Certificate table grants                | Open: revoke the default `anon` and `authenticated` grants on `cert_tracks` and `certificates` in a new migration; see `tests/db/`                                         |
 | React quiz answer lengths               | Open: in 37 of 42 React questions the right answer is the longest choice; rebalance like the new banks                                                                     |
 
 ---
