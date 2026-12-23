@@ -36,6 +36,7 @@ Two branches live forever. Everything else is short-lived and starts from `devel
 - Commits are authored as akshataustin. No co-author trailers.
 - Never commit secrets, `.env.local`, build output, `public/wasm/` copies or editor files.
 - The pre-commit hook runs eslint, prettier and the spell checker on staged files; the pre-push hook runs the comments check. Do not skip hooks.
+- The pre-push hook prunes old Vercel deployments only when asked: `GW_VERCEL_CLEANUP=1 git push` dispatches the `vercel-cleanup` workflow first. Without the variable it skips at once, because the cleanup can delete the `develop` preview and older production deployments.
 
 ## 4. Pull requests and review
 

@@ -54,7 +54,12 @@ npm run check   # typecheck + lint + format + spelling + tests
 Or individually: `npm run typecheck`, `npm run lint`, `npm run comments`, `npm run format:check`,
 `npm run spell`, `npm test`. GitHub Actions runs `npm audit --omit=dev --audit-level=moderate` and `npm run check`, then `npm run build` and `npm run test:e2e` (a small browser smoke spec), on every pull request and on every push to `main`, `develop` or a `feature/`, `fix/`, `chore/`, `refactor/` or `test/` branch (`.github/workflows/check.yml`). Run them locally before you push too.
 
-A pre-commit hook runs eslint, prettier and the spell checker over staged files only; a pre-push hook runs the comments check.
+The git hooks live in `.husky/`. The pre-commit hook runs `lint-staged` over staged files only: eslint and prettier
+for `.ts`, `.tsx` and `.mjs`, prettier for CSS, Markdown, JSON, HTML, YAML and `.mts`, and the spell checker for every
+staged file. The pre-push hook runs `npm run comments`, then `scripts/pre-push-cleanup.mjs`, which does nothing unless
+you ask for it: `GW_VERCEL_CLEANUP=1 git push` dispatches the `vercel-cleanup` workflow and waits for it before the
+push goes out. Without the variable it prints one line and the push goes ahead at once, because the cleanup can delete
+the `develop` preview and older production deployments.
 
 ## Branches and releases
 

@@ -10,6 +10,10 @@ const WAIT_SECONDS = Number(process.env.VERCEL_CLEANUP_WAIT_SECONDS || 120);
 const POLL_MS = 3000;
 const ZERO_SHA = /^0+$/;
 
+export function cleanupRequested(env) {
+  return env.GW_VERCEL_CLEANUP === "1" && !env.CI;
+}
+
 export function pushesSomething(stdin) {
   const refs = stdin
     .split("\n")
@@ -65,7 +69,9 @@ async function waitFor(runId) {
 }
 
 export async function main(stdin = readFileSync(0, "utf8")) {
-  if (process.env.SKIP_VERCEL_CLEANUP === "1" || process.env.CI) return;
+  if (!cleanupRequested(process.env)) {
+    return say("skipped; to prune old Vercel deployments before a push, run `GW_VERCEL_CLEANUP=1 git push`");
+  }
   if (!pushesSomething(stdin)) return;
 
   const auth = gh(["auth", "status"]);

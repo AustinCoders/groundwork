@@ -1,10 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { cleanedRecently, pushesSomething, runIdFrom } from "../scripts/pre-push-cleanup.mjs";
+import { cleanedRecently, cleanupRequested, pushesSomething, runIdFrom } from "../scripts/pre-push-cleanup.mjs";
 
 const SHA = "a".repeat(40);
 const ZERO = "0".repeat(40);
 
 describe("the push hook that prunes Vercel deployments first", () => {
+  it("runs only when GW_VERCEL_CLEANUP=1 is set, and never in CI", () => {
+    expect(cleanupRequested({})).toBe(false);
+    expect(cleanupRequested({ GW_VERCEL_CLEANUP: "0" })).toBe(false);
+    expect(cleanupRequested({ GW_VERCEL_CLEANUP: "true" })).toBe(false);
+    expect(cleanupRequested({ GW_VERCEL_CLEANUP: "1" })).toBe(true);
+    expect(cleanupRequested({ GW_VERCEL_CLEANUP: "1", CI: "true" })).toBe(false);
+  });
+
   it("runs for a normal push and for a new branch", () => {
     expect(pushesSomething(`refs/heads/main ${SHA} refs/heads/main ${SHA}\n`)).toBe(true);
     expect(pushesSomething(`refs/heads/new ${SHA} refs/heads/new ${ZERO}\n`)).toBe(true);
