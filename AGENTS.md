@@ -23,8 +23,8 @@ A free study site for JavaScript and interview prep: notes, runnable exercises, 
 
 ## Running and verifying
 
-- Use Node 24 (`.nvmrc`): the default shell here is Node 22, so prefix commands with `PATH=~/.nvm/versions/node/v24.14.1/bin:$PATH`.
-- GitHub Actions (`.github/workflows/check.yml`) runs `npm run check`, the build and the e2e spec on every pull request and push to `main` or `develop`; still run them locally before pushing. `npm run check` (typecheck, lint, comments, format, spell, unit tests) skips the build and e2e. `npm run build` then `npm run test:e2e` runs the one small Playwright smoke spec (29 tests, about two minutes) against the production build on port 3100.
+- Use Node 24 (`.nvmrc`). If the shell's default Node is older, put a Node 24 install first on `PATH` before running any npm command.
+- GitHub Actions (`.github/workflows/check.yml`) runs `npm run check`, the build and the e2e spec on every pull request and push to `main` or `develop`; still run them locally before pushing. `npm run check` (typecheck, lint, comments, format, spell, unit tests) skips the build and e2e. `npm run build` then `npm run test:e2e` runs the one small Playwright smoke spec (31 tests, about two minutes) against the production build on port 3100.
 - The unit tests (`npm test`) carry most of the checking, including `tests/claims.test.ts` (numbers in the "How this is built" chapters) and the contrast and theme tests. The old browser suite (axe in nine themes, composition probes, per-page specs) was cut; layout, focus and hydration on the pages it covered are checked by looking.
 - Lighthouse budgets (`.lighthouserc.json`) run only on request: `npm run build && npm run test:perf`.
 - Tip: pushing a branch makes Vercel build a preview; its commit status `Vercel` shows whether it built, and it links the preview URL to open.
