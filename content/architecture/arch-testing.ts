@@ -19,8 +19,10 @@ export const archTesting: Chapter = {
 <li><strong>Playwright</strong> in a real browser, against a production build: one small smoke spec.</li>
 </ul>
 <p>
-  A GitHub workflow, <code>.github/workflows/check.yml</code>, runs <code>npm run check</code> on every pull request
-  and every push to <code>main</code>, then the production build and the smoke spec described below. An earlier, larger
+  A GitHub workflow, <code>.github/workflows/check.yml</code>, runs <code>npm audit</code> over the production
+  dependencies and <code>npm run check</code> on every pull request and on every push to <code>main</code>,
+  <code>develop</code> or a <code>feature/</code>, <code>fix/</code>, <code>chore/</code>, <code>refactor/</code> or
+  <code>test/</code> branch, then the production build and the smoke spec described below. An earlier, larger
   workflow ran about 570 browser tests and Lighthouse; it was removed, and the browser suite was cut to the smoke spec.
   Lighthouse still runs only by hand. The test counts in this chapter are counted from the
   working tree of the branch it was last edited on.
@@ -118,11 +120,12 @@ export const archTesting: Chapter = {
 </p>
 <ul>
 <li>ESLint with fixes, then Prettier, for <code>.ts</code>, <code>.tsx</code> and <code>.mjs</code></li>
-<li>Prettier for CSS, Markdown and JSON</li>
+<li>Prettier for CSS, Markdown, JSON, HTML, YAML and <code>.mts</code></li>
 <li>cspell for every staged file, whatever its type</li>
 </ul>
 <p>
-  <code>.husky/pre-push</code> runs <code>npm run comments</code>. This project keeps its source free
+  <code>.husky/pre-push</code> runs <code>npm run comments</code>, then a script that prunes old Vercel deployments
+  only when the push is started with <code>GW_VERCEL_CLEANUP=1</code>. This project keeps its source free
   of comments, and <code>scripts/comments.mjs</code> enforces that:
 </p>
 <ul>
@@ -135,16 +138,19 @@ export const archTesting: Chapter = {
   Five unit tests cover the checker.
 </p>
 <div class="bx is-ref">
-<span class="ttl">The rule has one door</span>
+<span class="ttl">The rule has two doors</span>
 <p>
   The check runs in the pre-push hook and in <code>npm run check</code>. A push with
-  <code>--no-verify</code>, or a commit made in the GitHub web editor, skips the hook, and nothing else runs it.
+  <code>--no-verify</code>, or a commit made in the GitHub web editor, skips the hook; CI still runs
+  <code>npm run check</code> on that push, but only after the commit is already on GitHub.
 </p>
 </div>
 
 <h3>What runs, and when</h3>
 <p>
-  Nothing here runs by itself except the two git hooks. The rest are commands the author runs.
+  On the author's machine nothing runs by itself except the two git hooks. On GitHub, <code>check.yml</code> runs the
+  first three commands below on every pull request and every push to a working branch, <code>develop</code> or
+  <code>main</code>. Lighthouse runs only when someone asks.
 </p>
 <div class="table-scroll"><table>
 <thead><tr><th>Command</th><th>What it runs</th></tr></thead>
@@ -166,7 +172,9 @@ export const archTesting: Chapter = {
 
 <h3>What the Dependabot runs showed</h3>
 <p>
-  The failed runs on Dependabot's pull requests, from when CI still ran, show each layer doing its job. Those pull requests now get no automatic check at all:
+  The failed runs on Dependabot's pull requests show each layer doing its job. Dependabot version updates were turned
+  off on 22 December 2026; dependencies are now updated by hand on a <code>chore/</code> branch, and that branch is
+  checked by CI like any other push:
 </p>
 <ul>
 <li>
