@@ -28,7 +28,7 @@ export const archTesting: Chapter = {
   working tree of the branch it was last edited on.
 </p>
 
-<h3>Unit tests: 125 files</h3>
+<h3>Unit tests: 129 files</h3>
 <p>
   <code>vitest.config.mts</code> collects <code>tests/**/*.test.ts</code> and runs them in a Node
   environment with no DOM. No React component is mounted in a unit test. Two files render to static markup instead:
@@ -50,6 +50,7 @@ export const archTesting: Chapter = {
 <tr><td>System Design</td><td><code>system-design-*</code>: 3</td><td>278</td><td>The practice pools, the chapter quality rules and the design drills</td></tr>
 <tr><td>Themes</td><td><code>theme-roles</code>, <code>theme-contract</code>, <code>contrast</code>: 3</td><td>540</td><td>Role tokens instead of fixed colours in every stylesheet, a complete block for every theme, and the contrast of text and role colours in all nine</td></tr>
 <tr><td>Accounts</td><td><code>account-*</code>, <code>profile-*</code>, <code>backup-codes</code>: 6</td><td>76</td><td>Sign-in, the profile, the sync merge rules and the backup codes</td></tr>
+<tr><td>Database</td><td><code>db/*</code>: 4</td><td>87</td><td>Every Supabase migration applied in order to PGlite, row-level security and grants checked in the catalog, and the access rules for accounts, chat and certificates acted out as anon, two users and the service role</td></tr>
 <tr><td>Everything else</td><td>73</td><td>1,147</td><td>Content integrity, the site's claims about itself, SEO, the search budget, the privacy page, the playground's runtimes, the comment checker, the push hook and the rest</td></tr>
 </tbody>
 </table></div>

@@ -14,8 +14,31 @@ it did before accounts existed: no sign-in button, and the login-only views stay
 | Client code      | `lib/account/` (config, lazy client, session store, sync engine, merge rules, error text)                                                                                                                                        |
 | UI               | `components/account/` (sign-in dialog, menu chip, sign-in gate), `app/account` (profile, sync, data, sign out, delete), `app/auth/callback` (OAuth, email links, password reset)                                                 |
 | Login-only views | `/progress`, `/review`, the mock interview's readiness board, the whiteboard's saved-boards list                                                                                                                                 |
-| Tests            | `tests/account-sync.test.ts` (merge rules, redirects, form checks), `tests/account-sync-engine.test.ts` (push, pull, paging, queue, user switch); RLS was checked against the migration in PGlite with an emulated `auth` schema |
+| Tests            | `tests/account-sync.test.ts` (merge rules, redirects, form checks), `tests/account-sync-engine.test.ts` (push, pull, paging, queue, user switch), `tests/db/` (all the migrations and their access rules, in PGlite; read below) |
 | Database types   | `lib/account/database.types.ts`, generated from the production schema; regenerate it after each production migration (Supabase CLI `supabase gen types typescript` or the MCP tool)                                              |
+
+## Database tests
+
+`tests/db/` applies every file in `supabase/migrations/` in order to a fresh PGlite database (Postgres compiled to
+WebAssembly, so no Docker or local Postgres is needed) and tests the access rules against it. `tests/db/harness.ts`
+boots the database and acts as `anon`, as a signed-in user (with `aal1` or `aal2`) or as `service_role` by setting the
+role and `request.jwt.claims` as the Supabase Data API does. `tests/db/supabase-stubs.ts` holds the stand-ins: the roles,
+Supabase's default grants in `public`, `auth.users`, `auth.identities`, `auth.sessions`, `auth.mfa_factors`,
+`auth.uid()` and `auth.jwt()`, the `storage` tables and `storage.foldername()`, `vault.decrypted_secrets`,
+`realtime.messages` and `realtime.topic()`, and small `pg_cron` and `pg_net` extensions that only record calls.
+`pgcrypto` is the real extension.
+
+- Run them with `npm test` (they are part of `npm run check` and CI) or alone with `npx vitest run tests/db`.
+- `catalog.test.ts`: every migration applies in order, every table has RLS, no table grant to `anon` or
+  `authenticated` lacks a policy, every function sets `search_path = ''`, nothing is executable by `public` beyond a
+  reviewed list, and `anon` can execute exactly the pinned allow-list.
+- `account.test.ts`, `chat.test.ts` and `certificates.test.ts`: `user_state`, profiles, the second step, avatars,
+  chat, blocks, live boards, network privacy and certificates, acting as `anon`, several users and `service_role`.
+- Each new migration needs tests here before it is applied to production. A new grant to `anon` fails the allow-list
+  test until it is reviewed and added.
+- Not covered by PGlite: the real Supabase Auth service and its JWTs, Storage's HTTP API (size and type limits),
+  Realtime delivery, cron actually running jobs, and `pg_net` making requests. PGlite also runs a newer Postgres than
+  production, so check version-sensitive SQL on a Supabase branch.
 
 The Supabase security advisor currently reports three kinds of finding:
 
