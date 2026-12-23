@@ -632,4 +632,48 @@ export const htmlSources: TopicSources = {
         "Client-side validation can be bypassed by an attacker, so every input must also be validated on the server, with allow-list rules where possible.",
     },
   ],
+  "html-accessibility-depth": [
+    {
+      label: "W3C: Accessible Rich Internet Applications (WAI-ARIA) 1.2",
+      url: "https://www.w3.org/TR/wai-aria-1.2/",
+      kind: "spec",
+      backs:
+        "Role families and abstract roles, states versus properties and their value types, required context and owned roles, children presentational, and the live region attributes and implicit values of status and alert.",
+    },
+    {
+      label: "W3C: ARIA Authoring Practices Guide, patterns",
+      url: "https://www.w3.org/WAI/ARIA/apg/patterns/",
+      kind: "docs",
+      backs:
+        "The keyboard models used here: disclosure, tabs with automatic or manual activation, menu button and menu, combobox, and modal dialog, plus roving tabindex and aria-activedescendant.",
+    },
+    {
+      label: "HTML Standard: the dialog element",
+      url: "https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element",
+      kind: "spec",
+      backs:
+        "showModal and show, the top layer, blocking the rest of the document, the dialog focusing steps, cancel on Escape, returnValue, and focus returning to the previously focused element on close.",
+    },
+    {
+      label: "W3C: Web Content Accessibility Guidelines (WCAG) 2.2",
+      url: "https://www.w3.org/TR/WCAG22/",
+      kind: "spec",
+      backs:
+        "The criteria cited: 2.1.2 No Keyboard Trap, 4.1.3 Status Messages, 3.3.1 Error Identification, 2.2.2 Pause, Stop, Hide, 2.3.1 Three Flashes and 2.3.3 Animation from Interactions.",
+    },
+    {
+      label: "W3C: Media Queries Level 5, user preference media features",
+      url: "https://www.w3.org/TR/mediaqueries-5/#mf-user-preferences",
+      kind: "spec",
+      backs:
+        "The prefers-reduced-motion, prefers-contrast, prefers-color-scheme and forced-colors media features that pages and matchMedia can query.",
+    },
+    {
+      label: "EUR-Lex: Directive (EU) 2019/882, the European Accessibility Act",
+      url: "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+      kind: "spec",
+      backs:
+        "The products and services in scope, application from 28 June 2025, and the exemption of microenterprises that provide services.",
+    },
+  ],
 };
