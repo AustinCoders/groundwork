@@ -9,3 +9,5 @@ package-lock.json
 content/interview-data.ts
 content/practice/
 
+# The roadmap page rebuilds its own HTML each time it is saved from the page, so formatting would not last.
+docs/roadmap.html
