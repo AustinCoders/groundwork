@@ -16,7 +16,7 @@ import {
   type Confidence,
   type DayCount,
   type TopicRow,
-} from "./progressModel";
+} from "@/lib/progressModel";
 import kit from "@/app/mock/mockKit.module.css";
 import styles from "./bands.module.css";
 

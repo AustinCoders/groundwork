@@ -23,7 +23,7 @@ import {
   topicKit,
 } from "@/components/topic/TopicKit";
 import { TodayBand } from "@/app/progress/PlanBands";
-import { DEFAULT_STATS } from "@/app/progress/progressModel";
+import { DEFAULT_STATS } from "@/lib/progressModel";
 import { loadUnreadChats } from "@/lib/account/chat";
 import { loadClasses } from "@/lib/account/groupClasses";
 import { loadGroups, loadNotes, loadPeers, type PeerMock } from "@/lib/account/social";

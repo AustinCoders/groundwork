@@ -17,7 +17,7 @@ import {
   XP_PER,
   type DayCount,
   type TopicTrack,
-} from "@/app/progress/progressModel";
+} from "@/lib/progressModel";
 import { BADGES, computeStats, earnedBadges, type Stats } from "@/lib/gamification";
 
 const ZERO: Stats = {

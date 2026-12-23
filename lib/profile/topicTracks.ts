@@ -1,4 +1,4 @@
-import type { TopicTrack } from "@/app/progress/progressModel";
+import type { TopicTrack } from "@/lib/progressModel";
 import { GIT_CHAPTERS } from "@/content/git-body";
 import { chapterMetas, topics } from "@/lib/content";
 import { GIT_PROGRESS_PREFIX } from "@/lib/gitSeries";

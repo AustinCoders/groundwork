@@ -31,9 +31,9 @@ import {
   topicRows,
   type DayCount,
   type TopicTrack,
-} from "./progressModel";
+} from "@/lib/progressModel";
 
-export type { TopicTrack } from "./progressModel";
+export type { TopicTrack } from "@/lib/progressModel";
 
 const LINKS = [
   { href: "/review", label: "Review" },
