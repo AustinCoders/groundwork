@@ -102,21 +102,21 @@ export const archHealth: Chapter = {
   downloads all of it, and nothing tells you which rules are dead.
 </p>
 <p>
-  <strong>The three big components</strong> each hold a whole feature in one file:
+  <strong>The two big components</strong> each hold a whole feature in one file:
 </p>
 <div class="table-scroll"><table>
 <thead><tr><th>Component</th><th>Lines</th><th><code>useState</code></th><th><code>useEffect</code></th><th><code>useRef</code></th></tr></thead>
 <tbody>
 <tr><td><code>app/whiteboard/Board.tsx</code></td><td>1,993</td><td>25</td><td>17</td><td>24</td></tr>
-<tr><td><code>components/practice/PracticeWorkspace.tsx</code></td><td>1,825</td><td>26</td><td>8</td><td>15</td></tr>
 <tr><td><code>components/practice/CodeEditor.tsx</code></td><td>1,118</td><td>22</td><td>8</td><td>13</td></tr>
 </tbody>
 </table></div>
 <p>
-  None of them has a unit test, and the browser smoke spec only touches the playground. A refactor of them is verified by
+  Neither has a unit test, and the browser smoke spec only touches the playground. A refactor of them is verified by
   hand. The pure parts have already been pulled out and are
-  tested: <code>lib/whiteboard/model.ts</code> is 695 lines under 17 tests. The next useful split is
-  the same move for the playground's file and run state.
+  tested: <code>lib/whiteboard/model.ts</code> is 695 lines under 17 tests. <code>PracticeWorkspace.tsx</code>,
+  once 1,847 lines, took the same move: its pure logic is in <code>lib/practice/</code> under unit tests, and the
+  rest is hooks and panels beside it.
 </p>
 
 <h3>3. Duplication</h3>
