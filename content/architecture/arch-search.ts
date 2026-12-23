@@ -19,13 +19,14 @@ export const archSearch: Chapter = {
 <div class="table-scroll"><table>
 <thead><tr><th>Index</th><th>Route</th><th>One row per</th><th>Row holds</th></tr></thead>
 <tbody>
-<tr><td>Per topic, 20 of them</td><td><code>app/{topic}/search-index.json/route.ts</code></td><td>Chapter in that topic, outlines included</td><td><code>id</code>, and <code>text</code>: the chapter's visible words, compacted</td></tr>
+<tr><td>Per topic, 20 of them</td><td><code>app/[topic]/search-index.json/route.ts</code></td><td>Chapter in that topic, outlines included</td><td><code>id</code>, and <code>text</code>: the chapter's visible words, compacted</td></tr>
 <tr><td>Global, one</td><td><code>app/search-index.json/route.ts</code></td><td>Written chapter in every topic that has levels</td><td><code>id</code>, <code>topicId</code>, <code>topicName</code>, <code>href</code>, <code>num</code>, <code>short</code>, and <code>text</code>: title, short name, subtitle and topic name</td></tr>
 </tbody>
 </table></div>
 <p>
-  Each per-topic route is five lines long. It declares <code>dynamic = "force-static"</code> and
-  returns <code>searchIndexResponse(topicId)</code> from <code>components/reader/searchIndex.ts</code>.
+  One shared route serves every topic's index; a few topics with their own folders keep a copy. It
+  declares <code>dynamic = "force-static"</code> and returns
+  <code>searchIndexResponse(topicId)</code> from <code>components/reader/searchIndex.ts</code>.
   <code>force-static</code> makes the build call the handler once and store the body. In production
   the file is served like any other static asset, and no code runs.
 </p>
