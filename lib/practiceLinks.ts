@@ -1,5 +1,23 @@
 import { chapterMetas, notesHref, topics } from "@/lib/content";
-import type { ChapterLink } from "@/app/practice/PracticeClient";
+
+export interface ChapterLink {
+  id: string;
+  num: string;
+  short: string;
+  href: string;
+  topic: { name: string; href: string };
+}
+
+export interface NeighbourLink {
+  id: string;
+  title: string;
+}
+
+export interface AskedAtLink {
+  company: string;
+  href: string;
+  title: string;
+}
 
 export function practiceChapterLinks(): Record<string, ChapterLink> {
   const links: Record<string, ChapterLink> = {};

@@ -52,7 +52,7 @@ import { run as runnerRun, transpileTS, type RunnerOutputEntry, type RunnerTestR
 import { runSQL } from "@/lib/sqlRunner";
 import { isSoundEnabled, playSolvedDing, setSoundEnabled } from "@/lib/sound";
 import { code as codeStore, progress, store } from "@/lib/storage";
-import type { ChapterLink, NeighbourLink } from "@/app/practice/PracticeClient";
+import type { ChapterLink, NeighbourLink } from "@/lib/practiceLinks";
 import { problemHref } from "@/lib/problemHref";
 import styles from "./workbench.module.css";
 
