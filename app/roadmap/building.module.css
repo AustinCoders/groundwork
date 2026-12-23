@@ -318,7 +318,8 @@
   pointer-events: none;
 }
 
-.crane path {
+.crane path,
+.stairs path {
   fill: none;
   stroke: var(--ink);
   stroke-width: 3;
@@ -353,14 +354,6 @@
 .stairs[data-side="left"] {
   left: -46px;
   transform: scaleX(-1);
-}
-
-.stairs path {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .roof {

@@ -899,13 +899,7 @@
   min-height: 0;
 }
 
-.keepLeft {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-
+.keepLeft,
 .keepRight {
   display: flex;
   flex-direction: column;

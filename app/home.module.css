@@ -1061,29 +1061,6 @@
 }
 
 @media (max-width: 720px) {
-  .heroStats {
-    grid-template-columns: repeat(2, auto);
-  }
-
-  .art {
-    height: auto;
-    min-height: 0;
-  }
-
-  .paperNote,
-  .paperRound,
-  .xp,
-  .doodleNote,
-  .doodleArrow,
-  .doodleStar {
-    display: none;
-  }
-
-  .paperCode {
-    position: relative;
-    width: 100%;
-    rotate: 0deg;
-  }
 }
 
 .btn:focus-visible,

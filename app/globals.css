@@ -1239,10 +1239,6 @@ li::marker {
   color: var(--pencil);
 }
 
-.setgroup__title::after {
-  content: none;
-}
-
 .setrow {
   display: flex;
   align-items: center;
@@ -2260,10 +2256,6 @@ figcaption code,
   margin: 10px 0;
 }
 
-.setgroup__title::after {
-  content: none;
-}
-
 .tone-yes {
   background: var(--dg-box-green);
   color: color-mix(in srgb, var(--green) 65%, var(--ink));
@@ -3174,10 +3166,6 @@ span.tone-bad {
   font-size: 12.5px;
   color: var(--pencil);
   margin-top: 8px;
-}
-
-.setgroup__title::after {
-  content: none;
 }
 
 @media (max-width: 720px) {
@@ -5347,12 +5335,6 @@ html[data-splash="out"] .gw-splash__card {
   .ed__problems {
     min-height: 36px;
     padding: 4px 8px;
-  }
-
-  .ed__status .ed__len,
-  .ed__status .ed__hint,
-  .ed__status .ed__meta {
-    display: none;
   }
 }
 
