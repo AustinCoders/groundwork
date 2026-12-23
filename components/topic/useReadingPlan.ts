@@ -23,7 +23,7 @@ const BUDGET_KEY = "jsnotes:reading-budget";
 export const BUDGET_STEPS = [10, 20, 30, 45, 60, 90];
 const DEFAULT_BUDGET = 30;
 
-export function useReadingPlan(stations: Station[], topicId: string, completion?: Completion) {
+export function useReadingPlan(stations: Station[], completion?: Completion) {
   const mounted = useMounted();
   const savedBudget = useClientValue(() => {
     const value = store.get<unknown>(BUDGET_KEY, DEFAULT_BUDGET);

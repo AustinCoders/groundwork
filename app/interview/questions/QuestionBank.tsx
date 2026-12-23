@@ -199,10 +199,9 @@ export function QuestionBank({
 
   useEffect(() => {
     const f = new URLSearchParams(window.location.search).get("filter");
-    if (f === "shaky") {
-      const id = requestAnimationFrame(() => setStatus("shaky"));
-      return () => cancelAnimationFrame(id);
-    }
+    if (f !== "shaky") return;
+    const id = requestAnimationFrame(() => setStatus("shaky"));
+    return () => cancelAnimationFrame(id);
   }, []);
 
   const index = useMemo(
