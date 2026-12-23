@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { SYNC_META_KEY } from "@/lib/account/config";
+import type { Database, Json, Tables, TablesInsert } from "@/lib/account/database.types";
 import { MAX_SYNCED_CHARS, isSyncedKey, mergeValues, sameJson, syncStrategy, type Side } from "@/lib/account/syncRules";
 import { announceStoredChanges, isPlainObject } from "@/lib/storage";
 
@@ -18,21 +19,20 @@ interface SyncMeta {
   pulledAt: number;
 }
 
-interface RemoteRow {
-  key: string;
-  value: unknown;
-  client_at: number;
-}
+type AccountDb = SupabaseClient<Database>;
+
+type RemoteRow = Pick<Tables<"user_state">, "key" | "value" | "client_at">;
 
 const SCAN_EVERY_MS = 5000;
 const PULL_AFTER_MS = 60_000;
 const PAGE = 1000;
 const BATCH = 50;
 
-let client: SupabaseClient | null = null;
+let client: AccountDb | null = null;
 let userId: string | null = null;
 let timer: ReturnType<typeof setInterval> | null = null;
 let queue: Promise<void> = Promise.resolve();
+let primed = false;
 const lastSeen = new Map<string, string>();
 const dirty = new Set<string>();
 const rejected = new Set<string>();
@@ -99,7 +99,7 @@ function readRaw(key: string): string | null {
   }
 }
 
-function parse(raw: string | null): { ok: true; value: unknown } | { ok: false } {
+function parse(raw: string | null): { ok: true; value: Json } | { ok: false } {
   if (raw === null) return { ok: false };
   try {
     return { ok: true, value: JSON.parse(raw) };
@@ -118,7 +118,7 @@ function describe(error: unknown): string {
   return error instanceof Error ? error.message : "Sync failed";
 }
 
-async function fetchRemote(db: SupabaseClient): Promise<RemoteRow[]> {
+async function fetchRemote(db: AccountDb): Promise<RemoteRow[]> {
   const rows: RemoteRow[] = [];
   for (let from = 0; from < 10 * PAGE; from += PAGE) {
     const { data, error } = await db
@@ -127,21 +127,21 @@ async function fetchRemote(db: SupabaseClient): Promise<RemoteRow[]> {
       .order("key")
       .range(from, from + PAGE - 1);
     if (error) throw error;
-    const page = (data ?? []) as RemoteRow[];
+    const page = data ?? [];
     rows.push(...page);
     if (page.length < PAGE) break;
   }
   return rows;
 }
 
-async function pushKeys(db: SupabaseClient, user: string, keys: string[], meta: SyncMeta): Promise<void> {
-  const rows: { user_id: string; key: string; value: unknown; client_at: number }[] = [];
+async function pushKeys(db: AccountDb, user: string, keys: string[], meta: SyncMeta): Promise<void> {
+  const rows: TablesInsert<"user_state">[] = [];
   for (const key of keys) {
     if (rejected.has(key)) continue;
     const raw = readRaw(key);
     if (raw === null || raw.length > MAX_SYNCED_CHARS) continue;
     const parsed = parse(raw);
-    if (!parsed.ok || parsed.value === undefined) continue;
+    if (!parsed.ok || parsed.value === undefined || parsed.value === null) continue;
     const at = meta.at[key] ?? Date.now();
     meta.at[key] = at;
     rows.push({ user_id: user, key, value: parsed.value, client_at: Math.floor(at) });
@@ -180,7 +180,7 @@ function removeLocal(key: string) {
   } catch {}
 }
 
-async function pull(db: SupabaseClient, user: string): Promise<void> {
+async function pull(db: AccountDb, user: string): Promise<void> {
   const meta = readMeta();
   const foreign = meta.user !== null && meta.user !== user;
   if (foreign) meta.at = {};
@@ -221,6 +221,7 @@ async function pull(db: SupabaseClient, user: string): Promise<void> {
     lastSeen.set(key, readRaw(key) ?? mergedRaw);
     dirty.delete(key);
   }
+  primed = true;
   meta.pulledAt = Date.now();
   writeMeta(meta);
   if (toPush.length) await pushKeys(db, user, toPush, meta);
@@ -235,7 +236,9 @@ function scan(): string[] {
   for (const key of localKeys()) {
     const raw = readRaw(key);
     if (raw === null) continue;
-    if (lastSeen.get(key) !== raw) {
+    const seen = lastSeen.get(key);
+    if (seen === undefined && !primed) continue;
+    if (seen !== raw) {
       lastSeen.set(key, raw);
       meta.at[key] = now;
       dirty.add(key);
@@ -307,11 +310,12 @@ function onPageHide() {
   void flush();
 }
 
-export function startSync(db: SupabaseClient, user: string): Promise<void> {
+export function startSync(db: AccountDb, user: string): Promise<void> {
   if (client === db && userId === user && timer !== null) return queue;
   stopSync();
   client = db;
   userId = user;
+  primed = false;
   lastSeen.clear();
   dirty.clear();
   rejected.clear();
@@ -350,7 +354,7 @@ export function forgetDeviceCopy(): void {
   announceStoredChanges(keys);
 }
 
-export async function eraseAccountCopy(db: SupabaseClient, user: string): Promise<void> {
+export async function eraseAccountCopy(db: AccountDb, user: string): Promise<void> {
   await serial(async () => {
     const { error } = await db.from("user_state").delete().eq("user_id", user);
     if (error) throw error;

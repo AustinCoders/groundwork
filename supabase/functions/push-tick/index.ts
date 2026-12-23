@@ -1,5 +1,5 @@
 import webpush from "npm:web-push@3.6.7";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { checkCronSecret, serviceClient } from "../_shared/cron.ts";
 
 interface Job {
   endpoint: string;
@@ -11,16 +11,12 @@ interface Job {
   tag: string;
 }
 
-const env = (name: string): string => Deno.env.get(name) ?? "";
-
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("Use POST", { status: 405 });
-  const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
-  const { data: config, error: configError } = await db.rpc("push_config");
-  const keys = (config ?? {}) as Partial<Record<"tick" | "public" | "private" | "subject", string>>;
-  if (configError || !keys.tick || req.headers.get("x-push-secret") !== keys.tick) {
-    return new Response("Forbidden", { status: 403 });
-  }
+  const db = serviceClient();
+  const access = await checkCronSecret(req, db);
+  if (!access.ok) return access.response;
+  const keys = access.config;
   if (!keys.public || !keys.private) return new Response("Push keys missing", { status: 500 });
   webpush.setVapidDetails(keys.subject ?? "mailto:help@austincoders.com", keys.public, keys.private);
 

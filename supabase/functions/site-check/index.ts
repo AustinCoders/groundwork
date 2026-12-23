@@ -1,8 +1,7 @@
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { checkCronSecret, env, serviceClient } from "../_shared/cron.ts";
 
 const SITE = "https://groundwork.austincoders.com";
 const CHECKS = ["/", "/api/daily?day=", "/questions"];
-const env = (name: string): string => Deno.env.get(name) ?? "";
 
 function today(): string {
   return new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
@@ -25,11 +24,9 @@ async function probe(path: string): Promise<string | null> {
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("Use POST", { status: 405 });
-  const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
-  const { data: config, error: configError } = await db.rpc("push_config");
-  const tick = (config as { tick?: string } | null)?.tick;
-  if (configError || !tick || req.headers.get("x-push-secret") !== tick)
-    return new Response("Forbidden", { status: 403 });
+  const db = serviceClient();
+  const access = await checkCronSecret(req, db);
+  if (!access.ok) return access.response;
 
   let problems = (await Promise.all(CHECKS.map(probe))).filter((p): p is string => p !== null);
   if (problems.length) {

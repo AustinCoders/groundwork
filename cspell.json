@@ -12,7 +12,8 @@
     "tsconfig.tsbuildinfo",
     ".vercel/**",
     ".claude/**",
-    ".env.example"
+    ".env.example",
+    "lib/account/database.types.ts"
   ],
   "ignoreRegExpList": ["/<code>[\\s\\S]*?<\\/code>/g", "/<pre>[\\s\\S]*?<\\/pre>/g"],
   "dictionaryDefinitions": [
