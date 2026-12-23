@@ -21,7 +21,7 @@ import { TocCard } from "@/components/chapter/TocCard";
 import { useActiveHeading } from "@/components/chapter/useActiveHeading";
 import { useChapterKeys } from "@/components/chapter/useChapterKeys";
 import { useChapterSearch } from "@/components/chapter/useChapterSearch";
-import type { SeriesCard, SeriesPart } from "@/components/chapter/types";
+import type { SeriesCard, SeriesPart } from "@/lib/series";
 import { useScrollRegions } from "@/components/reader/scrollRegions";
 import type { FrameTopic } from "@/components/topic/TopicFrame";
 import { plainText, truncate } from "@/lib/homeRounds";

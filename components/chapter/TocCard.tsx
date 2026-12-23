@@ -5,7 +5,7 @@ import { TopIcon } from "@/components/practice/TopIcon";
 import { Eyebrow, kit } from "@/components/ui/MenuKit";
 import { openCheckOnClick } from "@/lib/checkOpen";
 import { prefersMotion } from "@/lib/dom";
-import type { TocItem } from "./types";
+import type { TocItem } from "@/lib/headingToc";
 import { ReaderAside } from "./ChapterKit";
 import styles from "./rail.module.css";
 

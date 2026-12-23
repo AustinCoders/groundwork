@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { topicChapterMetadata } from "@/components/reader/topicPages";
 import { RoundView } from "@/app/interview/[chapter]/RoundView";
-import type { SeriesCard, SeriesPart } from "@/components/chapter/types";
+import type { SeriesCard, SeriesPart } from "@/lib/series";
 import { bookRounds, PARTS } from "@/lib/interviewBook";
 import { frameTopic } from "@/lib/topics";
 

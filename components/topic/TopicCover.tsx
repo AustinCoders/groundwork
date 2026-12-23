@@ -21,10 +21,10 @@ import {
   topicKit,
 } from "@/components/topic/TopicKit";
 import { ChapterContents, PracticeLinks, ProgressChips, UpNextAndBudget } from "@/components/topic/CoverParts";
-import { useCoverProgress, type CoverCard } from "@/components/topic/useCoverProgress";
+import { useCoverProgress } from "@/components/topic/useCoverProgress";
 import type { Completion } from "@/lib/completion";
 import { plural } from "@/lib/format";
-import type { SeriesPart } from "@/components/chapter/types";
+import type { CoverCard, SeriesPart } from "@/lib/series";
 import type { LevelId } from "@/content/types";
 
 export function TopicCover({

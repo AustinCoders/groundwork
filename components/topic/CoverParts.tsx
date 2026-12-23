@@ -6,12 +6,12 @@ import { Card, Remark, Tag } from "@/components/topic/Compose";
 import { Button, Chips, topicKit } from "@/components/topic/TopicKit";
 import { SoonTag } from "@/components/topic/Journey";
 import { BUDGET_STEPS } from "@/components/topic/useReadingPlan";
-import type { CoverCard, CoverProgress } from "@/components/topic/useCoverProgress";
+import type { CoverProgress } from "@/components/topic/useCoverProgress";
 import { countStates, STATE_ORDER, STATE_TEXT, summarizeStates } from "@/lib/chapterState";
 import { openCheckOnClick } from "@/lib/checkOpen";
 import { requiresCheck, tickHref, type Completion } from "@/lib/completion";
 import { formatSpan, plural } from "@/lib/format";
-import type { SeriesPart } from "@/components/chapter/types";
+import type { CoverCard, SeriesPart } from "@/lib/series";
 import type { LevelId } from "@/content/types";
 import styles from "./cover.module.css";
 

@@ -16,7 +16,7 @@ import { ChapterRail, useRailParts } from "@/components/chapter/ChapterRail";
 import { ChaptersSheet, ChaptersSheetButton } from "@/components/chapter/ChaptersSheet";
 import { useChapterKeys } from "@/components/chapter/useChapterKeys";
 import { Eyebrow, kit } from "@/components/ui/MenuKit";
-import type { SeriesCard, SeriesPart } from "@/components/chapter/types";
+import type { SeriesCard, SeriesPart } from "@/lib/series";
 import type { LevelId } from "@/content/types";
 import readerStyles from "./reader.module.css";
 

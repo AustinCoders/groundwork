@@ -1,6 +1,6 @@
 import { GIT_CHAPTERS, GIT_PARTS, type GitPartLevel } from "@/content/git-body";
 import { htmlMinutes } from "@/lib/content";
-import type { SeriesCard } from "@/components/chapter/types";
+import type { SeriesCard } from "@/lib/series";
 
 export const GIT_BASE = "/git";
 export const GIT_PROGRESS_PREFIX = "git-";

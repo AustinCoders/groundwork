@@ -13,7 +13,8 @@ import type { BodySegment } from "@/lib/chapterIslands";
 import { problemHref } from "@/lib/problemHref";
 import { progress } from "@/lib/storage";
 import { useProgressValue } from "@/lib/hooks";
-import type { SeriesCard, TocItem } from "./types";
+import type { TocItem } from "@/lib/headingToc";
+import type { SeriesCard } from "@/lib/series";
 import styles from "./chapterKit.module.css";
 
 const CODE_LABELS: Record<string, string> = {

@@ -7,13 +7,7 @@ import { requiresCheck, type Completion } from "@/lib/completion";
 import { quizStore } from "@/lib/quizStore";
 import { progress } from "@/lib/storage";
 import { useChapterStates } from "@/lib/useChapterStates";
-import type { SeriesCard } from "@/components/chapter/types";
-import type { LevelId } from "@/content/types";
-
-export interface CoverCard extends SeriesCard<LevelId> {
-  ready: boolean;
-  exercises: number;
-}
+import type { CoverCard } from "@/lib/series";
 
 export function useCoverProgress({
   topicId,
