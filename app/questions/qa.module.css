@@ -4,15 +4,6 @@
   padding: clamp(18px, 3vw, 40px) clamp(14px, 3vw, 32px) 120px;
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
 .hero {
   display: flex;
   flex-wrap: wrap;

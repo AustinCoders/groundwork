@@ -185,7 +185,7 @@ export function Results({
           {missing.map((id) => (
             <span key={id} className={styles.missingChip} title="The job description asks for this">
               {skillName(id)} <span aria-hidden="true">?</span>
-              <span className={styles.srOnly}>, asked for in the job description but not on your resume</span>
+              <span className="visually-hidden">, asked for in the job description but not on your resume</span>
             </span>
           ))}
         </div>

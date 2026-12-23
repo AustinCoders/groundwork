@@ -242,8 +242,8 @@ export function QuizView({ banks }: { banks: QuizBank[] }) {
                     <span className={q.choiceText} data-plain={plain}>
                       {shown.item.choices[choiceIndex]}
                     </span>
-                    {state === "right" && <span className={s.srOnly}> (correct answer)</span>}
-                    {state === "wrong" && <span className={s.srOnly}> (your answer, wrong)</span>}
+                    {state === "right" && <span className="visually-hidden"> (correct answer)</span>}
+                    {state === "wrong" && <span className="visually-hidden"> (your answer, wrong)</span>}
                   </button>
                 </li>
               );
@@ -415,7 +415,7 @@ export function QuizView({ banks }: { banks: QuizBank[] }) {
 
       <div className={s.stack}>
         <section className={`${s.panel} ${s.stack}`} aria-labelledby="setup">
-          <h2 id="setup" className={s.srOnly}>
+          <h2 id="setup" className="visually-hidden">
             Set up a quiz
           </h2>
           <div className={s.field}>

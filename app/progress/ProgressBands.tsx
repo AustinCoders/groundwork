@@ -283,7 +283,7 @@ export function BadgesBand({
                 {b.icon}
               </span>
               <b className={styles.badgeName}>
-                <span className={topicKit.sr}>{got ? "Earned: " : "Not yet: "}</span>
+                <span className="visually-hidden">{got ? "Earned: " : "Not yet: "}</span>
                 {b.name}
               </b>
               <p className={styles.badgeHow}>{b.description}</p>

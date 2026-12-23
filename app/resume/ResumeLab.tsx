@@ -125,7 +125,7 @@ function DropZone({
         id={inputId}
         type="file"
         accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-        className={styles.fileInput}
+        className="visually-hidden"
         onChange={(e) => onPick(e.target.files?.[0])}
         disabled={busy}
       />

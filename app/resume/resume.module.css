@@ -171,15 +171,6 @@
   color: var(--pencil);
 }
 
-.fileInput {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .label {
   display: flex;
   gap: 8px;
@@ -607,15 +598,6 @@
 .missingChip {
   background: var(--caution-soft);
   border: 1px dashed var(--caution);
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 .tabs {

@@ -281,7 +281,7 @@ export function Composer({
             ref={file}
             type="file"
             accept={IMAGE_TYPES.join(",")}
-            className={people.srOnly}
+            className="visually-hidden"
             tabIndex={-1}
             aria-hidden="true"
             onChange={(e) => {
@@ -290,7 +290,7 @@ export function Composer({
             }}
           />
         </div>
-        <label className={people.srOnly} htmlFor="chat-draft">
+        <label className="visually-hidden" htmlFor="chat-draft">
           Message
         </label>
         <textarea
