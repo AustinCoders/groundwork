@@ -52,7 +52,7 @@ npm run check   # typecheck + lint + format + spelling + tests
 ```
 
 Or individually: `npm run typecheck`, `npm run lint`, `npm run comments`, `npm run format:check`,
-`npm run spell`, `npm test`. GitHub Actions runs `npm run check`, then `npm run build` and `npm run test:e2e` (a small browser smoke spec), on every pull request and on every push to `main` or `develop` (`.github/workflows/check.yml`). Run them locally before you push too.
+`npm run spell`, `npm test`. GitHub Actions runs `npm audit --omit=dev --audit-level=moderate` and `npm run check`, then `npm run build` and `npm run test:e2e` (a small browser smoke spec), on every pull request and on every push to `main`, `develop` or a `feature/`, `fix/`, `chore/`, `refactor/` or `test/` branch (`.github/workflows/check.yml`). Run them locally before you push too.
 
 A pre-commit hook runs eslint, prettier and the spell checker over staged files only; a pre-push hook runs the comments check.
 

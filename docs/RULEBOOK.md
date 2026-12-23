@@ -66,7 +66,7 @@ Two branches live forever. Everything else is short-lived and starts from `devel
 ## 7. Tests and CI
 
 - `npm run check` runs typecheck, lint, the comments check, formatting, spelling and the unit tests. `npm run build` and `npm run test:e2e` run the production build and the browser smoke spec.
-- GitHub Actions runs all of it on every pull request and every push to `main` or `develop`. A red check blocks the merge; fix the cause, never skip or delete the test.
+- GitHub Actions runs all of it, plus `npm audit --omit=dev --audit-level=moderate`, on every pull request and on every push to `main`, `develop` or a `feature/`, `fix/`, `chore/`, `refactor/` or `test/` branch. A red check blocks the merge; fix the cause, never skip or delete the test.
 - A bug fix comes with a test that fails without the fix.
 - Numbers written into `content/architecture/` are asserted by `tests/claims.test.ts`.
 
