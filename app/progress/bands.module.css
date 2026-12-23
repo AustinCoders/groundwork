@@ -117,7 +117,7 @@
   color: color-mix(in srgb, var(--primary) 70%, var(--ink));
 }
 
-.week {
+figure.week {
   margin: 0;
   padding: 26px 22px 18px;
 }
@@ -396,7 +396,7 @@
   right: 14px;
 }
 
-.joke {
+div.joke {
   max-width: 540px;
   margin-top: clamp(64px, 8vw, 112px);
   padding: 28px 24px 22px;
@@ -430,7 +430,7 @@
     width: 96px;
   }
 
-  .joke {
+  div.joke {
     rotate: 0deg;
   }
 }

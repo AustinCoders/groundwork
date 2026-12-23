@@ -117,7 +117,7 @@ a.act {
   align-items: start;
 }
 
-.forecast {
+figure.forecast {
   position: sticky;
   top: calc(var(--header-h, 60px) + 24px);
   margin: 0;
@@ -298,7 +298,7 @@ a.act {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .forecast {
+  figure.forecast {
     position: relative;
     top: auto;
   }
