@@ -1,4 +1,5 @@
 import type { NotesFile } from "./types";
+import { htmlSecurity } from "./html/html-security";
 import { htmlResponsiveImages } from "./html/html-responsive-images";
 import { htmlWebComponentsDepth } from "./html/html-web-components-depth";
 import { htmlPerformance } from "./html/html-performance";
@@ -52,17 +53,7 @@ export const htmlNotes: NotesFile = {
     htmlPerformance,
     htmlResponsiveImages,
     htmlWebComponentsDepth,
-    {
-      id: "html-security",
-      num: "A5",
-      title: "Security",
-      short: "Security",
-      levels: ["advanced"],
-      practice: [],
-      ready: false,
-      subtitle: "",
-      body: "",
-    },
+    htmlSecurity,
     {
       id: "html-parsing-algorithm",
       num: "A6",

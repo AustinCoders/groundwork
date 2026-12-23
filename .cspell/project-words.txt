@@ -1331,3 +1331,5 @@ htmlwcd
 inlegend
 setvalidity
 htmlrimg
+htmlsec
+nonced

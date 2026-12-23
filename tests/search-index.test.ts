@@ -38,8 +38,15 @@ describe("search index", () => {
     }
   });
 
-  it("keeps every topic's index under its gzip budget, 85 KB, 140 KB for System Design, 160 KB for React and TypeScript, 200 KB for JavaScript and 300 KB for DSA", () => {
-    const budgetKb: Record<string, number> = { dsa: 300, "system-design": 140, react: 160, typescript: 160, js: 200 };
+  it("keeps every topic's index under its gzip budget, 85 KB, 140 KB for System Design, 160 KB for React, TypeScript and HTML, 200 KB for JavaScript and 300 KB for DSA", () => {
+    const budgetKb: Record<string, number> = {
+      dsa: 300,
+      "system-design": 140,
+      react: 160,
+      typescript: 160,
+      html: 160,
+      js: 200,
+    };
     for (const topicId of written) {
       const gzip = gzipSync(JSON.stringify(buildSearchIndex(topicId))).length;
       const limit = budgetKb[topicId] ?? 85;

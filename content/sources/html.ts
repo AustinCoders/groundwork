@@ -801,4 +801,48 @@ export const htmlSources: TopicSources = {
         "The image-set() function for CSS images: candidates with resolution descriptors such as 1x and 2x and an optional type() for format fallback.",
     },
   ],
+  "html-security": [
+    {
+      label: "HTML Standard: Parsing HTML documents",
+      url: "https://html.spec.whatwg.org/multipage/parsing.html",
+      kind: "spec",
+      backs:
+        "Tokenizer states: data, quoted and unquoted attribute values, raw text for script and style ending at the end tag, and character references decoded in text and attributes.",
+    },
+    {
+      label: "W3C Content Security Policy Level 3",
+      url: "https://www.w3.org/TR/CSP3/",
+      kind: "spec",
+      backs:
+        "Nonce and hash sources, 'strict-dynamic', 'unsafe-inline' ignored beside a nonce or hash, 'unsafe-hashes', and the directives a meta element cannot deliver.",
+    },
+    {
+      label: "W3C Subresource Integrity",
+      url: "https://www.w3.org/TR/SRI/",
+      kind: "spec",
+      backs:
+        "The integrity attribute, sha256/384/512 metadata, choosing the strongest algorithm, ignoring unknown ones, and the CORS requirement for cross-origin resources.",
+    },
+    {
+      label: "W3C Trusted Types",
+      url: "https://w3c.github.io/trusted-types/dist/spec/",
+      kind: "spec",
+      backs:
+        "TrustedHTML, TrustedScript and TrustedScriptURL, policies, the default policy, and the require-trusted-types-for and trusted-types directives.",
+    },
+    {
+      label: "OWASP Cross Site Scripting Prevention Cheat Sheet",
+      url: "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      kind: "docs",
+      backs:
+        "Output encoding per context (HTML, attribute, JavaScript, CSS, URL), safe sinks such as textContent, and HTML sanitisation with a library such as DOMPurify.",
+    },
+    {
+      label: "web.dev: Mitigate XSS with a strict Content Security Policy",
+      url: "https://web.dev/articles/strict-csp",
+      kind: "article",
+      backs:
+        "Nonce- and hash-based strict policies with 'strict-dynamic', object-src 'none', base-uri 'none', and the 'unsafe-inline' https: fallback for old browsers.",
+    },
+  ],
 };
