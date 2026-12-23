@@ -28,30 +28,36 @@ export const archTesting: Chapter = {
   working tree of the branch it was last edited on.
 </p>
 
-<h3>Unit tests: 24 files, 405 tests</h3>
+<h3>Unit tests: 123 files</h3>
 <p>
-  <code>vitest.config.ts</code> collects <code>tests/**/*.test.ts</code> and runs them in a Node
-  environment with no DOM. No React component is mounted in a unit test; the one exception renders the
-  topic shell to static markup, to check what it draws for a JavaScript-like and a DSA-like set of
-  props. That is still a decision, not a gap. The risk in this codebase sits in hand-written content and in a few engines with real
-  logic, and components are tested where they actually run, in the browser.
+  <code>vitest.config.mts</code> collects <code>tests/**/*.test.ts</code> and runs them in a Node
+  environment with no DOM. No React component is mounted in a unit test. Two files render to static markup instead:
+  <code>topic-shell</code> checks what the topic shell draws for a JavaScript-like and a DSA-like set of props, and
+  <code>qa</code> checks the Markdown renderer. That is a decision with a cost. The risk in this codebase sits in
+  hand-written content and in a few engines with real logic, so that is where the unit tests go; how components behave
+  is left to the smoke spec and to looking.
+</p>
+<p>
+  The heading's file count is checked by <code>tests/claims.test.ts</code>. The test counts below are from one run on
+  23 December 2026, when the suite ran 4,907 tests (4,905 passed, 2 skipped) in about 100 seconds. They grow with the
+  content, so read them as a snapshot.
 </p>
 <div class="table-scroll"><table>
 <thead><tr><th>Area</th><th>Files</th><th>Tests</th><th>What they hold in place</th></tr></thead>
 <tbody>
-<tr><td>Mock interview</td><td><code>mock-engine</code>, <code>mock-session</code>, <code>mock-readiness</code>, <code>mock-guide</code>, <code>mock</code></td><td>74</td><td>How the interviewer adapts, how a session moves through its stages, the readiness score, and the coaching</td></tr>
-<tr><td>Content and SEO</td><td><code>content</code>, <code>seo</code>, <code>claims</code>, <code>search-index</code>, <code>privacy</code>, <code>next-config</code>, <code>client-bundle</code>, <code>topic-categories</code>, <code>home-rounds</code></td><td>129</td><td>Chapter integrity, the sitemap and robots rules, the site's claims about itself, the search budget, the privacy page's list of services, the pinned redirects, the client bundle, the category of every topic, and the interview rounds the home page previews</td></tr>
-<tr><td>Playground</td><td><code>polyglot</code>, <code>debug-trace</code>, <code>wasm-assets</code>, <code>contrast</code></td><td>37</td><td>Grading across languages, the step-through tracer, pinned runtime versions, and the contrast of the editor, text and role colours in every theme</td></tr>
-<tr><td>Whiteboard</td><td><code>whiteboard-model</code></td><td>17</td><td>Geometry, history and <code>sanitizeEls</code></td></tr>
-<tr><td>Themes</td><td><code>theme-roles</code>, <code>theme-contract</code></td><td>115</td><td>Role tokens instead of fixed colours in every stylesheet, and a complete block for every theme</td></tr>
-<tr><td>Tooling</td><td><code>comments</code>, <code>error-tracking</code></td><td>10</td><td>The comment checker itself, and Sentry's options and CSP origin</td></tr>
+<tr><td>Mock interview, company questions, resume lab</td><td><code>mock*</code>, <code>company-*</code>, <code>qa</code>, <code>resume-*</code>: 20</td><td>2,344</td><td>How the interviewer adapts, how a session moves through its stages, the readiness score, every company question, round and board, and the resume lab</td></tr>
+<tr><td>DSA and placement</td><td><code>dsa-*</code>, <code>placement*</code>, <code>play-*</code>, <code>quiz-*</code>: 18</td><td>522</td><td>The curriculum, the level check and its plan, the step-through players, and the question pools</td></tr>
+<tr><td>System Design</td><td><code>system-design-*</code>: 3</td><td>278</td><td>The practice pools, the chapter quality rules and the design drills</td></tr>
+<tr><td>Themes</td><td><code>theme-roles</code>, <code>theme-contract</code>, <code>contrast</code>: 3</td><td>540</td><td>Role tokens instead of fixed colours in every stylesheet, a complete block for every theme, and the contrast of text and role colours in all nine</td></tr>
+<tr><td>Accounts</td><td><code>account-*</code>, <code>profile-*</code>, <code>backup-codes</code>: 6</td><td>76</td><td>Sign-in, the profile, the sync merge rules and the backup codes</td></tr>
+<tr><td>Everything else</td><td>73</td><td>1,147</td><td>Content integrity, the site's claims about itself, SEO, the search budget, the privacy page, the playground's runtimes, the comment checker, the push hook and the rest</td></tr>
 </tbody>
 </table></div>
 <p>
-  The largest hand-written file is <code>mock-engine.test.ts</code> with 37 tests;
-  <code>theme-roles.test.ts</code> runs 101, most of them one check repeated for each CSS module. The content file,
-  <code>content.test.ts</code>, has 18. Each of those 18 is a mistake that was really made while
-  writing:
+  The largest files are <code>company-dsa.test.ts</code> with 530 tests and <code>theme-roles.test.ts</code> with
+  505. Both are a handful of checks repeated for every question or every CSS module. The hand-written ones are
+  smaller: <code>mock-engine.test.ts</code> has 37, and the content file, <code>content.test.ts</code>, has 22. Its
+  checks are mistakes that were really made while writing, such as:
 </p>
 <ul>
 <li>a chapter marked ready with an empty body</li>
@@ -59,9 +65,6 @@ export const archTesting: Chapter = {
 <li>a diagram with no <code>aria-label</code></li>
 <li>an exercise pointing at a chapter that does not exist</li>
 </ul>
-<p>
-  The whole suite runs in under 10 seconds.
-</p>
 
 <h3>The test that keeps these pages honest</h3>
 <p>
@@ -71,8 +74,9 @@ export const archTesting: Chapter = {
   text, and expects to find that sentence.
 </p>
 <p>
-  It checks 10 claims across six files, one of them the README, plus the topic-count row of the overview table. One of
-  them is in the scaling chapter. It expects the text <code>Writing the N outlined chapters</code>,
+  It checks sentences in the chapters of this topic, the README and a few pages, plus counts it reads from the code
+  itself: the smoke spec, the CSS files and the test files. <code>npm run claims:sync</code> rewrites most of those
+  sentences when a count changes. One of them is in the scaling chapter. It expects the text <code>Writing the N outlined chapters</code>,
   with N computed from the data. Write one more outline and the test fails until the sentence is
   updated.
 </p>
