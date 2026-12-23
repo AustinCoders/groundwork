@@ -76,6 +76,7 @@
   },
   "devDependencies": {
     "@bjorn3/browser_wasi_shim": "^0.4.2",
+    "@electric-sql/pglite": "0.6.3",
     "@playwright/test": "^1.63.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^22",
