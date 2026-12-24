@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { starterCode, type PgFile, type Project } from "@/lib/playgroundProject";
 import {
   activeFileOf,
+  CLOSED_UNDO_MS,
   cleanFileName,
   closePrompt,
   createdFile,
@@ -10,9 +11,11 @@ import {
   openLanguageIn,
   reopenedRun,
   reopenLabel,
+  SHARE_URL_LIMIT,
   shareLabel,
   shareLinkFiles,
   withCode,
+  withFile,
   withoutFile,
   withoutFiles,
   withRenamed,
@@ -177,6 +180,21 @@ describe("new, renamed, shared and earlier files", () => {
   it("reopens an earlier run as its own file", () => {
     const opened = reopenedRun(project(), { file: "scratch.js", lang: "javascript", code: "old run" });
     expect(opened.file).toMatchObject({ name: "scratch-earlier.js", code: "old run" });
+  });
+
+  it("adds a file at the end and opens it, leaving the original project alone", () => {
+    const original = project("b");
+    const added = file("d", "page.html", "html", "<p></p>");
+    const opened = withFile(original, added);
+    expect(opened.file).toBe(added);
+    expect(opened.project.files.map((f) => f.id)).toEqual(["a", "b", "c", "d"]);
+    expect(opened.project.active).toBe("b");
+    expect(original.files).toHaveLength(3);
+  });
+
+  it("keeps the undo window and the link size the site has always used", () => {
+    expect(CLOSED_UNDO_MS).toBe(10_000);
+    expect(SHARE_URL_LIMIT).toBe(60_000);
   });
 
   it("shares only names, languages and code", () => {

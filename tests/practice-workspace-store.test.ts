@@ -5,6 +5,7 @@ import {
   EDITOR_HEIGHT_KEY,
   EDITOR_HEIGHT_MAX,
   EDITOR_HEIGHT_MIN,
+  EDITOR_HEIGHT_STEP,
   languageKey,
   LIVE_KEY,
   readHeight,
@@ -69,6 +70,13 @@ describe("clampEditorHeight", () => {
     expect(clampEditorHeight(100)).toBe(EDITOR_HEIGHT_MIN);
     expect(clampEditorHeight(5000)).toBe(EDITOR_HEIGHT_MAX);
     expect(clampEditorHeight(500)).toBe(500);
+  });
+
+  it("moves by one step per arrow key and stops at the limits", () => {
+    expect([EDITOR_HEIGHT_MIN, EDITOR_HEIGHT_MAX, EDITOR_HEIGHT_STEP]).toEqual([220, 900, 20]);
+    expect(clampEditorHeight(430 - EDITOR_HEIGHT_STEP)).toBe(410);
+    expect(clampEditorHeight(EDITOR_HEIGHT_MIN + 5 - EDITOR_HEIGHT_STEP)).toBe(EDITOR_HEIGHT_MIN);
+    expect(clampEditorHeight(EDITOR_HEIGHT_MAX - 5 + EDITOR_HEIGHT_STEP)).toBe(EDITOR_HEIGHT_MAX);
   });
 });
 

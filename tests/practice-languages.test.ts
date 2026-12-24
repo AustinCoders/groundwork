@@ -8,6 +8,7 @@ import {
   isHarnessKind,
   needsCases,
   needsWarmUp,
+  QUICK_LANGS,
   runsLive,
   showsInlineResults,
   showsSubmit,
@@ -66,6 +67,13 @@ describe("language capabilities", () => {
     expect(needsCases("javascript", false)).toBe(false);
     expect(needsCases("sql", false)).toBe(false);
     expect(needsCases("python", true)).toBe(false);
+  });
+});
+
+describe("quick languages", () => {
+  it("lists the playground's six buttons in order, each a known language", () => {
+    expect(QUICK_LANGS).toEqual(["javascript", "typescript", "python", "sql", "html", "css"]);
+    for (const lang of QUICK_LANGS) expect(LANGUAGES[lang].label, lang).toBeTruthy();
   });
 });
 
