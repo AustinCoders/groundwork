@@ -111,8 +111,9 @@ export const archRepoMap: Chapter = {
 <tr><td><code>components/SiteDrawer.tsx</code>, <code>AppHeader.tsx</code></td><td>The slide-in menu every frame opens, and the header of the full-screen tools</td></tr>
 <tr><td><code>components/Modal.tsx</code>, <code>AppearancePicker.tsx</code></td><td>Dialogs on the native <code>&lt;dialog&gt;</code> element, and the theme and handwriting picker shared by the playground and the whiteboard</td></tr>
 <tr><td><code>components/reader/</code></td><td>11 files: the helpers a chapter page leans on, such as search indexing, narration, the reader's DOM enhancements and the practice strip</td></tr>
-<tr><td><code>components/practice/</code></td><td>11 files, led by <code>PracticeWorkspace.tsx</code> at about 1,800 lines and <code>CodeEditor.tsx</code> at about 1,100, with <code>workbench.module.css</code> holding the page shell</td></tr>
+<tr><td><code>components/practice/</code></td><td>34 files, led by <code>CodeEditor.tsx</code> at about 1,100 lines; <code>PracticeWorkspace.tsx</code> wires the workspace's hooks and panels together, and <code>workbench.module.css</code> holds the page shell</td></tr>
 <tr><td><code>lib/polyglot/</code></td><td>Records test cases from JavaScript solutions and grades other languages against them</td></tr>
+<tr><td><code>lib/practice/</code></td><td>7 files: the practice workspace's pure logic, from result shaping and console text to language rules, playground file edits and its storage keys</td></tr>
 <tr><td><code>lib/mock/</code></td><td>12 files: loops, pacing, scoring, readiness and the session reducer of the mock interview</td></tr>
 <tr><td><code>lib/whiteboard/</code></td><td>The board's element model, geometry, export and storage</td></tr>
 <tr><td><code>lib/debug/</code>, <code>lib/editor/</code></td><td>The step-through debugger's instrumentation, and the editor's lint and format worker</td></tr>
