@@ -23,7 +23,7 @@ A free study site for JavaScript and interview prep: notes, runnable exercises, 
 
 ## Running and verifying
 
-- Use Node 24 (`.nvmrc`). If the shell's default Node is older, put a Node 24 install first on `PATH` before running any npm command.
+- Use Node 26 (`.nvmrc`). If the shell's default Node is older, put a Node 26 install first on `PATH` before running any npm command.
 - GitHub Actions (`.github/workflows/check.yml`) runs `npm audit --omit=dev`, `npm run check`, the build and the e2e spec on every pull request and on every push to `main`, `develop` or a `feature/`, `fix/`, `chore/`, `refactor/` or `test/` branch; still run them locally before pushing. `npm run check` (typecheck, lint, comments, format, spell, unit tests) skips the build and e2e. `npm run build` then `npm run test:e2e` runs the one small Playwright smoke spec (31 tests, about two minutes) against the production build on port 3100.
 - The unit tests (`npm test`) carry most of the checking, including `tests/claims.test.ts` (numbers in the "How this is built" chapters) and the contrast and theme tests. The old browser suite (axe in nine themes, composition probes, per-page specs) was cut; layout, focus and hydration on the pages it covered are checked by looking.
 - Lighthouse budgets (`.lighthouserc.json`) run only on request: `npm run build && npm run test:perf`.

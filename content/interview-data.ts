@@ -2180,7 +2180,7 @@ a:`<ul>
 <li><b>Circuit breaker.</b> After N consecutive failures to a dependency, stop calling it and fail fast for a cooldown, then let one probe through. Stops a slow dependency from exhausting your connection pool and taking you down with it.</li>
 <li><b>WebSockets vs SSE vs polling.</b> SSE for one-directional server→client updates: simpler, plain HTTP, auto-reconnect. WebSockets when the client also pushes. Polling when neither is worth the operational cost.</li>
 <li><b>Correlation ids.</b> Generate one in middleware, put it in <code>AsyncLocalStorage</code>, attach it to every log line and pass it downstream. Without it, debugging across services is guesswork.</li>
-<li><b>Node LTS.</b> Node 24 is the Active LTS line. Node 26, released in April 2026, is Current until it is promoted to LTS in October; 22 is in maintenance until April 2027. Production runs on an LTS line, never on Current.</li>
+<li><b>Node LTS.</b> Node 26 has been the Active LTS line since October 2026 and gets updates until April 2029. Node 24 is in maintenance, and 22 reaches end of life in April 2027. Production runs on an LTS line, never on Current.</li>
 </ul>`
 },
 {
