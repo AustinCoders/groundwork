@@ -50,3 +50,27 @@ export function isWalk(value: unknown): value is Walk {
     typeof walk.spans === "object"
   );
 }
+
+export function clampStep(walk: Walk, step: number): number {
+  return Math.min(walk.captions.length, Math.max(1, step));
+}
+
+export function walkKey(key: string): number | "exit" | null {
+  if (key === "ArrowRight" || key === "ArrowDown") return 1;
+  if (key === "ArrowLeft" || key === "ArrowUp") return -1;
+  if (key === "Escape") return "exit";
+  return null;
+}
+
+export function walkFraming(
+  view: Box,
+  near: Box | null,
+  screen: { width: number; height: number } | null
+): { box: Box; tight: boolean } {
+  const whole = { ...view, y: view.y - 90, h: view.h + 320 };
+  if (!screen) return { box: whole, tight: false };
+  const readable = Math.min(screen.width / (whole.w + 160), screen.height / (whole.h + 200)) >= 0.55;
+  if (readable || !near) return { box: whole, tight: false };
+  if (screen.width < 720) return { box: { x: near.x, y: near.y - 90, w: near.w, h: near.h + 320 }, tight: true };
+  return { box: { x: near.x - 260, y: near.y - 250, w: near.w + 520, h: near.h + 710 }, tight: false };
+}

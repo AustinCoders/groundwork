@@ -6,7 +6,7 @@ import styles from "./whiteboard.module.css";
 
 export type Category = "dots" | "grid" | "lines" | "technical";
 
-interface PaperDef {
+export interface PaperDef {
   id: string;
   label: string;
   cat: Category | "blank";
