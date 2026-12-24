@@ -82,3 +82,17 @@ export async function redeemBackupCode(code: string): Promise<BackupResult<null>
 }
 
 export const BACKUP_USED_KEY = "gw:backup-used";
+
+export function readBackupUsed(): boolean {
+  try {
+    return sessionStorage.getItem(BACKUP_USED_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function clearBackupUsed(): void {
+  try {
+    sessionStorage.removeItem(BACKUP_USED_KEY);
+  } catch {}
+}
