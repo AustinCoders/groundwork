@@ -97,8 +97,8 @@ export const archRepoMap: Chapter = {
 <p>
   The tools are different. <code>app/mock/</code> has 14 files besides its page: the lobby, the loop
   wizard, the room, the scorecard, the readiness dashboard, a timer ring, a small design whiteboard, and
-  the hook that fetches question banks. <code>app/whiteboard/</code> has 11, led by
-  <code>Board.tsx</code> at 1,851 lines, the largest component in the repository. They live with their
+  the hook that fetches question banks. <code>app/whiteboard/</code> has 47: <code>Board.tsx</code> is a
+  thin shell over a hook or panel per concern, and the pure logic lives in <code>lib/whiteboard</code>. They live with their
   routes because nothing else uses them. <a href="/architecture/arch-routes">The routes chapter</a> walks
   the whole tree.
 </p>
