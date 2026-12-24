@@ -11,14 +11,17 @@ export const archWhiteboard: Chapter = {
   subtitle: "An infinite SVG board built on plain arrays, pure functions and one history stack.",
   body: `<h3>The shape of it</h3>
 <p>
-  The whiteboard at <code>/whiteboard</code> is two layers. <code>lib/whiteboard</code> holds five
-  modules of plain TypeScript with no React in them: <code>model.ts</code> (the element type, hit
-  testing, arrows, history and cleaning), <code>geometry.ts</code> (turning an element into SVG
-  parts), <code>storage.ts</code>, <code>exporter.ts</code> and <code>templates.ts</code>.
-  <code>app/whiteboard</code> holds the React side, and most of that is one component:
-  <code>Board.tsx</code>, at 1,851 lines, owns the camera, the gestures, the selection and the
-  keyboard. The page loads it through <code>next/dynamic</code> with <code>ssr: false</code>,
-  because nothing about a board can be rendered without the reader's browser storage.
+  The whiteboard at <code>/whiteboard</code> is two layers. <code>lib/whiteboard</code> holds
+  modules of plain TypeScript with no React in them, among them <code>model.ts</code> (the element
+  type, hit testing, arrows, history and cleaning), <code>geometry.ts</code> (turning an element into
+  SVG parts), <code>camera.ts</code>, <code>gestures.ts</code>, <code>history.ts</code> and
+  <code>shortcuts.ts</code> (the camera maths, each pointer gesture, the undo reducer and the key
+  map), <code>storage.ts</code>, <code>exporter.ts</code> and <code>templates.ts</code>.
+  <code>app/whiteboard</code> holds the React side. <code>Board.tsx</code> is a thin shell over
+  <code>useBoard</code>, which joins one hook per concern: the document and its saving, the
+  viewport, the pointer tools, the shortcuts, the clipboard and the files. The page loads it through
+  <code>next/dynamic</code> with <code>ssr: false</code>, because nothing about a board can be
+  rendered without the reader's browser storage.
 </p>
 
 <figure>
@@ -106,7 +109,7 @@ export const archWhiteboard: Chapter = {
 <p>
   The same <code>describe()</code> drives export. On screen the palette is
   <code>var(--wb-ink)</code> and <code>var(--wb-paper)</code>, so a theme change recolours the
-  board with no re-render. For export, <code>Board.tsx</code> reads the computed values of those
+  board with no re-render. For export, <code>useBoardFiles</code> reads the computed values of those
   two variables and passes real colours, and <code>partToSvg</code> writes strings instead of JSX.
   Because there is only one drawing function, an exported board always matches the screen.
 </p>

@@ -67,7 +67,7 @@ Who the learner is, languages beyond JavaScript, one release or level by level, 
 
 - Buttons on design, LLD and coding answer pages open `/whiteboard?from=<kind>/<id>`; the board JSON comes from a static route handler `/company-boards/<kind>/<id>` (`lib/companyBoards.ts`), converters are `lib/whiteboard/diagramBoard.ts` and `traceBoard.ts`, the walk model is `lib/whiteboard/walk.ts`.
 - 64 design and LLD answers convert (141 diagrams); 15 of 66 coding traces qualify (array, search range, one list, four trees), the rest are skipped on purpose.
-- Edited by hand for `tests/claims.test.ts`: CSS modules 83, `use client` files 157, Board.tsx chart 1,993 lines (`content/architecture/arch-*.ts`).
+- Edited by hand for `tests/claims.test.ts`: CSS modules 83, `use client` files 157 (`content/architecture/arch-*.ts`).
 - Open: save the walk with the board, more trace shapes, small text on phones. Detail in `docs/ROADMAP.md`.
 
 ## Merges, accounts and CI (2026-11-22)

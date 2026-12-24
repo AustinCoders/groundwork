@@ -164,7 +164,7 @@ export const archApis: Chapter = {
   <code>recordPolyglot</code> at build time: a signature and recorded cases, or
   <code>{ ok: false, reason }</code>. Most files are a 97-byte refusal. The largest is about 1 MB.
   <code>dynamicParams = false</code>, so an unknown slug is a 404 without any code running. The
-  client in <code>PracticeWorkspace</code> keeps one promise per exercise in a <code>Map</code>. It
+  client in <code>lib/practice/polyglotCases.ts</code> keeps one promise per exercise in a <code>Map</code>. It
   turns a non-OK response into "Could not load it." and a network error into "Could not load it —
   are you offline?". Either way the reader can still run and grade JavaScript.
 </p>

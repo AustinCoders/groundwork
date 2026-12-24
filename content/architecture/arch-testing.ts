@@ -28,7 +28,7 @@ export const archTesting: Chapter = {
   working tree of the branch it was last edited on.
 </p>
 
-<h3>Unit tests: 130 files</h3>
+<h3>Unit tests: 144 files</h3>
 <p>
   <code>vitest.config.mts</code> collects <code>tests/**/*.test.ts</code> and runs them in a Node
   environment with no DOM. No React component is mounted in a unit test. Two files render to static markup instead:

@@ -185,7 +185,7 @@ export const archPerformance: Chapter = {
   open, so most groups really are 52 pixels tall.
 </p>
 <p>
-  <strong>The whiteboard.</strong> <code>Board.tsx</code> culls. When a board holds more than 150
+  <strong>The whiteboard.</strong> The board culls, in <code>culledEls</code>. When a board holds more than 150
   elements, it renders only those whose bounds overlap the visible area, padded by 200 screen
   pixels, plus anything selected or being edited. Below 150 elements it draws everything, because
   the filter would cost more than it saves. The paper pattern is also dropped below each layout's
