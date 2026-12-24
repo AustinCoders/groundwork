@@ -2,12 +2,12 @@
 
 Read this and the memory index first in a new session. Update it at the end of every big task, in five lines or fewer per section, then clear the chat.
 
-## State (2026-12-23)
+## State (2026-12-24)
 
-- `develop` and `main` are merged locally on the owner's Mac and wait for the owner's push.
-- Production database has all 25 migrations, including `close_default_grants` (applied 2026-12-23); the `chat-image-cleanup` function is deployed.
+- `develop` has the standards work (phases 1 to 3: docs and CI, lib boundaries, sync and database tests, one dynamic topic route, CSS cleanup, and the whiteboard, practice, account and sign-in splits), Node 26 LTS and `npm run build:quick`. It is on the owner's Mac; the owner pushes it and merges `develop` into `main` with a pull request.
+- Production database has all 25 migrations. All four edge functions run the `develop` code with `_shared/cron.ts` (deployed 2026-12-24; cron runs answer 200).
 - `feature/wave-1` holds 50 unreviewed TS and HTML chapters; do not merge it into `develop` until they are reviewed. `feature/js-batch-2` is open.
-- Standards work in progress on `chore/standards-quick`, `refactor/lib-boundaries` and `test/sync-and-functions`.
+- Open: Vercel's project setting still says Node 24.x (`engines` overrides it); the DSA "Revise earlier" e2e test is flaky under load; focused account inputs get 4px corners only because of CSS chunk order.
 
 ## State (2026-10-16, old)
 
