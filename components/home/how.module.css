@@ -27,7 +27,7 @@
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 .rung:hover {
@@ -87,7 +87,7 @@
   font-weight: 700;
   color: transparent;
   border: 1.5px dashed var(--line);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .rung[data-done] .rungTick {
@@ -123,7 +123,7 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .next {
@@ -236,7 +236,7 @@
   font-weight: 700;
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .panelHead h3 {
@@ -359,7 +359,7 @@
   font-weight: 700;
   color: var(--ink-soft);
   border: 1.5px solid var(--line);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .line[aria-pressed="true"] .lineNo {
@@ -482,7 +482,7 @@
   color: var(--ink-soft);
   background: var(--sheet-2);
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .layers li[data-state="rests"] {
@@ -555,7 +555,7 @@
   font-weight: 700;
   color: var(--ink);
   border: 1.5px dashed var(--line);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .tasks li[data-done] .taskMark {
@@ -595,7 +595,7 @@
 .variant input {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: var(--z-raised);
   width: 100%;
   height: 100%;
   margin: 0;
@@ -612,7 +612,7 @@
   color: var(--ink-soft);
   background: var(--sheet-2);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .variant:hover label {
@@ -641,7 +641,7 @@
   line-height: 1.6;
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .code::before,
@@ -687,7 +687,7 @@
   cursor: pointer;
   background: var(--primary);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   box-shadow: var(--shadow-md);
 }
 
@@ -741,7 +741,7 @@
   line-height: 1.35;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .results li[data-result="pass"] {
@@ -815,7 +815,7 @@
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .option:hover {
@@ -899,13 +899,7 @@
   min-height: 0;
 }
 
-.keepLeft {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-
+.keepLeft,
 .keepRight {
   display: flex;
   flex-direction: column;
@@ -921,7 +915,7 @@
   padding: 9px 14px;
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .chapter b {
@@ -939,7 +933,7 @@
   padding: 8px;
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .weekdays,
@@ -1015,7 +1009,7 @@
   padding: 3px 12px;
   background: none;
   border: 1.5px dashed var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .schedule li[data-lit] {
@@ -1159,7 +1153,7 @@
     width: 6px;
     height: 6px;
     background: var(--ink-soft);
-    border-radius: 50%;
+    border-radius: var(--radius-round);
     animation: bob 0.8s ease-in-out infinite;
   }
 

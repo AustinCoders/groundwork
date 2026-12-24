@@ -4,7 +4,7 @@
   font-size: var(--t-meta);
   color: var(--ink);
   background: var(--caution-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .claim {
@@ -22,7 +22,7 @@
   color: var(--pencil);
   background: var(--sheet-2);
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .username {
@@ -88,7 +88,7 @@
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .btnPrimary {

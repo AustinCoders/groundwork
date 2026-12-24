@@ -96,7 +96,7 @@ function Editor({
         </div>
       ) : (
         <>
-          <label className={styles.srOnly} htmlFor={id}>
+          <label className="visually-hidden" htmlFor={id}>
             {label}
           </label>
           <textarea

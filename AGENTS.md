@@ -23,7 +23,7 @@ A free study site for JavaScript and interview prep: notes, runnable exercises, 
 
 ## Running and verifying
 
-- Use Node 24 (`.nvmrc`). If the shell's default Node is older, put a Node 24 install first on `PATH` before running any npm command.
+- Use Node 26 (`.nvmrc`). If the shell's default Node is older, put a Node 26 install first on `PATH` before running any npm command.
 - GitHub Actions (`.github/workflows/check.yml`) runs `npm audit --omit=dev`, `npm run check`, the build and the e2e spec on every pull request and on every push to `main`, `develop` or a `feature/`, `fix/`, `chore/`, `refactor/` or `test/` branch; still run them locally before pushing. `npm run check` (typecheck, lint, comments, format, spell, unit tests) skips the build and e2e. `npm run build` then `npm run test:e2e` runs the one small Playwright smoke spec (31 tests, about two minutes) against the production build on port 3100.
 - The unit tests (`npm test`) carry most of the checking, including `tests/claims.test.ts` (numbers in the "How this is built" chapters) and the contrast and theme tests. The old browser suite (axe in nine themes, composition probes, per-page specs) was cut; layout, focus and hydration on the pages it covered are checked by looking.
 - Lighthouse budgets (`.lighthouserc.json`) run only on request: `npm run build && npm run test:perf`.
@@ -35,6 +35,8 @@ A free study site for JavaScript and interview prep: notes, runnable exercises, 
 - Write no comments in source; `npm run comments` fails them. Name things so the code explains itself.
 - Style with theme tokens (`--ink`, `--sheet`, `--paper`, `--line`, `--c-*`), never hex or white; all nine themes and the a11y contrast test depend on it.
 - Append new spelling words to the end of `.cspell/project-words.txt`; never re-sort it.
+- Use the scale tokens for corners and layers. Radius: `--radius-sm` 8px, `--radius-md` 10px, `--radius-lg` 12px, `--radius-xl` 16px (from `app/theme-bridge.css`), `--radius-pill` 999px and `--radius-round` 50% (from `app/globals.css`). Z-index: `--z-base` 0, `--z-raised` 1, `--z-sticky` 30, `--z-header` 50, `--z-popover` 60 (menus and tooltips), `--z-skip-link` 100, `--z-drawer` 200, `--z-dialog` 210, `--z-max` for the splash.
+- Media queries cannot read custom properties, so breakpoints are shared values: `max-width` 520px (phone), 640px (small), 720px (tablet), 900px (narrow), 1000px / `min-width` 1001px (wide) and 1080px / `min-width` 1081px (desktop). Pick one of these for a new query.
 
 ## Content standard
 

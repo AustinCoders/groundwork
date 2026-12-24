@@ -143,7 +143,7 @@ div.pathsScene {
   font-weight: 700;
   color: var(--sheet);
   background: color-mix(in srgb, var(--accent) 70%, var(--ink));
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .pathStart {
@@ -198,7 +198,7 @@ div.pathsScene {
   height: 15px;
   background: var(--paper);
   border: 3px solid var(--accent);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .stopItem[data-off] .pole i {
@@ -251,7 +251,7 @@ div.pathsScene {
   padding: 10px 12px;
   color: var(--ink);
   text-decoration: none;
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 a.stop:hover,
@@ -315,7 +315,7 @@ a.stop:focus-visible {
   padding: 1px 9px;
   background: var(--sticker);
   color: var(--ink);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .stopItem[data-soon] .stopName,
@@ -332,7 +332,7 @@ a.stop:focus-visible {
   position: absolute;
   top: 46%;
   right: 2%;
-  z-index: 1;
+  z-index: var(--z-raised);
   display: block;
   width: 120px;
   height: 80px;
@@ -368,7 +368,7 @@ a.stop:focus-visible {
   position: absolute;
   top: 33%;
   left: 6%;
-  z-index: 1;
+  z-index: var(--z-raised);
   width: 44px;
   height: 60px;
   overflow: visible;

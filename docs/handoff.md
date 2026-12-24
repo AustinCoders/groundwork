@@ -5,7 +5,7 @@ Read this and the memory index first in a new session. Update it at the end of e
 ## State (2026-12-23)
 
 - `develop` and `main` are merged locally on the owner's Mac and wait for the owner's push.
-- Production database has all 24 migrations; the `chat-image-cleanup` function is deployed.
+- Production database has all 25 migrations, including `close_default_grants` (applied 2026-12-23); the `chat-image-cleanup` function is deployed.
 - `feature/wave-1` holds 50 unreviewed TS and HTML chapters; do not merge it into `develop` until they are reviewed. `feature/js-batch-2` is open.
 - Standards work in progress on `chore/standards-quick`, `refactor/lib-boundaries` and `test/sync-and-functions`.
 
@@ -49,7 +49,7 @@ Read this and the memory index first in a new session. Update it at the end of e
 ## Commands
 
 - `npm run check`, `npm run build`, `npm run test:e2e` (build first); `npm run claims:sync` after content changes.
-- Node 24: prefix with `PATH=~/.nvm/versions/node/v24.14.1/bin:$PATH`.
+- Node 26: install it with `nvm install 26` (the repo pins 26 in `.nvmrc`), then `nvm use`.
 
 ## Open questions for the owner
 

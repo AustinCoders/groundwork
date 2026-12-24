@@ -76,7 +76,7 @@
   color: var(--ink);
   background: var(--sheet-2);
   border: 1.5px dashed var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .push {
@@ -182,7 +182,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 2.5px solid var(--accent, var(--primary));
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .stepTitle {

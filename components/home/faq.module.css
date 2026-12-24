@@ -125,7 +125,7 @@
   width: 26px;
   height: 26px;
   background: var(--sheet-2);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .faqIcon::before,

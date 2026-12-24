@@ -55,7 +55,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
   rotate: calc(var(--rot, 0) * 1deg);
 }
@@ -186,7 +186,7 @@
   white-space: nowrap;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   box-shadow: var(--shadow-md);
   rotate: calc(var(--rot, 0) * 1deg);
 }
@@ -197,7 +197,7 @@
   width: 7px;
   height: 7px;
   background: var(--accent, var(--primary));
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 [data-live] .card,
@@ -363,7 +363,7 @@
   flex: none;
   width: 10px;
   height: 10px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .winBar i:nth-child(1) {
@@ -396,7 +396,7 @@
   color: var(--on-primary);
   white-space: nowrap;
   background: var(--primary);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .code {
@@ -432,7 +432,7 @@
   margin-top: 8px;
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .paperLine.short {
@@ -465,7 +465,7 @@
   color: color-mix(in srgb, var(--danger) 70%, var(--ink));
   background: color-mix(in srgb, var(--danger) 9%, var(--sheet));
   border: 1px dashed color-mix(in srgb, var(--danger) 45%, var(--line));
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .doneTick {
@@ -477,7 +477,7 @@
   font-weight: 700;
   color: var(--sheet);
   background: var(--success);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .flame {
@@ -489,5 +489,5 @@
   font-weight: 700;
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }

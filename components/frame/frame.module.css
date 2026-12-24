@@ -29,7 +29,7 @@
 .top {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: var(--z-header);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -98,7 +98,7 @@ a.title:hover {
   font-weight: 700;
   color: color-mix(in srgb, var(--accent, var(--primary)) 60%, var(--ink));
   background: color-mix(in srgb, var(--accent, var(--primary)) 14%, var(--sheet));
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .links {
@@ -114,7 +114,7 @@ a.title:hover {
   font-size: 14.5px;
   color: var(--ink-soft);
   text-decoration: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .links a:hover {

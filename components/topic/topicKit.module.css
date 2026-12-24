@@ -135,7 +135,7 @@
   color: var(--ink-soft);
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .kickerMark {
@@ -153,7 +153,7 @@
   color: var(--ink);
   background: var(--sheet-2);
   border: 1.5px solid var(--accent, var(--line));
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .kickerDashed {
@@ -322,7 +322,7 @@
   text-decoration: none;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 a.chip {
@@ -486,7 +486,7 @@ a.chip:hover {
   line-height: 1;
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .soon {
@@ -495,19 +495,7 @@ a.chip:hover {
   color: var(--ink-soft);
   white-space: nowrap;
   border: 1px dashed var(--line);
-  border-radius: 999px;
-}
-
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+  border-radius: var(--radius-pill);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -577,7 +565,7 @@ a.chip:hover {
   color: var(--ink-soft);
   background: transparent;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
 }
 
@@ -596,7 +584,7 @@ a.tick {
   width: 22px;
   height: 22px;
   border: 1.5px dashed var(--line);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .tick:hover span {
@@ -625,7 +613,7 @@ a.tick {
   aspect-ratio: 1;
   margin: 4px auto 14px;
   background: conic-gradient(var(--primary) calc(var(--sweep, 0) * 1%), var(--sheet-2) 0);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .ringFace {
@@ -635,7 +623,7 @@ a.tick {
   aspect-ratio: 1;
   text-align: center;
   background: var(--sheet);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .ringFace strong {
@@ -662,7 +650,7 @@ a.tick {
   overflow: hidden;
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .meterFill {
@@ -717,7 +705,7 @@ a.tick {
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 
@@ -788,7 +776,7 @@ a.tick {
   color: var(--ink);
   background: var(--sheet);
   border: 2.5px solid var(--accent, var(--primary));
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .stepTitle {

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { Tape } from "@/components/home/Stage";
 import { kit as menuKit } from "@/components/ui/MenuKit";
-import { Band, Button, CardKicker, List, Step, Steps, topicKit } from "@/components/topic/TopicKit";
+import { Band, Button, CardKicker, List, Step, Steps } from "@/components/topic/TopicKit";
 import { plural } from "@/lib/format";
 import { REVIEW_GAPS_DAYS } from "@/lib/storage";
 import { agoLabel, dayHeading, GAP_LABELS, groupByDay, lateness, whenLabel, type ReviewRow } from "./reviewModel";
@@ -16,7 +16,7 @@ const SCHEDULE_PREVIEW = 12;
 const RECENT_LIMIT = 6;
 
 function Sr({ children }: { children: string }) {
-  return <span className={topicKit.sr}>{children}</span>;
+  return <span className="visually-hidden">{children}</span>;
 }
 
 function Topic({ children }: { children: string }) {

@@ -138,7 +138,7 @@ export function QuestionsBrowser({
         <section className={styles.main} aria-label="Questions">
           <form className={styles.search} action="/questions" role="search">
             {params.tag && <input type="hidden" name="tag" value={params.tag} />}
-            <label className={styles.srOnly} htmlFor="qa-search">
+            <label className="visually-hidden" htmlFor="qa-search">
               Search questions
             </label>
             <input
@@ -235,7 +235,7 @@ export function QuestionsBrowser({
                         {q.title}
                       </Link>
                     </h2>
-                    <p className={styles.srOnly}>
+                    <p className="visually-hidden">
                       {q.score} votes, {q.answers} answers{q.accepted ? ", one accepted" : ""}, {q.views} views
                     </p>
                     {q.excerpt && <p className={styles.excerpt}>{q.excerpt}</p>}

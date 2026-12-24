@@ -17,7 +17,7 @@
   color: var(--ink-soft);
   background: var(--sheet-2);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .legend li {
@@ -171,7 +171,7 @@
   position: absolute;
   top: 50%;
   right: -20px;
-  z-index: 1;
+  z-index: var(--z-raised);
   font-size: 20px;
   line-height: 1;
   color: var(--route);
@@ -318,7 +318,8 @@
   pointer-events: none;
 }
 
-.crane path {
+.crane path,
+.stairs path {
   fill: none;
   stroke: var(--ink);
   stroke-width: 3;
@@ -353,14 +354,6 @@
 .stairs[data-side="left"] {
   left: -46px;
   transform: scaleX(-1);
-}
-
-.stairs path {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .roof {

@@ -93,6 +93,15 @@ Two branches live forever. Everything else is short-lived and starts from `devel
 - Each migration is run against a local Postgres first, inside a transaction that rolls back, with tests for the access rules.
 - Production migrations are applied **before** the release merge, so the live code never meets a database it does not expect.
 
+**Database tests.** `tests/db/` applies every migration in order to a fresh in-process Postgres (PGlite, no Docker)
+with stand-ins for Supabase's `auth`, `storage`, `vault`, `realtime`, `cron` and `net`, and the default grants Supabase
+gives `anon`, `authenticated` and `service_role` in `public`. They run inside `npm test`, so `npm run check`, the
+pre-push hook and CI run them too; `npx vitest run tests/db` runs only them. `catalog.test.ts` checks every table has
+row-level security, that no table grant reaches `anon` or `authenticated` without a policy, that every function sets
+`search_path = ''` and that `anon` can execute only a pinned allow-list. The other files act as `anon`, two users and
+`service_role` against the real functions. Every new migration comes with tests here: behaviour tests for each new
+access rule, and a reviewed change to the pinned lists in `catalog.test.ts` when it grants something new.
+
 ## 9. Security and secrets
 
 - Secrets live only in Vercel environment variables, Supabase Vault or edge-function secrets, and GitHub Actions secrets. They are never pasted into chat, issues, commits or screenshots.

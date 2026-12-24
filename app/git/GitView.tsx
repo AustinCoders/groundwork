@@ -122,7 +122,7 @@ export function GitView({
               <Actions>
                 <Button href={`${basePath}/${next.id}`}>
                   {started ? "Continue" : "Start"}
-                  <span className={topicKit.sr}>
+                  <span className="visually-hidden">
                     {" "}
                     with {started ? next.short || next.title : "the first chapter"}
                   </span>{" "}

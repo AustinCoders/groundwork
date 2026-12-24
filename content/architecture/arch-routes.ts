@@ -66,24 +66,24 @@ export const archRoutes: Chapter = {
 
 <h3>Topic covers and chapters</h3>
 <p>
-  Each of the 20 chaptered topics has its own folder with the same four files: <code>page.tsx</code> for
-  the cover, <code>[chapter]/page.tsx</code>, <code>[chapter]/loading.tsx</code> and
-  <code>search-index.json/route.ts</code>. The pages are a few lines each and call
-  <code>TopicCoverPage</code> and <code>TopicChapterPage</code> in
-  <code>components/reader/topicPages.tsx</code>, where the real work is — including which frame a
-  cover gets. <code>app/notes/page.tsx</code> is no different from the other 19 chaptered folders. The 11 topics that have no chapters yet
-  (Python, Java, C++, Rust, Ruby, Go, MongoDB, DBMS, Networks, Operating Systems and Claude and AI tools) have only the cover:
-  it renders an outline with a &ldquo;Being planned&rdquo; note instead of a syllabus, is left out of the sitemap, and
-  has no chapter route or search index.
+  Most topics share one set of routes under <code>app/[topic]/</code>: <code>page.tsx</code> for the
+  cover, <code>[chapter]/page.tsx</code>, <code>[chapter]/loading.tsx</code> and
+  <code>search-index.json/route.ts</code>. Each is a few lines that call <code>TopicCoverPage</code>
+  and <code>TopicChapterPage</code> in <code>components/reader/topicPages.tsx</code>, where the real
+  work is — including which frame a cover gets. Which topics they serve is decided in
+  <code>components/reader/topicRoutes.ts</code>: every topic whose <code>notes</code> field matches its
+  id, minus the few listed in <code>TOPICS_WITH_OWN_ROUTES</code>. Topics with no chapters yet get only
+  the cover: it renders an outline with a &ldquo;Being planned&rdquo; note instead of a syllabus, is
+  left out of the sitemap, and has no chapter route or search index.
 </p>
 <p>
-  A single <code>app/[topic]/[chapter]</code> route would have removed the repetition. What the explicit
-  folders give instead: a topic's URL is a folder you can see, a topic can carry its own files (six of
-  them have their own <code>opengraph-image.tsx</code> share card), and there is no dynamic segment at
-  the root of the site that has to be told which names are not topics. The cost is that adding a topic
-  means adding a folder as well as data. The folder names come from the topic's
-  <code>notes</code> field, which is why JavaScript is at <code>/notes</code>, and
-  <code>tests/content.test.ts</code> checks that no two topics resolve to the same one.
+  JavaScript at <code>/notes</code>, Architecture, Git, the interview book, DSA, React and System
+  Design keep their own folders, because they carry their own files: an
+  <code>opengraph-image.tsx</code> share card, a custom page, or a redirect. Next resolves a static
+  folder before a dynamic segment, so a folder with a topic's name would quietly shadow the shared
+  route; <code>tests/topic-routes.test.ts</code> fails if a shared topic also has a folder. Every
+  shared route sets <code>dynamicParams = false</code>, so a top-level name that is neither a folder
+  nor a topic is a 404, as before. Adding a topic is now data only.
 </p>
 <p>
   <code>generateStaticParams</code> returns every chapter id, written or not, so all 594 chapter pages are

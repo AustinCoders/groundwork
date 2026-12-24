@@ -78,7 +78,7 @@
   text-align: left;
   background: var(--sheet-2);
   border: 1.5px dashed var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
 }
 
@@ -117,7 +117,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
 }
 
@@ -180,7 +180,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 2.5px solid var(--accent, var(--primary));
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .stepTitle {
@@ -224,7 +224,7 @@
   margin-top: 8px;
   overflow: hidden;
   background: var(--sheet-2);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .confBar span {

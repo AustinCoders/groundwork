@@ -86,7 +86,7 @@
   color: color-mix(in srgb, var(--primary) 70%, var(--ink));
   text-transform: uppercase;
   background: var(--primary-soft);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .heroAction {
@@ -203,7 +203,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 1;
+  z-index: var(--z-raised);
   display: grid;
   place-items: center;
   box-sizing: border-box;
@@ -215,7 +215,7 @@
   color: color-mix(in srgb, var(--tone) 62%, var(--ink));
   background: color-mix(in srgb, var(--tone) 16%, var(--sheet));
   border: 2.5px solid color-mix(in srgb, var(--tone) 60%, var(--line));
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .teaserName {
@@ -236,7 +236,7 @@
   position: absolute;
   top: 18px;
   left: -17px;
-  z-index: 0;
+  z-index: var(--z-base);
   width: 70px;
   height: 100%;
   pointer-events: none;
@@ -489,7 +489,7 @@
   color: color-mix(in srgb, var(--tone) 62%, var(--ink));
   background: var(--paper);
   border: 2.5px dashed color-mix(in srgb, var(--tone) 55%, var(--line));
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .stop > .leg {
@@ -592,7 +592,7 @@
   color: var(--ink-soft);
   white-space: nowrap;
   border: 1.5px dashed var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .chip[data-status="yours"],
@@ -628,7 +628,7 @@
   height: 10px;
   overflow: clip;
   background: color-mix(in srgb, var(--tone) 16%, var(--sheet-2));
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .bar i {
@@ -636,7 +636,7 @@
   width: var(--pct, 0%);
   height: 100%;
   background: color-mix(in srgb, var(--tone) 78%, var(--ink));
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -811,7 +811,7 @@ details[open] > summary .chevron {
   line-height: 1;
   color: var(--primary);
   border: 1.5px solid color-mix(in srgb, var(--ink-soft) 55%, var(--sheet));
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .mark[data-kind="read"] {
@@ -888,7 +888,7 @@ details[open] > summary .chevron {
   white-space: nowrap;
   background: var(--sheet);
   border: 1.5px solid color-mix(in srgb, var(--tone) 70%, var(--line));
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .rowMeta {
@@ -918,18 +918,6 @@ details[open] > summary .chevron {
   font-size: var(--t-meta);
   color: var(--ink-soft);
   white-space: nowrap;
-}
-
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
 }
 
 .more {
@@ -1096,7 +1084,7 @@ details[open] > summary .chevron {
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .choiceItem:hover {

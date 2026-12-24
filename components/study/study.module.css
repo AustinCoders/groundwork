@@ -71,7 +71,7 @@
   padding: clamp(16px, 2.4vw, 24px);
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 .grid {
@@ -137,7 +137,7 @@
   color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .textarea {
@@ -160,7 +160,7 @@
   padding: 4px;
   background: var(--sheet-2);
   border: 1px solid var(--line-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .segment button {
@@ -222,7 +222,7 @@
   font-size: 0.92rem;
   font-weight: 700;
   text-decoration: none;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -297,7 +297,7 @@
   padding: 0 9px;
   font-size: 0.76rem;
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   white-space: nowrap;
 }
 
@@ -335,7 +335,7 @@
 .stat {
   padding: 12px 14px;
   background: var(--sheet-2);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .statValue {
@@ -358,7 +358,7 @@
   height: 6px;
   overflow: hidden;
   background: var(--sheet-2);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .barFill {
@@ -378,7 +378,7 @@
   color: var(--ink);
   background: var(--sheet-2);
   border: 1px solid var(--line-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   tab-size: 2;
 }
 
@@ -404,7 +404,7 @@
   overflow-x: auto;
   font-size: 0.86rem;
   background: var(--sheet-2);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .prose code {
@@ -458,15 +458,6 @@
 
 .listItem:first-child {
   border-top: 0;
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
 }
 
 .status {

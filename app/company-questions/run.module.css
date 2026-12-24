@@ -26,7 +26,7 @@
   font-weight: 700;
   cursor: pointer;
   border: 1.5px solid var(--primary);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .run {
@@ -88,7 +88,7 @@
   font-size: var(--t-meta);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   animation: pop 0.3s ease backwards;
 }
 
@@ -139,7 +139,7 @@
   resize: vertical;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .tryRow {
@@ -161,7 +161,7 @@
   white-space: pre-wrap;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 .output [data-kind="error"] {

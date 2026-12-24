@@ -15,7 +15,7 @@
   cursor: pointer;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   transition:
     border-color 0.15s ease,
     translate 0.15s ease;
@@ -55,14 +55,14 @@
   color: var(--on-primary);
   background: var(--danger);
   border: 2px solid var(--sheet);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .panel {
   position: absolute;
   top: calc(100% + 10px);
   right: -60px;
-  z-index: 60;
+  z-index: var(--z-popover);
   display: grid;
   gap: 6px;
   width: min(360px, calc(100vw - 24px));
@@ -131,7 +131,7 @@
   line-height: 1.4;
   color: var(--ink);
   text-decoration: none;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .item:hover {
@@ -195,7 +195,7 @@
   font-size: 0.82rem;
   font-weight: 650;
   cursor: pointer;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .accept {

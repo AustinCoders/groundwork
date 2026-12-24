@@ -68,7 +68,7 @@
   font-weight: 700;
   color: var(--primary);
   background: var(--primary-soft);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .handle {
@@ -96,7 +96,7 @@
   text-decoration: none;
   background: var(--sheet-2);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .links a:hover {
@@ -144,7 +144,7 @@
   padding: 14px 16px;
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
 }
 
 .stat dt {
@@ -235,7 +235,7 @@
   height: 8px;
   overflow: hidden;
   background: var(--sheet-2);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .bar span {
@@ -271,7 +271,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .foot {
@@ -295,7 +295,7 @@
   color: var(--on-primary);
   text-decoration: none;
   background: var(--primary);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 @media (max-width: 640px) {

@@ -56,7 +56,7 @@
   text-align: center;
   color: var(--ink);
   border: 5px double currentColor;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   rotate: -9deg;
 }
 
@@ -250,7 +250,7 @@
   font-weight: 700;
   color: var(--on-primary);
   background: var(--primary);
-  border-radius: 50%;
+  border-radius: var(--radius-round);
 }
 
 .nextSteps a {
@@ -303,7 +303,7 @@
   min-height: 52px;
   padding: 8px 6px;
   list-style: none;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
 }
 
@@ -341,7 +341,7 @@
   font-size: var(--t-meta);
   color: var(--ink);
   background: var(--sheet-2);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-variant-numeric: tabular-nums;
 }
 
@@ -377,7 +377,7 @@
   white-space: pre-wrap;
   background: var(--sheet-2);
   border: 1.5px dashed var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .marksList {

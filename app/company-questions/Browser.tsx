@@ -216,7 +216,7 @@ export function Browser({
             ))}
           </div>
           <label className={styles.search}>
-            <span className={styles.visuallyHidden}>Search the questions</span>
+            <span className="visually-hidden">Search the questions</span>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4" />
             </svg>

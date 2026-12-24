@@ -1,7 +1,7 @@
 .root {
   position: fixed;
   inset: 0;
-  z-index: 210;
+  z-index: var(--z-dialog);
   display: grid;
   place-items: center;
   padding: 24px 16px;
@@ -25,7 +25,7 @@
   color: var(--ink);
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
 }
 
@@ -92,7 +92,7 @@
   line-height: 1;
   text-align: center;
   cursor: pointer;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   transition:
     background 0.15s ease,
     border-color 0.15s ease;

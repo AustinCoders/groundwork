@@ -61,7 +61,7 @@
   height: 12px;
   overflow: clip;
   background: color-mix(in srgb, var(--tone) 16%, var(--sheet-2));
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .progress i {
@@ -69,7 +69,7 @@
   width: var(--pct);
   height: 100%;
   background: color-mix(in srgb, var(--tone) 78%, var(--ink));
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 @media (prefers-reduced-motion: no-preference) {
