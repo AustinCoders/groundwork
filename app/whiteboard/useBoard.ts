@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { homeCamera, paddedBox, visibleBox } from "@/lib/whiteboard/camera";
-import { DEFAULT_STYLE, unionBounds, type ExtraShape, type Style, type Tool } from "@/lib/whiteboard/model";
-import { keepsSelection, styleControls } from "@/lib/whiteboard/tools";
+import { unionBounds } from "@/lib/whiteboard/model";
+import { styleControls } from "@/lib/whiteboard/tools";
 import { culledEls, endpointTarget, stagedEls } from "@/lib/whiteboard/view";
-import type { BoardDialog } from "./BoardDialogs";
 import type { BoardState } from "./boardState";
 import { useBoardDocument } from "./useBoardDocument";
 import { useBoardFiles } from "./useBoardFiles";
 import { useBoardLinks, type WalkState } from "./useBoardLinks";
+import { useBoardPanels } from "./useBoardPanels";
 import { useBoardPrefs } from "./useBoardPrefs";
 import { useBoardShortcuts } from "./useBoardShortcuts";
 import { useClipboard } from "./useClipboard";
@@ -19,6 +19,7 @@ import { useSelectionActions } from "./useSelectionActions";
 import { useShapesMenu } from "./useShapesMenu";
 import { useSmallScreen } from "./useSmallScreen";
 import { useSpaceHeld } from "./useSpaceHeld";
+import { useToolState } from "./useToolState";
 import { useViewport } from "./useViewport";
 import { useWalkCamera } from "./useWalkCamera";
 
@@ -26,26 +27,17 @@ export function useBoard() {
   const { notice, say } = useNotice();
   const doc = useBoardDocument(say);
   const { boardId, boards, hist, els, apply, dispatch, switchTo, storeBoard } = doc;
-  const [sel, setSel] = useState<Set<string>>(() => new Set());
-  const [tool, setToolState] = useState<Tool>("select");
-  const setTool = useCallback((next: Tool) => {
-    setToolState(next);
-    if (!keepsSelection(next)) setSel(new Set());
-  }, []);
-  const [extraShape, setExtraShape] = useState<ExtraShape>("triangle");
+  const { sel, setSel, tool, setTool, extraShape, setExtraShape, style, setStyle } = useToolState();
   const shapes = useShapesMenu();
-  const [style, setStyle] = useState<Style>(DEFAULT_STYLE);
   const view = useViewport();
   const { cam, setCam, svgRef, wrapRef, zoomAt, fitTo } = view;
   const prefs = useBoardPrefs();
   const { grid, snapStep, updatePrefs } = prefs;
   const [editing, setEditing] = useState<string | null>(null);
   const [spaceHeld, setSpaceHeld] = useSpaceHeld();
-  const [styleOpen, setStyleOpen] = useState(false);
-  const [ctx, setCtx] = useState<{ x: number; y: number } | null>(null);
-  const [helpOpen, setHelpOpen] = useState(false);
+  const panels = useBoardPanels();
+  const { styleOpen, setStyleOpen, setCtx, setHelpOpen } = panels;
   const [walk, setWalk] = useState<WalkState | null>(null);
-  const [dialog, setDialog] = useState<BoardDialog>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const screen = useFullscreen(rootRef, say);
@@ -78,7 +70,7 @@ export function useBoard() {
       setWalk(null);
       setCam(homeCamera());
     },
-    [switchTo, setCam]
+    [switchTo, setSel, setCam]
   );
   const fitToContent = useCallback(() => fitTo(unionBounds(stateRef.current.els)), [fitTo]);
   useBoardLinks({ openBoard, storeBoard, fitTo, say, setWalk });
@@ -199,15 +191,15 @@ export function useBoard() {
       editing,
       spaceHeld,
       setStyleOpen,
-      ctx,
+      ctx: panels.ctx,
       setCtx,
-      helpOpen,
+      helpOpen: panels.helpOpen,
       setHelpOpen,
       walk,
       setWalk,
       exitWalk,
-      dialog,
-      setDialog,
+      dialog: panels.dialog,
+      setDialog: panels.setDialog,
       small,
       laserPath,
       openBoard,
