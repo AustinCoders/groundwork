@@ -29,7 +29,7 @@ browser copies the learning keys to Supabase so they follow the reader to other 
 ## Running it
 
 ```bash
-npm install     # Node 24 (see .nvmrc)
+npm install     # Node 26 (see .nvmrc)
 npm run dev     # http://localhost:3000
 ```
 
